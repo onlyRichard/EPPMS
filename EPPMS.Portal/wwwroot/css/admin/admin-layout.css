@@ -128,7 +128,7 @@ body {
 .page-content {
     flex: 1;
     background: #F5F7FB;
-    padding: 32px;
+    padding: 0px;
 }
 
 .admin-layout.collapsed .sidebar {

@@ -22,7 +22,7 @@ namespace EPPMS.Infrastructure.DependencyInjection
             services.AddScoped<ITaskRepository, TaskRepository>();
             services.AddScoped<IBugRepository, BugRepository>();
             services.AddScoped<IOngoingTaskRepository, OngoingTaskRepository>();
-
+            services.AddScoped<IDashboardRepository, DashboardRepository>();
             return services;
         }
     }
