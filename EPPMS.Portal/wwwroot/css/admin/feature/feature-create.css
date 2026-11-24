@@ -49,7 +49,7 @@
 .page-title {
     margin: 0;
     color: #071A38;
-    font-size: 34px;
+    font-size: 23px;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -57,7 +57,7 @@
 .page-subtitle {
     margin: 10px 0 0;
     color: #667085;
-    font-size: 15px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -101,17 +101,17 @@
     padding: 0 26px;
     border: none;
     border-radius: 10px;
-    background: #FF6A13;
+    background: #095F87;
     color: #FFFFFF;
     font-size: 14px;
     font-weight: 600;
     transition: .2s ease;
 }
 
-.btn-save-feature:hover {
-    background: #E85D0C;
-    color: #FFFFFF;
-}
+    .btn-save-feature:hover {
+        background: #05344A;
+        color: #FFFFFF;
+    }
 
 .btn-save-feature:focus,
 .btn-light:focus {
@@ -155,7 +155,7 @@
 
 .form-label {
     color: #344054;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     margin-bottom: 8px;
 }

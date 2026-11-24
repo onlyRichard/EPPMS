@@ -12,80 +12,42 @@
 
 <div class="bug-create-page">
 
-    <!-- ===========================================================
-        PAGE HEADER
-    ============================================================ -->
-
+    <!-- PAGE HEADER -->
     <section class="bug-create-header">
-
         <div class="bug-create-title">
             <h1 class="page-title">
-
                 Add New Bug
-
             </h1>
-
             <p class="page-subtitle">
-
                 Report a new bug and provide sufficient information for the development team to investigate and resolve the issue.
-
             </p>
-
         </div>
 
         <div class="bug-create-actions">
-
-            <a asp-page="./Index"
-               class="btn btn-light">
-
-                <i class="bi bi-x-lg"></i>
-
+            <a asp-page="./Index" class="btn btn-bug-cancel">
+               
                 Cancel
-
             </a>
-
-            <button type="button"
-                    id="bugForm"
-                    class="btn btn-save-bug">
+            <button type="button" id="btnSaveBug" class="btn btn-save-bug">
                 <i class="bi bi-floppy"></i>
-                Save Bug
+                Save Request
             </button>
         </div>
-
     </section>
-
-    <form id="bugForm"
-          method="post"
-          novalidate>
-
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger mb-2">
+    <form id="bugForm" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2">
         </div>
-
-        <!-- ===========================================================
-            TOP LAYOUT
-        ============================================================ -->
-
+        <!-- TOP LAYOUT -->
         <div class="row g-4 align-items-start">
-
-            <!-- =======================================================
-                LEFT COLUMN
-            ======================================================== -->
-
+            <!-- LEFT COLUMN -->
             <div class="col-xl-7">
-
                 <div class="content-card">
-
                     <h2 class="card-section-title">
-
                         Bug Information
-
                     </h2>
-
                     <div class="row g-4">
                         <!-- Bug Title -->
                         <div class="col-md-5">
-
                             <label asp-for="Bug.BugTitle"
                                    class="form-label">
 
@@ -128,17 +90,14 @@
                                    min="0"
                                    class="form-control"
                                    placeholder="0" />
-
-                            <span asp-validation-for="Bug.NumberOfUsersImpacted"
-                                  class="text-danger">
-                            </span>                           
-
+                    
                         </div>
 
-                        <!-- Number of Users Impacted -->
-
+                        <!-- Description -->
                         <div class="col-md-6">
-                            <label asp-for="Bug.Description" class="form-label">
+
+                            <label asp-for="Bug.Description"
+                                   class="form-label">
                                 Description
                                 <span class="required">*</span>
                             </label>
@@ -148,14 +107,18 @@
                                       rows="4"
                                       maxlength="4000"
                                       placeholder="Describe the bug..."></textarea>
+
                             <div class="d-flex justify-content-end">
+
                                 <small class="text-muted">
                                     <span class="char-count">0</span> / 4000
                                 </small>
+
                             </div>
+
                             <span asp-validation-for="Bug.Description"
                                   class="text-danger">
-                            </span>                          
+                            </span>
 
                         </div>
 
@@ -249,8 +212,7 @@
 
                                 </label>
 
-                                <select asp-for="Bug.StatusId"
-                                        class="form-select">
+                                <select asp-for="Bug.StatusId" class="form-select" id="bug_statusid">
 
                                     <option value="">Select Status</option>
 
@@ -375,7 +337,7 @@
 
                         </div>
 
-                        <div class="col-6">
+                       @*  <div class="col-6">
 
                             <label class="form-label">
 
@@ -401,7 +363,7 @@
 
                             </select>
 
-                        </div>
+                        </div> *@
 
                     </div>
 
@@ -415,7 +377,7 @@
 
                     <h2 class="card-section-title">
 
-                        Bug Details
+                        Request Details
 
                     </h2>
 
@@ -491,11 +453,8 @@
 
                         <div class="col-md-6">
 
-                            <label asp-for="Bug.WorkaroundAvailable"
-                                   class="form-label">
-
+                            <label asp-for="Bug.WorkaroundAvailable" class="form-label">
                                 Workaround Available
-
                             </label>
 
                             <select asp-for="Bug.WorkaroundAvailable"
@@ -534,6 +493,21 @@
 
                         </div>
 
+                        <!-- Bug Type -->
+                        <div class="col-md-6">
+
+                            <label asp-for="Bug.BugTypeId" class="form-label">
+                                Issue Type
+                            </label>
+                            <select asp-for="Bug.BugTypeId" class="form-select">
+                                <option value="">Select Type</option>
+                                <option value="1">Bug</option>
+                                <option value="2">Enhancement</option>
+                            </select>
+                            <span asp-validation-for="Bug.BugTypeId" class="text-danger"> </span>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -545,7 +519,7 @@
             LIFECYCLE & EFFORT
         ============================================================ -->
 
-        <div class="content-card mt-4">
+        <div class="content-card mt-4" id="bug_lifecycle">
 
             <h2 class="card-section-title">
 
@@ -559,13 +533,9 @@
 
             <div class="row g-4">
 
-                <div class="col-lg-3">
-
-                    <label asp-for="Bug.StartDate"
-                           class="form-label">
-
+                <div class="col-lg-4">
+                    <label asp-for="Bug.StartDate" class="form-label">
                         Start Date
-
                     </label>
 
                     <input asp-for="Bug.StartDate"
@@ -575,16 +545,11 @@
                     <span asp-validation-for="Bug.StartDate"
                           class="text-danger">
                     </span>
-
                 </div>
 
-                <div class="col-lg-3">
-
-                    <label asp-for="Bug.EndDate"
-                           class="form-label">
-
+                <div class="col-lg-4">
+                    <label asp-for="Bug.EndDate" class="form-label">
                         End Date
-
                     </label>
 
                     <input asp-for="Bug.EndDate"
@@ -594,140 +559,43 @@
                     <span asp-validation-for="Bug.EndDate"
                           class="text-danger">
                     </span>
-
                 </div>
 
-                <div class="col-lg-3">
-
-                    <label asp-for="Bug.ProductionDeploymentDate"
-                           class="form-label">
-
-                        Production Deployment Date
-
-                    </label>
-
-                    <input asp-for="Bug.ProductionDeploymentDate"
-                           type="date"
-                           class="form-control" />
-
-                    <span asp-validation-for="Bug.ProductionDeploymentDate"
-                          class="text-danger">
-                    </span>
-
-                </div>
-
-                <div class="col-lg-3">
-
-                    <label asp-for="Bug.ReleaseDate"
-                           class="form-label">
-
+                <div class="col-lg-4" id="bug-release-date">
+                    <label asp-for="Bug.ReleaseDate" class="form-label">
                         Release Date
-
                     </label>
 
                     <input asp-for="Bug.ReleaseDate"
                            type="date"
                            class="form-control" />
-
-                    <span asp-validation-for="Bug.ReleaseDate"
-                          class="text-danger">
-                    </span>
-
                 </div>
 
             </div>
 
             <!-- =======================================================
-                Status
-            ======================================================== -->
+     Status & Effort
+======================================================== -->
 
             <div class="row g-4 mt-4">
-
-                <div class="col-lg-6">
-
-                    <label asp-for="Bug.TestingStatusId"
-                           class="form-label">
-
-                        Testing Status
-
-                    </label>
-
-                    <select asp-for="Bug.TestingStatusId"
-                            class="form-select">
-
-                        <option value="">
-
-                            Select testing status...
-
-                        </option>
-
-                        @foreach (var item in Model.TestingStatuses)
-                        {
-                            <option value="@item.Id">
-
-                                @item.Name
-
-                            </option>
-                        }
-
-                    </select>
-
-                    <span asp-validation-for="Bug.TestingStatusId"
-                          class="text-danger">
-                    </span>
-
-                </div>
-
-                <div class="col-lg-6">
-
-                    <label asp-for="Bug.ReleaseStatusId"
-                           class="form-label">
-
-                        Release Status
-
-                    </label>
-
-                    <select asp-for="Bug.ReleaseStatusId"
-                            class="form-select">
-
-                        <option value="">
-
-                            Select release status...
-
-                        </option>
-
+                <!-- Release Status -->
+                <div class="col-lg-4">
+                    <label asp-for="Bug.ReleaseStatusId" class="form-label"> Release Status </label>
+                    <select asp-for="Bug.ReleaseStatusId" class="form-select">
+                        <option value=""> Select release status...</option>
                         @foreach (var item in Model.ReleaseStatuses)
                         {
-                            <option value="@item.Id">
-
-                                @item.Name
-
-                            </option>
+                            <option value="@item.Id">@item.Name</option>
                         }
-
                     </select>
-
-                    <span asp-validation-for="Bug.ReleaseStatusId"
-                          class="text-danger">
-                    </span>
-
                 </div>
 
-            </div>
-
-            <!-- =======================================================
-                Effort
-            ======================================================== -->
-
-            <div class="row g-4 mt-4">
-
-                <div class="col-lg-6">
+                <!-- Estimated Effort -->
+                <div class="col-lg-4">
 
                     <label asp-for="Bug.EstimatedEffort"
                            class="form-label">
-
                         Estimated Effort (Hours)
-
                     </label>
 
                     <input asp-for="Bug.EstimatedEffort"
@@ -743,13 +611,12 @@
 
                 </div>
 
-                <div class="col-lg-6">
+                <!-- Actual Effort -->
+                <div class="col-lg-4">
 
                     <label asp-for="Bug.ActualEffort"
                            class="form-label">
-
                         Actual Effort (Hours)
-
                     </label>
 
                     <input asp-for="Bug.ActualEffort"
@@ -766,7 +633,6 @@
                 </div>
 
             </div>
-
         </div>
         <!-- ===========================================================
             ADDITIONAL INFORMATION
@@ -787,7 +653,7 @@
                     <label asp-for="Bug.CommentsUpdates"
                            class="form-label">
 
-                        Comments / Updates
+                        Notes
 
                     </label>
 

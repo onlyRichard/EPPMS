@@ -6,8 +6,8 @@ namespace EPPMS.Application.DTOs.OngoingTask
 {
     public class OngoingTaskUpdateDTO
     {
-        public Guid OngoingTaskId { get; set; }
-        public Guid AppId { get; set; }
+        public int OngoingTaskId { get; set; }
+        public int AppId { get; set; }
         public int TypeId { get; set; }
         public string Title { get; set; } = string.Empty;
         public string? Description { get; set; }

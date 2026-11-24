@@ -1,8 +1,6 @@
 using EPPMS.Application.DTOs.Feature;
 using EPPMS.Application.DTOs.Lookup;
 using EPPMS.Application.Interfaces.Services;
-using EPPMS.Application.Services;
-using EPPMS.Portal.ViewModels.Feature;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -12,12 +10,14 @@ public class CreateModel : PageModel
 {
     private readonly ILookupService _lookupService;
     private readonly IFeatureService _featureService;
+    private readonly ICurrentUserService _currentUserService;
 
-    public CreateModel(ILookupService lookupService, IFeatureService featureService)
+    public CreateModel(ILookupService lookupService, IFeatureService featureService, ICurrentUserService currentUserService )
     {
         ArgumentNullException.ThrowIfNull(lookupService);
         _featureService = featureService;
         _lookupService = lookupService;
+        _currentUserService = currentUserService;
     }
 
     [BindProperty]
@@ -28,6 +28,7 @@ public class CreateModel : PageModel
     public IReadOnlyList<LookupResponseDTO> Complexities { get; private set; } = [];
     public IReadOnlyList<LookupResponseDTO> Statuses { get; private set; } = [];
     public IReadOnlyList<LookupResponseDTO> Requesters { get; private set; } = [];
+    public IReadOnlyList<LookupResponseDTO> ApprovalStatus { get; private set; } = [];
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
@@ -36,6 +37,7 @@ public class CreateModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
+        
         if (!ModelState.IsValid)
         {
             await LoadLookupsAsync(cancellationToken);
@@ -44,9 +46,10 @@ public class CreateModel : PageModel
 
         try
         {
+            Feature.CreatedBy = _currentUserService.MSID;
             await _featureService.CreateFeatureAsync(Feature);
 
-            TempData["Success"] = "Application created successfully.";
+            TempData["Success"] = "Feature created successfully.";
 
             return RedirectToPage("./Index");
         }
@@ -67,7 +70,7 @@ public class CreateModel : PageModel
         Priorities = await _lookupService.GetPrioritiesAsync(cancellationToken);
         Complexities = await _lookupService.GetComplexitiesAsync(cancellationToken);
         Statuses = await _lookupService.GetStatusesAsync(cancellationToken);
-
+        ApprovalStatus = await _lookupService.GetApprovalStatusAsync(cancellationToken);    
         // Requesters = await _userService.GetLookupAsync(cancellationToken);
     }
 }

@@ -26,7 +26,7 @@ namespace EPPMS.Application.Services
         #region Queries
 
         public async Task<List<TechnicalModuleDetailsDTO>> GetTechnicalModulesAsync(
-            Guid? techModuleId = null,
+            int? techModuleId = null,
             int? technologyAreaId = null,
             int? priorityId = null,
             int? statusId = null,
@@ -40,7 +40,7 @@ namespace EPPMS.Application.Services
                 isActive);
         }
 
-        public async Task<TechnicalModuleDetailsDTO> GetTechnicalModuleDetailsAsync(Guid techModuleId)
+        public async Task<TechnicalModuleDetailsDTO> GetTechnicalModuleDetailsAsync(int techModuleId)
         {
             var technicalModule = await _technicalModuleRepository.GetTechnicalModuleByIdAsync(techModuleId);
 
@@ -65,7 +65,7 @@ namespace EPPMS.Application.Services
             return await _technicalModuleRepository.UpdateAsync(technicalModule);
         }
 
-        public async Task<bool> DeleteTechnicalModuleAsync(Guid techModuleId, string updatedBy)
+        public async Task<bool> DeleteTechnicalModuleAsync(int techModuleId, string updatedBy)
         {
             return await _technicalModuleRepository.DeleteAsync(techModuleId, updatedBy);
         }

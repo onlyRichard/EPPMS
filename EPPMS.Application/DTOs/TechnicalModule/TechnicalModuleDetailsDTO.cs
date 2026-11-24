@@ -1,35 +1,35 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.DTOs.TechnicalModule
 {
     public class TechnicalModuleDetailsDTO
     {
-        public Guid TechModuleId { get; set; }
+        public string ApplicationId { get; set; }
+        public string TechModuleId { get; set; } = string.Empty;
         public string TechModule { get; set; } = string.Empty;
-        public int TechnologyAreaId { get; set; }
+        public string TechnologyAreaId { get; set; } = string.Empty;
         public string TechnologyArea { get; set; } = string.Empty;
-        public string TaskTitle { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        public string? Reason { get; set; }
-        public int PriorityId { get; set; }
+        public string ApprovalStatus { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        //public string Reason { get; set; } = string.Empty;
+        public string PriorityId { get; set; } = string.Empty;
         public string Priority { get; set; } = string.Empty;
-        public int StatusId { get; set; }
+        public string StatusId { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
-        public DateTime? PlannedStart { get; set; }
-        public DateTime? TargetCompletion { get; set; }
-        public DateTime? ActualStart { get; set; }
-        public DateTime? ActualCompletion { get; set; }
-        public decimal? EstimatedEffort { get; set; }
-        public decimal? ActualEffort { get; set; }
-        public string? ReleaseImpact { get; set; }
-        public string? LatestUpdate { get; set; }
-        public string? Notes { get; set; }
+        public string PlannedStart { get; set; } = string.Empty;
+        public string TargetCompletion { get; set; } = string.Empty;
+        public string ActualStart { get; set; } = string.Empty;
+        public string ActualCompletion { get; set; } = string.Empty;
+        public string ActualEffort { get; set; } = string.Empty;
+        public string ApproveBy { get; set; } = string.Empty;
+        public string LatestUpdate { get; set; } = string.Empty;
+        public string Notes { get; set; } = string.Empty;
         public string CreatedBy { get; set; } = string.Empty;
-        public DateTime CreatedDateTime { get; set; }
-        public string? UpdatedBy { get; set; }
-        public DateTime? UpdatedDateTime { get; set; }
-        public bool IsActive { get; set; }
+        public string CreatedDateTime { get; set; } = string.Empty;
+        public string UpdatedBy { get; set; } = string.Empty;
+        public string UpdatedDateTime { get; set; } = string.Empty;
+        public string IsActive { get; set; } = string.Empty;
+        public string ApprovalStatusId { get; set; } = string.Empty;
+        public string Application { get; set; } = string.Empty;
     }
 }

@@ -9,54 +9,92 @@ body {
     font-family: "Segoe UI", sans-serif;
 }
 
+/* ==========================================
+   LAYOUT
+========================================== */
+
 .admin-layout {
     display: flex;
     min-height: 100vh;
 }
 
 .sidebar {
-    width: 14%;
-    background: #071A38;
-    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 205px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #D9F6FA;
+    color: #000;
     display: flex;
     flex-direction: column;
     padding: 18px;
-    transition: .25s ease;
+    transition: width .25s ease;
+    z-index: 1001;
 }
 
 .main-wrapper {
+    margin-left: 205px;
     flex: 1;
     display: flex;
     flex-direction: column;
+    transition: margin-left .25s ease;
 }
 
-.top-header {
-    height: 72px;
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 28px;
-    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+/* ==========================================
+   COLLAPSED STATE
+========================================== */
+
+.admin-layout.collapsed .sidebar {
+    width: 80px;
 }
 
-.page-content {
-    flex: 1;
+.admin-layout.collapsed .main-wrapper {
+    margin-left: 80px;
 }
+
+.admin-layout.collapsed .sidebar span,
+.admin-layout.collapsed .logo-title,
+.admin-layout.collapsed .logo-subtitle,
+.admin-layout.collapsed .user-details,
+.admin-layout.collapsed .sidebar-user i {
+    display: none;
+}
+
+.admin-layout.collapsed .nav-item {
+    justify-content: center;
+    padding: 0;
+}
+
+.admin-layout.collapsed .sidebar-user {
+    justify-content: center;
+}
+
+/* ==========================================
+   SIDEBAR LOGO
+========================================== */
 
 .sidebar-logo {
-    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
 }
 
-.logo-title {
-    font-size: 34px;
-    font-weight: 700;
+    .sidebar-logo img {
+        width: 160px;
+        height: auto;
+        transition: all .25s ease;
+    }
+
+.admin-layout.collapsed .sidebar-logo img {
+    display: none;
 }
 
-.logo-subtitle {
-    font-size: 13px;
-    opacity: .8;
-}
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 .sidebar-nav {
     display: flex;
@@ -71,38 +109,42 @@ body {
     height: 48px;
     border-radius: 12px;
     padding: 0 16px;
-    color: white;
+    color: #3D3C38;
     text-decoration: none;
     transition: .2s;
 }
 
-.nav-item:hover {
-    background: rgba(255,255,255,.08);
-    color: white;
-}
+    .nav-item:hover {
+        background: #F6F2E9;
+        color: #3D3C38;
+    }
 
-.nav-item.active,
-.nav-item.active:link,
-.nav-item.active:visited {
-    background: #FFFFFF;
-    color: #FF6A13;
-    font-weight: 600;
-}
+    .nav-item.active,
+    .nav-item.active:link,
+    .nav-item.active:visited {
+        background: #F6F2E9;
+        color: #3D3C38;
+        font-weight: 600;
+    }
 
-.nav-item.active i,
-.nav-item.active span {
-    color: #FF6A13;
-}
+        .nav-item.active i,
+        .nav-item.active span {
+            color: #3D3C38;
+        }
 
-.nav-item i {
-    font-size: 20px;
-    width: 24px;
-}
+    .nav-item i {
+        width: 24px;
+        font-size: 20px;
+    }
 
 .sidebar hr {
     border-color: rgba(255,255,255,.15);
     margin: 18px 0;
 }
+
+/* ==========================================
+   SIDEBAR USER
+========================================== */
 
 .sidebar-user {
     margin-top: auto;
@@ -112,71 +154,46 @@ body {
     padding-top: 20px;
 }
 
+/* ==========================================
+   HEADER
+========================================== */
+
+.top-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 72px;
+    background: #fff;
+    border-bottom: 1px solid #E9ECEF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .menu-button {
     border: none;
     background: none;
     font-size: 34px;
     color: #071A38;
-}
-
-.header-right {
     display: flex;
     align-items: center;
-    gap: 18px;
-}
-
-.page-content {
-    flex: 1;
-    background: #F5F7FB;
-    padding: 0px;
-}
-
-.admin-layout.collapsed .sidebar {
-    width: 72px;
-}
-
-.admin-layout.collapsed .sidebar span {
-    display: none;
-}
-
-.admin-layout.collapsed .nav-item {
     justify-content: center;
-    padding: 0;
+    cursor: pointer;
 }
 
-.admin-layout.collapsed .logo-subtitle {
-    display: none;
+.header-logo {
+    height: 120px;
+    width: auto;
+    display: block;
 }
 
-.admin-layout.collapsed .logo-title {
-    font-size: 22px;
-}
-
-.admin-layout.collapsed .user-details {
-    display: none;
-}
-
-.admin-layout.collapsed .sidebar-user i {
-    display: none;
-}
-
-.admin-layout.collapsed .sidebar-user {
-    justify-content: center;
-}
-
-.admin-layout.collapsed .logo-title {
-    display: none
-}
-
-.top-header {
-    height: 60px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    border-bottom: 1px solid #E9ECEF;
-}
 
 .header-actions {
     display: flex;
@@ -184,29 +201,9 @@ body {
     gap: 24px;
 }
 
-/*Notification*/
-.header-icon {
-    position: relative;
-    border: none;
-    background: none;
-    font-size: 24px;
-    color: #071A38;
-}
-.notification-badge {
-    position: absolute;
-    top: -4px;
-    right: -8px;
-    background: #FF5A00;
-    color: white;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 11px;
-}
-/*End*/
+/* ==========================================
+   USER MENU
+========================================== */
 
 .user-menu {
     display: flex;
@@ -226,9 +223,41 @@ body {
     flex-direction: column;
 }
 
-img {
-    display: block;
-    width: 50%;
-    height: auto;
-    margin: 0 auto;
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.header-icon {
+    position: relative;
+    border: none;
+    background: none;
+    font-size: 24px;
+    color: #071A38;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: #FF5A00;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.page-content {
+    flex: 1;
+    overflow-y: auto;
+    height: calc(100vh - 72px);
+    padding: 20px;
+    background: #F5F7FB;
 }

@@ -8,16 +8,16 @@ namespace EPPMS.Application.Interfaces.Repositories
     public interface IOngoingTaskRepository
     {
         Task<List<OngoingTaskDetailsDTO>> GetOngoingTasksAsync(
-            Guid? ongoingTaskId = null,
-            Guid? appId = null,
+            int? ongoingTaskId = null,
+            int? appId = null,
             int? typeId = null,
             int? severityId = null,
             int? priorityId = null,
             int? statusId = null,
             bool isActive = true);
-        Task<OngoingTaskDetailsDTO?> GetOngoingTaskByIdAsync(Guid ongoingTaskId);
+        Task<OngoingTaskDetailsDTO?> GetOngoingTaskByIdAsync(int ongoingTaskId);
         Task<bool> CreateAsync(OngoingTaskCreateDTO ongoingTask);
         Task<bool> UpdateAsync(OngoingTaskUpdateDTO ongoingTask);
-        Task<bool> DeleteAsync(Guid ongoingTaskId, string updatedBy);
+        Task<bool> DeleteAsync(int ongoingTaskId, string updatedBy);
     }
 }

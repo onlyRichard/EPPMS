@@ -1,0 +1,501 @@
+﻿@page
+@model EPPMS.Portal.Areas.Admin.Pages.TechnicalModule.EditModel
+
+@{
+    ViewData["Title"] = "Edit Technical Module";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/admin/technicalmodule/technicalmodule-edit.css"  asp-append-version="true" />
+}
+
+<div class="container-fluid">
+
+    <div class="application-edit-page">
+
+        <form method="post" id="applicationForm">
+
+            <input type="hidden" asp-for="TechnicalModule.TechModuleId" />`
+
+            <!-- ========================================================= -->
+            <!-- Page Header -->
+            <!-- ========================================================= -->
+
+            <div class="technicalmodule-edit-header">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg">
+
+                        <h1 class="page-title">
+                            Edit Technical Module
+                        </h1>
+
+                        <p class="page-subtitle">
+                            Update technical module information and maintain module records.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-auto">
+
+                        <div class="technicalmodule-header-actions">
+
+                            <a asp-page="./Index"
+                               class="btn btn-cancel">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    id="btnUpdateTechnicalModule"
+                                    class="btn btn-update">
+
+                                <i class="bi bi-floppy me-2"></i>
+
+                                Update Module
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- General Information -->
+            <!-- ========================================================= -->
+
+            <div class="card form-section">
+
+                <div class="card-body">
+
+                    <h2 class="section-title">
+                        General Information
+                    </h2>
+
+                    <div class="row g-4">
+                        <!-- Application -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.ApplicationId" class="form-label"> Application
+                                <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="TechnicalModule.ApplicationId" class="form-select">
+                                <option value="">Select Application</option>
+
+                                @foreach (var item in Model.Applications)
+                                {
+                                    <option value="@item.Id"> @item.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="TechnicalModule.ApplicationId"
+                                  class="text-danger"></span>
+
+                        </div>
+                        <!-- Module / Title -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.TechModule"
+                                   class="form-label">
+                                Module / Title
+                                <span class="required">*</span>
+                            </label>
+
+                            <input asp-for="TechnicalModule.TechModule"
+                                   class="form-control"
+                                   maxlength="200"
+                                   placeholder="Enter module title" />
+
+                            <span asp-validation-for="TechnicalModule.TechModule"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Technology Area -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.TechnologyAreaId"
+                                   class="form-label">
+                                Technology Area
+                                <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="TechnicalModule.TechnologyAreaId"
+                                    class="form-select">
+
+                                <option value="">Select Technology Area</option>
+
+                                @foreach (var item in Model.TechnologyAreas)
+                                {
+                                    <option value="@item.Id">
+                                        @item.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="TechnicalModule.TechnologyAreaId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.PriorityId"
+                                   class="form-label">
+                                Priority
+                                <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="TechnicalModule.PriorityId"
+                                    class="form-select">
+
+                                <option value="">Select Priority</option>
+
+                                @foreach (var item in Model.Priorities)
+                                {
+                                    <option value="@item.Id">
+                                        @item.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="TechnicalModule.PriorityId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.StatusId"
+                                   class="form-label">
+                                Status
+                                <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="TechnicalModule.StatusId"
+                                    class="form-select">
+
+                                <option value="">Select Status</option>
+
+                                @foreach (var item in Model.Statuses)
+                                {
+                                    <option value="@item.Id">
+                                        @item.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="TechnicalModule.StatusId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Approval Status -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+
+                            <label asp-for="TechnicalModule.ApprovalStatus"
+                                   class="form-label">
+                                Approval Status
+                            </label>
+
+                            <select asp-for="TechnicalModule.ApprovalStatus" class="form-select" id="tech-approvalstatus">
+
+                                <option value="">Select Approval Status</option>
+
+                                @foreach (var item in Model.ApprovalStatus)
+                                {
+                                    <option value="@item.Id">
+                                        @item.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="TechnicalModule.ApprovalStatus"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Approved By -->
+                        <div class="col-xl-4 col-lg-4 col-md-6" id="tech-approvebycontainer">
+                            <label asp-for="TechnicalModule.ApproveBy" class="form-label"> Approved By </label>
+                            <input asp-for="TechnicalModule.ApproveBy" class="form-control"  maxlength="100" placeholder="Enter approver name" />
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- Content -->
+            <!-- ========================================================= -->
+
+            <div class="row g-2">
+
+                <!-- Left Column -->
+                <div class="col-xl-7">
+
+                    <div class="card form-section h-100">
+
+                        <div class="card-body">
+
+                            <h2 class="section-title">
+                                Module Details
+                            </h2>
+
+                            <div class="row g-4">
+
+                                <!-- Description -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.Description"
+                                           class="form-label">
+                                        Description
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <textarea asp-for="TechnicalModule.Description"
+                                              id="Description"
+                                              class="form-control"
+                                              rows="6"
+                                              maxlength="4000"
+                                              placeholder="Describe the technical module..."></textarea>
+
+                                    <div class="character-counter">
+                                        <span id="descriptionCounter">0 / 4000</span>
+                                    </div>
+                                </div>
+
+                               @*  <!-- Reason -->
+                                <div class="col-md-6">
+                                    <label asp-for="TechnicalModule.Reason" class="form-label"> Reason </label>
+                                    <textarea asp-for="TechnicalModule.Reason" id="Reason" class="form-control" rows="6" maxlength="1000" placeholder="Enter business or technical justification..."></textarea>
+                                    <div class="character-counter"><span id="reasonCounter">0 / 1000</span></div>
+                                </div> *@
+
+                                <!-- Latest Update -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.LatestUpdate"
+                                           class="form-label">
+                                        Latest Update
+                                    </label>
+
+                                    <textarea asp-for="TechnicalModule.LatestUpdate"
+                                              id="LatestUpdate"
+                                              class="form-control"
+                                              rows="4"
+                                              maxlength="1000"
+                                              placeholder="Provide the latest implementation update..."></textarea>
+
+                                    <div class="character-counter">
+                                        <span id="latestUpdateCounter">0 / 1000</span>
+                                    </div>
+                                </div>
+
+                                <!-- Notes -->
+                                <div class="col-12">
+
+                                    <label asp-for="TechnicalModule.Notes"
+                                           class="form-label">
+                                        Notes
+                                    </label>
+
+                                    <textarea asp-for="TechnicalModule.Notes"
+                                              id="Notes"
+                                              class="form-control"
+                                              rows="4"
+                                              maxlength="1000"
+                                              placeholder="Additional notes..."></textarea>
+
+                                    <div class="character-counter">
+                                        <span id="notesCounter">0 / 1000</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-xl-5">
+                    <div class="card form-section h-100">
+                        <div class="card-body">
+                            <h2 class="section-title">
+                                Schedule & Effort
+                            </h2>
+
+                            <div class="row g-4">
+
+                                <!-- Planned Start -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.PlannedStart"
+                                           class="form-label">
+                                        Planned Start
+                                       
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.PlannedStart"
+                                           type="date"
+                                           value="@(DateTime.TryParse(Model.TechnicalModule.PlannedStart, out var plannedStart)
+                                                ? plannedStart.ToString("yyyy-MM-dd")
+                                                : "")"
+                                           class="form-control" />
+                                </div>
+
+                                <!-- Target Completion -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.TargetCompletion"
+                                           class="form-label">
+                                        Target Completion
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.TargetCompletion"
+                                           type="date"
+                                           value="@(DateTime.TryParse(Model.TechnicalModule.TargetCompletion, out var targetCompletion)
+                                                ? targetCompletion.ToString("yyyy-MM-dd")
+                                                : "")"
+                                           class="form-control" />
+
+                                </div>
+
+                                <!-- Actual Start -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.ActualStart"
+                                           class="form-label">
+                                        Actual Start
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.ActualStart"
+                                           type="date"
+                                           value="@(DateTime.TryParse(Model.TechnicalModule.ActualStart, out var actualStart)
+                                                ? actualStart.ToString("yyyy-MM-dd")
+                                                : "")"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="TechnicalModule.ActualStart"
+                                          class="text-danger"></span>
+
+                                </div>
+
+                                <!-- Actual Completion -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.ActualCompletion"
+                                           class="form-label">
+                                        Actual Completion
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.ActualCompletion"
+                                           type="date"
+                                           value="@(DateTime.TryParse(Model.TechnicalModule.ActualCompletion, out var actualCompletion)
+                                                ? actualCompletion.ToString("yyyy-MM-dd")
+                                                : "")"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="TechnicalModule.ActualCompletion"
+                                          class="text-danger"></span>
+
+                                </div>
+
+                                <!-- Estimated Effort -->
+                                @* <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.EstimatedEffort"
+                                           class="form-label">
+                                        Estimated Effort
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.EstimatedEffort"
+                                           type="number"
+                                           class="form-control"
+                                           step="0.01"
+                                           min="0"
+                                           placeholder="e.g. 40.00" />
+
+                                    <small class="form-text text-muted">
+                                        Planned implementation effort.
+                                    </small>
+                                </div>
+ *@
+                                <!-- Actual Effort -->
+                                <div class="col-md-6">
+
+                                    <label asp-for="TechnicalModule.ActualEffort"
+                                           class="form-label">
+                                        Actual Effort
+                                    </label>
+
+                                    <input asp-for="TechnicalModule.ActualEffort"
+                                           type="number"
+                                           class="form-control"
+                                           step="0.01"
+                                           min="0"
+                                           placeholder="e.g. 38.50" />
+
+                                    <small class="form-text text-muted">
+                                        Actual implementation effort.
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- Required Fields -->
+            <!-- ========================================================= -->
+
+            <div class="row mt-4">
+
+                <div class="col-12">
+
+                    <div class="required-fields-note">
+
+                        <span class="required">*</span>
+
+                        Fields marked with an asterisk (*) are required.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/admin/technicalmodule/technicalmodule-edit.js"></script>
+}

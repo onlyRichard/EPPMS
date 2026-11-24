@@ -1,37 +1,36 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.DTOs.Feature
 {
     public class FeatureDetailsDTO
     {
-        public Guid FeatureId { get; set; }
-        public Guid AppId { get; set; }
+        public string FeatureId { get; set; } = string.Empty;
+        public string AppId { get; set; } = string.Empty;
         public string ApplicationModule { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
-        public int RequestTypeId { get; set; }
+        public string RequestTypeId { get; set; } = string.Empty;
         public string RequestType { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string RequestedBy { get; set; } = string.Empty;
-        public DateTime DateRaised { get; set; }
+        public string DateRaised { get; set; } = string.Empty;
         public string BusinessNeed { get; set; } = string.Empty;
         public string ExpectedValue { get; set; } = string.Empty;
-        public int PriorityId { get; set; }
+        public string PriorityId { get; set; } = string.Empty;
         public string Priority { get; set; } = string.Empty;
-        public int UsersImpacted { get; set; }
+        public string UsersImpacted { get; set; } = string.Empty;
         public string InitialTechAssessment { get; set; } = string.Empty;
-        public int ComplexityId { get; set; }
-        public string Complexity { get; set; } = string.Empty;
-        public decimal ApproxEffort { get; set; }
-        public int StatusId { get; set; }
+        public string ApprovalStatusId { get; set; } = string.Empty;
+        public string ApprovalStatus { get; set; } = string.Empty;
+        public string ApproxEffort { get; set; } = string.Empty;
+        public string StatusId { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
-        public DateTime? TargetRelease { get; set; }
-        public string? LinksNotes { get; set; }
+        public string TargetRelease { get; set; } = string.Empty;
+        public string LinksNotes { get; set; } = string.Empty;
         public string CreatedBy { get; set; } = string.Empty;
-        public DateTime CreatedDateTime { get; set; }
-        public string? UpdatedBy { get; set; }
-        public DateTime? UpdatedDateTime { get; set; }
-        public bool IsActive { get; set; }
+        public string CreatedDateTime { get; set; } = string.Empty;
+        public string UpdatedBy { get; set; } = string.Empty;
+        public string UpdatedDateTime { get; set; } = string.Empty;
+        public string IsActive { get; set; } = string.Empty;
+        public string ApproveBy { get; set; } = string.Empty;
     }
 }

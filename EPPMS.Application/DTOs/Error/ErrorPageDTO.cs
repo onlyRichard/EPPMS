@@ -15,6 +15,6 @@ namespace EPPMS.Application.DTOs.Error
         public bool ShowDashboardButton { get; set; } = true;
         public string DashboardUrl { get; set; } = "/";
         public string SupportContact { get; set; }
-            = "EPPMS Administrator";
+            = "OPX -  Mission Control \r\n\"Operational Excellence Portfolio & Value Management Platform\"";
     }
 }

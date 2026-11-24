@@ -7,14 +7,14 @@ namespace EPPMS.Application.Interfaces.Services
         #region Queries
 
         Task<List<BugDetailsDTO>> GetBugsAsync(
-            Guid? bugId = null,
-            Guid? appId = null,
+            int? bugId = null,
+            int? appId = null,
             int? severityId = null,
             int? priorityId = null,
             int? statusId = null,
             bool isActive = true);
 
-        Task<BugDetailsDTO> GetBugDetailsAsync(Guid bugId);
+        Task<BugDetailsDTO> GetBugDetailsAsync(int bugId);
 
         #endregion
 
@@ -24,7 +24,7 @@ namespace EPPMS.Application.Interfaces.Services
 
         Task<bool> UpdateBugAsync(BugUpdateDTO bug);
 
-        Task<bool> DeleteBugAsync(Guid bugId, string updatedBy);
+        Task<bool> DeleteBugAsync(int bugId, string updatedBy);
 
         #endregion
     }

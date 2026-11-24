@@ -227,7 +227,7 @@ namespace EPPMS.Infrastructure.Repositories
                     projects.Add(
                         new DashboardProjectLookupDTO
                         {
-                            Id = reader.GetGuid(reader.GetOrdinal("Id")),
+                            Id = reader.GetInt32(reader.GetOrdinal("Id")),
                             Name = reader.GetString(reader.GetOrdinal("Name"))
                         });
                 }
@@ -241,7 +241,7 @@ namespace EPPMS.Infrastructure.Repositories
             // Project Breakdown
             // ================================================================
 
-            Dictionary<Guid, DashboardProjectBreakdownDTO> projectBreakdown =
+            Dictionary<int, DashboardProjectBreakdownDTO> projectBreakdown =
                 projects.ToDictionary(project => project.Id, project => new DashboardProjectBreakdownDTO                    {
                         ProjectId = project.Id,
                         ProjectName = project.Name,
@@ -261,7 +261,7 @@ namespace EPPMS.Infrastructure.Repositories
             {
                 while (await reader.ReadAsync(cancellationToken))
                 {
-                    Guid projectId = reader.GetGuid(reader.GetOrdinal("ProjectId"));
+                    int projectId = reader.GetInt32(reader.GetOrdinal("ProjectId"));
                     string projectName = reader.GetString(reader.GetOrdinal("ProjectName"));
                     if (!projectBreakdown.TryGetValue(projectId, out DashboardProjectBreakdownDTO? breakdown))
                     {

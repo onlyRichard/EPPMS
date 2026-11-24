@@ -13,243 +13,139 @@
 <div class="technicalmodule-create-page">
 
     <form id="technicalModuleForm" method="post" novalidate>
-
-        @Html.AntiForgeryToken()
-
         <!-- ========================================================= -->
         <!-- Page Header -->
         <!-- ========================================================= -->
-
         <div class="technicalmodule-create-header">
-
             <div class="row align-items-center">
-
                 <div class="col-lg">
-
                     <h1 class="page-title">
-
                         Add Technical Module
-
                     </h1>
-
                     <p class="page-subtitle">
-
                         Create a new technical module and configure its details.
-
                     </p>
-
                 </div>
-
                 <div class="col-lg-auto">
-
                     <div class="technicalmodule-header-actions">
-
-                        <a asp-page="./Index"
-                           class="btn btn-cancel">
-
+                        <a asp-page="./Index" class="btn btn-cancel">
                             Cancel
-
                         </a>
-
-                        <button type="submit"
-                                id="btnSaveTechnicalModule"
-                                class="btn btn-save">
-
+                        <button type="submit" id="btnSaveTechnicalModule" class="btn btn-save">
                             <i class="bi bi-floppy me-2"></i>
-
                             Save Module
-
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
         <!-- ========================================================= -->
         <!-- General Information -->
         <!-- ========================================================= -->
-
         <div class="card form-section">
-
             <div class="card-body">
-
-                <h2 class="section-title">
-
-                    General Information
-
-                </h2>
-
+                <h2 class="section-title"> General Information </h2>
                 <div class="row g-4">
-
-                    <!-- Module / Title -->
-
-                    <div class="col-xl-4 col-lg-6">
-
-                        <label asp-for="TechnicalModule.TechModule"
-                               class="form-label">
-
-                            Module / Title
-
+                    <!-- Application -->
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.ApplicationId" class="form-label">Application
                             <span class="required">*</span>
-
                         </label>
 
-                        <input asp-for="TechnicalModule.TechModule"
-                               class="form-control"
-                               maxlength="200"
-                               placeholder="Enter module title" />
-
-                        <span asp-validation-for="TechnicalModule.TechModule"
-                              class="text-danger">
-                        </span>
-
+                        <select asp-for="TechnicalModule.ApplicationId" class="form-select">
+                            <option value="">Select Application</option>
+                            @foreach (var item in Model.Applications)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="TechnicalModule.ApplicationId" class="text-danger"></span>
+                    </div>
+                    <!-- Module / Title -->
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.TechModule" class="form-label">
+                            Module / Title
+                            <span class="required">*</span>
+                        </label>
+                        <input asp-for="TechnicalModule.TechModule" class="form-control" maxlength="200" placeholder="Enter module title" />
+                        <span asp-validation-for="TechnicalModule.TechModule" class="text-danger"></span>
                     </div>
 
                     <!-- Technology Area -->
-
-                    <div class="col-xl-4 col-lg-6">
-
-                        <label asp-for="TechnicalModule.TechnologyAreaId"
-                               class="form-label">
-
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.TechnologyAreaId" class="form-label">
                             Technology Area
-
                             <span class="required">*</span>
-
                         </label>
 
-                        <select asp-for="TechnicalModule.TechnologyAreaId"
-                                class="form-select">
-
-                            <option value="">
-
-                                Select Technology Area
-
-                            </option>
-
+                        <select asp-for="TechnicalModule.TechnologyAreaId" class="form-select">
+                            <option value="">Select Technology Area</option>
                             @foreach (var item in Model.TechnologyAreas)
                             {
-                                <option value="@item.Id">
-
-                                    @item.Name
-
-                                </option>
+                                <option value="@item.Id">@item.Name</option>
                             }
-
                         </select>
-
-                        <span asp-validation-for="TechnicalModule.TechnologyAreaId"
-                              class="text-danger">
-                        </span>
-
-                    </div>
-
-                    <!-- Feature -->
-
-                    <div class="col-xl-4 col-lg-12">
-
-                        <label asp-for="TechnicalModule.TaskTitle"
-                               class="form-label">
-
-                            Task Title
-
-                            <span class="required">*</span>
-
-                        </label>
-
-                        <input asp-for="TechnicalModule.TaskTitle"
-                               class="form-control"
-                               maxlength="250"
-                               placeholder="Enter feature" />
-
-                        <span asp-validation-for="TechnicalModule.TaskTitle"
-                              class="text-danger">
-                        </span>
-
+                        <span asp-validation-for="TechnicalModule.TechnologyAreaId" class="text-danger"></span>
                     </div>
 
                     <!-- Priority -->
-
-                    <div class="col-xl-6 col-lg-6">
-
-                        <label asp-for="TechnicalModule.PriorityId"
-                               class="form-label">
-
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.PriorityId" class="form-label">
                             Priority
-
                             <span class="required">*</span>
-
                         </label>
-
-                        <select asp-for="TechnicalModule.PriorityId"
-                                class="form-select">
-
-                            <option value="">
-
-                                Select Priority
-
-                            </option>
-
+                        <select asp-for="TechnicalModule.PriorityId" class="form-select">
+                            <option value="">Select Priority</option>
                             @foreach (var item in Model.Priorities)
                             {
-                                <option value="@item.Id">
-
-                                    @item.Name
-
-                                </option>
+                                <option value="@item.Id">@item.Name</option>
                             }
-
                         </select>
-
-                        <span asp-validation-for="TechnicalModule.PriorityId"
-                              class="text-danger">
-                        </span>
-
+                        <span asp-validation-for="TechnicalModule.PriorityId" class="text-danger"></span>
                     </div>
 
                     <!-- Status -->
-
-                    <div class="col-xl-6 col-lg-6">
-
-                        <label asp-for="TechnicalModule.StatusId"
-                               class="form-label">
-
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.StatusId" class="form-label">
                             Status
-
                             <span class="required">*</span>
-
                         </label>
 
-                        <select asp-for="TechnicalModule.StatusId"
-                                class="form-select">
-
-                            <option value="">
-
-                                Select Status
-
-                            </option>
-
+                        <select asp-for="TechnicalModule.StatusId"  class="form-select">
+                            <option value="">Select Status</option>
                             @foreach (var item in Model.Statuses)
                             {
-                                <option value="@item.Id">
-
-                                    @item.Name
-
-                                </option>
+                                <option value="@item.Id">@item.Name</option>
                             }
-
                         </select>
-
-                        <span asp-validation-for="TechnicalModule.StatusId"
-                              class="text-danger">
-                        </span>
-
+                        <span asp-validation-for="TechnicalModule.StatusId"  class="text-danger"></span>
                     </div>
 
+                    <!-- Approval Status -->
+                    <div class="col-xl-4 col-lg-4 col-md-6">
+                        <label asp-for="TechnicalModule.ApprovalStatusId" class="form-label">
+                            Approval Status
+                        </label>
+
+                        <select asp-for="TechnicalModule.ApprovalStatusId" class="form-select" id="tech-approvalstatus">
+                            <option value="">Select Approval Status</option>
+                            @foreach (var item in Model.ApprovalStatus)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="TechnicalModule.ApprovalStatusId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Approved By -->
+                    <div class="col-xl-4 col-lg-4 col-md-6" id="tech-approvebycontainer">
+                        <label asp-for="TechnicalModule.ApproveBy" class="form-label">
+                            Approved By
+                        </label>
+
+                        <input asp-for="TechnicalModule.ApproveBy" class="form-control" maxlength="100" placeholder="Enter approver name" />
+                        <span asp-validation-for="TechnicalModule.ApproveBy" class="text-danger"></span>
+                    </div>
 
                 </div>
 
@@ -310,7 +206,7 @@
 
                             <!-- Reason -->
 
-                            <div class="col-md-6">
+                           @*  <div class="col-md-6">
 
                                 <label asp-for="TechnicalModule.Reason"
                                        class="form-label">
@@ -335,9 +231,9 @@
                                 <span asp-validation-for="TechnicalModule.Reason"
                                       class="text-danger"></span>
 
-                            </div>
+                            </div> *@
 
-                            <!-- Release Impact -->
+                           @*  <!-- Release Impact -->
 
                             <div class="col-md-6">
 
@@ -364,7 +260,7 @@
                                 <span asp-validation-for="TechnicalModule.ReleaseImpact"
                                       class="text-danger"></span>
 
-                            </div>
+                            </div> *@
 
                             <!-- Latest Update -->
 
@@ -537,7 +433,7 @@
 
                             <!-- Estimated Effort -->
 
-                            <div class="col-md-6">
+                            @* <div class="col-md-6">
 
                                 <label asp-for="TechnicalModule.EstimatedEffort"
                                        class="form-label">
@@ -563,10 +459,9 @@
                                       class="text-danger">
                                 </span>
 
-                            </div>
+                            </div> *@
 
                             <!-- Actual Effort -->
-
                             <div class="col-md-6">
 
                                 <label asp-for="TechnicalModule.ActualEffort"

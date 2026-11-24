@@ -4,6 +4,7 @@ using EPPMS.Application.Interfaces.Services;
 
 namespace EPPMS.Application.Services
 {
+
     public sealed class LookupService : ILookupService
     {
         #region Fields
@@ -81,6 +82,26 @@ namespace EPPMS.Application.Services
             return await _lookupRepository.GetApplicationAsync(cancellationToken);
         }
 
+        public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetFeatureAsync(int appId, CancellationToken cancellationToken)
+        {
+            return await _lookupRepository.GetFeatureAsync(appId, cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetTechnicalModuleAsync(int appId, CancellationToken cancellationToken)
+        {
+            return await _lookupRepository.GetTechnicalModuleAsync(appId, cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetBugAsync(CancellationToken cancellationToken)
+        {
+            return await _lookupRepository.GetBugAsync(cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<LookupResponseDTO>> GetApprovalStatusAsync(CancellationToken cancellationToken)
+        {
+            return await _lookupRepository.GetApprovalStatusAsync(cancellationToken);
+        }
+
         public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetFeatureAsync(CancellationToken cancellationToken)
         {
             return await _lookupRepository.GetFeatureAsync(cancellationToken);
@@ -89,11 +110,6 @@ namespace EPPMS.Application.Services
         public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetTechnicalModuleAsync(CancellationToken cancellationToken)
         {
             return await _lookupRepository.GetTechnicalModuleAsync(cancellationToken);
-        }
-
-        public async Task<IReadOnlyList<ModulesLookupResponseDTO>> GetBugAsync(CancellationToken cancellationToken)
-        {
-            return await _lookupRepository.GetBugAsync(cancellationToken);
         }
 
         #endregion

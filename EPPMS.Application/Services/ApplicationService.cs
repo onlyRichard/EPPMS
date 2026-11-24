@@ -37,14 +37,13 @@ namespace EPPMS.Application.Services
                 isActive);
         }
 
-        public async Task<ApplicationListResponseDTO> GetApplicationDetailsAsync(Guid appId)
+        public async Task<ApplicationListResponseDTO> GetApplicationDetailsAsync(int appId)
         {
             var application = await _applicationRepository.GetApplicationByIdAsync(appId);
 
             if (application is null)
             {
-                throw new NotFoundException(
-                    $"Application '{appId}' was not found.");
+                throw new NotFoundException($"Application '{appId}' was not found.");
             }
 
             return application;
@@ -64,7 +63,7 @@ namespace EPPMS.Application.Services
             return await _applicationRepository.UpdateAsync(application);
         }
 
-        public async Task<bool> DeleteApplicationAsync(Guid appId, string updatedBy)
+        public async Task<bool> DeleteApplicationAsync(int appId, string updatedBy)
         {
             return await _applicationRepository.DeleteAsync(appId, updatedBy);
         }

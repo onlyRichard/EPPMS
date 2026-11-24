@@ -9,15 +9,15 @@ namespace EPPMS.Application.Interfaces.Repositories
     {
         Task<List<FeatureDetailsDTO>> GetFeaturesAsync(
         string? search = null,
-        Guid? appId = null,
+        int? appId = null,
         int? priorityId = null,
         int? statusId = null,
         int? requestTypeId = null,
         bool isActive = true);
 
-        Task<FeatureDetailsDTO?> GetFeatureByIdAsync(Guid featureId);
+        Task<FeatureDetailsDTO?> GetFeatureByIdAsync(int featureId);
         Task<bool> CreateAsync(FeatureCreateDTO feature);
         Task<bool> UpdateAsync(FeatureUpdateDTO feature);
-        Task<bool> DeleteAsync(Guid featureId,string updatedBy);
+        Task<bool> DeleteAsync(int featureId,string updatedBy);
     }
 }

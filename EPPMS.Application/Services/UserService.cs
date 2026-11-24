@@ -2,6 +2,7 @@
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Application.Interfaces.Services;
+using System.Text.Json.Serialization;
 
 namespace EPPMS.Application.Services
 {
@@ -30,7 +31,7 @@ namespace EPPMS.Application.Services
 
             if (user is null)
             {
-                throw new NotFoundException($"User '{msid}' was not found.");
+                return user;
             }
             return user;
         }

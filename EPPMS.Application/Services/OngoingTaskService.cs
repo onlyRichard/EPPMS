@@ -25,8 +25,8 @@ namespace EPPMS.Application.Services
         #region Queries
 
         public async Task<List<OngoingTaskDetailsDTO>> GetOngoingTasksAsync(
-            Guid? ongoingTaskId = null,
-            Guid? appId = null,
+            int? ongoingTaskId = null,
+            int? appId = null,
             int? typeId = null,
             int? severityId = null,
             int? priorityId = null,
@@ -43,7 +43,7 @@ namespace EPPMS.Application.Services
                 isActive);
         }
 
-        public async Task<OngoingTaskDetailsDTO> GetOngoingTaskDetailsAsync(Guid ongoingTaskId)
+        public async Task<OngoingTaskDetailsDTO> GetOngoingTaskDetailsAsync(int ongoingTaskId)
         {
             var ongoingTask = await _ongoingTaskRepository
                 .GetOngoingTaskByIdAsync(ongoingTaskId);
@@ -66,7 +66,7 @@ namespace EPPMS.Application.Services
         {
             return await _ongoingTaskRepository.UpdateAsync(ongoingTask);
         }
-        public async Task<bool> DeleteOngoingTaskAsync(Guid ongoingTaskId, string updatedBy)
+        public async Task<bool> DeleteOngoingTaskAsync(int ongoingTaskId, string updatedBy)
         {
             return await _ongoingTaskRepository.DeleteAsync(ongoingTaskId, updatedBy);
         }

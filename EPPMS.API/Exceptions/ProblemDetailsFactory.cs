@@ -17,7 +17,7 @@ namespace EPPMS.API.Exceptions
                 ValidationException validationException => CreateValidationProblemDetails(validationException, traceId, instance),
                 NotFoundException notFoundException => CreateProblemDetails(StatusCodes.Status404NotFound,"Resource Not Found",notFoundException.Message,traceId,instance),
                 ConflictException conflictException => CreateProblemDetails(StatusCodes.Status409Conflict,"Conflict",conflictException.Message,traceId,instance),
-                UnauthorizedOperationException unauthorizedException => CreateProblemDetails(StatusCodes.Status403Forbidden,"Forbidden",unauthorizedException.Message,traceId,instance),
+                //UnauthorizedOperationException unauthorizedException => CreateProblemDetails(StatusCodes.Status403Forbidden,"Forbidden",unauthorizedException.Message,traceId,instance),
                 BusinessRuleException businessRuleException => CreateProblemDetails(StatusCodes.Status422UnprocessableEntity, "Business Rule Violation",businessRuleException.Message,traceId,instance),
                 _ => CreateProblemDetails(StatusCodes.Status500InternalServerError,"Internal Server Error","An unexpected error occurred.",traceId,instance)
             };
@@ -54,7 +54,7 @@ namespace EPPMS.API.Exceptions
                 Detail = exception.Message,
                 Instance = instance,
                 TraceId = traceId,
-                Errors = exception.Errors
+                //Errors = exception.Errors
             };
         }
         #endregion

@@ -7,13 +7,11 @@
 
 @section Styles
 {
-    <link href="~/css/admin/application/applicationindex.css"  rel="stylesheet"  asp-append-version="true" />
+    <link href="~/css/admin/application/applicationindex.css"  rel="stylesheet"asp-append-version="true" />
 }
 
 <div class="applications-page">
-    <!-- ==========================================
-         Application Header
-    =========================================== -->
+    <!-- Application Header -->
     <section class="application-header">
         <div class="row align-items-center">
             <!-- Left -->
@@ -21,7 +19,6 @@
                 <h1 class="page-title">Applications</h1>
                 <p class="page-subtitle">Manage registered applications and product modules. </p>
             </div>
-
             <!-- Right -->
             <div class="col-xl-7 col-lg-12">
                 <div class="application-toolbar-container">
@@ -32,7 +29,7 @@
                             <button type="button" class="application-search-button"> <i class="bi bi-search"></i> </button>
                         </div> *@
                         <!-- Health Filter -->
-                        <div class="dropdown">
+                       @*  <div class="dropdown">
                             <button class="btn application-filter-button dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                 <i class="bi bi-funnel"></i>
                                 Health Filter
@@ -43,9 +40,9 @@
                                 <li><a class="dropdown-item" href="#">Warning</a></li>
                                 <li><a class="dropdown-item" href="#">Critical</a></li>
                             </ul>
-                        </div>
+                        </div> *@
                         <!-- More Actions -->
-                        <div class="dropdown">
+                       @*  <div class="dropdown">
                             <button class="btn application-filter-button dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                 More Actions
                             </button>
@@ -53,12 +50,12 @@
                                 <li><a class="dropdown-item" href="#">Export</a></li>
                                 <li><a class="dropdown-item" href="#">Import</a></li>
                             </ul>
-                        </div>
+                        </div> *@
 
                         <!-- New Application -->
                         <a asp-page="./Create"
                                class="btn application-create-button"
-                               style="position:relative; z-index:9999;">
+                               style="position:relative">
                             <i class="bi bi-plus-lg"></i>
                             New Application
                         </a>
@@ -68,20 +65,18 @@
         </div>
     </section>
 
-    <!-- ==========================================
-         Statistics
-    =========================================== -->
+    <!-- Statistics -->
     <section class="statistics-section">
-        <div class="row g-3">
+        <div class="application-stat-grid">
             <!-- Total Applications -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+            <div class="col">
                 <article class="stat-card">
                     <div class="stat-icon stat-primary">
                         <i class="bi bi-grid-3x2-gap"></i>
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-title">
-                            Total<br/>Applications
+                            Total
                         </h3>
                         <div class="stat-value">
                            @Model.Applications.Count()
@@ -96,18 +91,18 @@
             </div>
 
             <!-- Healthy -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+            <div class="col">
                 <article class="stat-card">
                     <div class="stat-icon stat-success">
                         <i class="bi bi-heart-pulse"></i>
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-title">
-                            Healthy Applications
+                            Healthy
                         </h3>
                         <div class="stat-value">
-                            @(Model.Applications.Where(x => x.CurrentHealth == "Excellent").Count() +
-                              Model.Applications.Where(x => x.CurrentHealth == "Good").Count())
+                            @(Model.Applications.Where(x => x.CurrentHealth == "Healthy").Count()) @* +
+                              Model.Applications.Where(x => x.CurrentHealth == "Good").Count()) *@
                         </div>
                        @*  <div class="stat-change positive">
                             <i class="bi bi-arrow-up"></i>
@@ -118,14 +113,14 @@
                 </article>
             </div>
             <!-- Warning -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+            <div class="col">
                 <article class="stat-card">
                     <div class="stat-icon stat-warning">
                         <i class="bi bi-exclamation-triangle"></i>
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-title">
-                            Warning Applications
+                            Warning
                         </h3>
                         <div class="stat-value">
                             @Model.Applications.Where(x => x.CurrentHealth == "Warning").Count()
@@ -135,14 +130,14 @@
             </div>
 
             <!-- Critical -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+            <div class="col">
                 <article class="stat-card">
                     <div class="stat-icon stat-danger">
                         <i class="bi bi-shield-exclamation"></i>
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-title">
-                            Critical Applications
+                            Critical
                         </h3>
                         <div class="stat-value">
                             @Model.Applications.Where(x => x.CurrentHealth == "Critical").Count()
@@ -157,17 +152,17 @@
             </div>
 
             <!-- Recently Updated -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+            <div class="col">
                 <article class="stat-card">
                     <div class="stat-icon stat-info">
                         <i class="bi bi-clock-history"></i>
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-title">
-                            Recently<br />Updated
+                            Pending Provision
                         </h3>
                         <div class="stat-value">
-                            18
+                            @Model.Applications.Where(x => x.CurrentHealth == "Pending Provision").Count()
                         </div>
                      @*    <div class="stat-change positive">
                             <i class="bi bi-arrow-up"></i>
@@ -178,7 +173,7 @@
                 </article>
             </div>
 
-            <!-- Without Features -->
+            @* <!-- Without Features -->
             <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                 <article class="stat-card">
                     <div class="stat-icon stat-secondary">
@@ -189,194 +184,238 @@
                             Without <br />Features
                         </h3>
                         <div class="stat-value">
-                            5
+                           
                         </div>
-                      @*   <div class="stat-change negative">
+                         <div class="stat-change negative">
                             <i class="bi bi-arrow-down"></i>
                             <span>5%</span>
                             <small>vs last month</small>
-                        </div> *@
+                        </div> 
                     </div>
                 </article>
-            </div>
+            </div> *@
         </div>
     </section>
-    <!-- ==========================================
-         Application List
-    =========================================== -->
-    <section class="application-list">
-        <div class="application-list-card">
-            <!-- Header -->
-            <div class="application-list-header">
+    <!-- Application List -->
+    <section class="application-table-section">
+        <div class="card application-table-card">
+            <div class="card-header application-table-header">
                 <div>
-                    <h2 class="application-list-title">
-                        Application List
-                    </h2>
-                    <p class="application-list-subtitle">
-                        Showing @Model.Applications.Count application(s)
-                    </p>
+                    <h5 class="table-title"> Application List </h5>
+                    <span class="table-subtitle">Showing @Model.Applications.Count application(s) </span>
                 </div>
             </div>
-            @if (!Model.Applications.Any())
-            {
-                <div class="application-empty-state">
-                    <i class="bi bi-grid-3x2-gap"></i>
-                    <h4>
-                        No applications found
-                    </h4>
-                    <p>
-                        There are currently no registered applications.
-                    </p>
-                </div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table application-table">
-                        <colgroup>
-                            <col style="width:22%;" />
-                            <col style="width:26%;" />
-                            <col style="width:12%;" />
-                            <col style="width:18%;" />
-                            <col style="width:10%;" />
-                            <col style="width:12%;" />
-                            <col style="width:6%;" />
-                        </colgroup>
-                        <thead>
-                            <tr>
-                                <th class="text-center">Application / Module</th> 
-                                <th class="text-center">Purpose</th>
-                                <th class="text-center">Current Health</th>
-                                <th class="text-center">Technical Details</th>
-                                <th class="text-center">Updated By</th>
-                                <th class="text-center">Updated Date</th>
-                                <th class="text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var application in Model.Applications)
-                            {
+
+            <div class="card-body p-0">
+
+                @if (!Model.Applications.Any())
+                {
+                    <div class="application empty-state">
+
+                        <i class="bi bi-bug empty-icon"></i>
+
+                        <h4>
+                            No Application/s Found
+                        </h4>
+
+                        <p>
+                            There are currently no application/s available.
+                        </p>
+
+                        <a asp-page="./Create" class="btn bug-create-button">
+
+                            <i class="bi bi-grid-3x2-gap"></i>
+
+                            Report First Application
+
+                        </a>
+
+                    </div>                    
+                }
+                else
+                {
+                    <div class="table-responsive">
+
+                        <table class="table application-table">
+@* 
+                            <colgroup>
+                                <col style="width:22%;" />
+                                <col style="width:22%;" />
+                                <col style="width:26%;" />
+                                <col style="width:12%;" />
+                                <col style="width:18%;" />
+                                <col style="width:10%;" />
+                                <col style="width:12%;" />
+                                <col style="width:6%;" />
+                            </colgroup> *@
+
+                            <thead>
                                 <tr>
-                                    <!-- Application -->
-                                    <td class="text-center">
-                                        <div class="application-name">
-                                            @application.ApplicationModule
-                                        </div>
-                                    </td>
-                                    <!-- Purpose -->
-                                    <td class="text-center">
-                                        @application.Purpose
-                                    </td>
-                                    <!-- Health -->
-                                    <td class="text-center">
-                                        <span class="application-health-badge @application.CurrentHealth.Replace(" ", "-").ToLowerInvariant()">
-                                            @application.CurrentHealth
-                                        </span>
-                                    </td>
-                                    <!-- Technical Details -->
-                                    <td class="text-center">
-                                        @if (!string.IsNullOrWhiteSpace(application.TechDetails))
-                                        {
-                                            foreach (var technology in application.TechDetails.Split(',', StringSplitOptions.RemoveEmptyEntries))
-                                            {
-                                                <div>@technology.Trim()</div>
-                                            }
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted">—</span>
-                                        }
-                                    </td>
-                                    <!-- Updated By -->
-                                    <td class="text-center">
-                                        @application.UpdatedBy.Replace("MS/", "")
-                                    </td>
-                                    <!-- Updated Date -->
-                                    <td class="text-center">
-                                        <div>
-                                            @(application.UpdatedDateTime?.ToString("MMM dd, yyyy") ?? "—")
-                                        </div>                                       
-                                    </td>
-
-                                    <!-- Actions -->
-                                    <td class="text-center">
-                                        <div class="dropdown">
-                                            <button class="btn application-action-button"
-                                                    type="button"
-                                                    data-bs-toggle="dropdown"
-                                                    aria-expanded="false">
-                                                <i class="bi bi-three-dots-vertical"></i>
-                                            </button>
-                                            <ul class="dropdown-menu dropdown-menu-end">
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-eye me-2"></i>
-                                                        View Details
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-pencil-square me-2"></i>
-                                                        Edit
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-arrow-repeat me-2"></i>
-                                                        Update Status
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <hr class="dropdown-divider">
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-list-task me-2"></i>
-                                                        View Tasks
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-bug me-2"></i>
-                                                        View Bugs
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="#">
-                                                        <i class="bi bi-clock-history me-2"></i>
-                                                        Audit Trail
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <hr class="dropdown-divider">
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item text-danger" href="#">
-                                                        <i class="bi bi-trash me-2"></i>
-                                                        Delete
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </td>
+                                    <th class="text-center">Id</th>
+                                    <th class="text-center">Application / Module</th>
+                                    @* <th class="text-center">Purpose</th> *@
+                                    <th class="text-center">Current Health</th>
+                                    <th class="text-center">Technical Details</th>
+                                    @* <th class="text-center">Updated By</th> *@
+                                    @* <th class="text-center">Updated Date</th> *@
+                                    <th class="text-center">Actions</th>
                                 </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
+                            </thead>
 
-                <!-- Footer -->
-                <div class="application-list-footer">
-                    <div>
+                            <tbody>
+
+                                @foreach (var application in Model.Applications)
+                                {
+                                    <tr>
+                                        <td class="text-center"> <div class="application-name">@application.AppId </div> </td>
+                                        <!-- Application -->
+                                        <td class="text-center"><div class="application-name"> @application.ApplicationModule </div> </td>
+                                        <!-- Purpose -->
+                                       @*  <td class="text-center"> @application.Purpose </td> *@
+                                        <!-- Health -->
+                                        <td class="text-center">
+                                            <span class="application-health-badge @application.CurrentHealth.Replace(" ", "-").ToLowerInvariant()">
+                                                @application.CurrentHealth
+                                            </span>
+                                        </td>
+
+                                        <!-- Technical Details -->
+                                        <td class="text-center">
+
+                                            @if (!string.IsNullOrWhiteSpace(application.TechDetails))
+                                            {
+                                                foreach (var technology in application.TechDetails.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                                {
+                                                    <div>@technology.Trim()</div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+
+                                        </td>                                      
+
+                                        <!-- Actions -->
+                                        <td class="text-center">
+                                            <div class="dropdown position-static">
+                                                <button class="btn application-action-button"
+                                                        type="button"
+                                                        data-bs-toggle="dropdown"
+                                                        aria-label="Application Actions"
+                                                        aria-expanded="false">
+                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                </button>
+
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <li>
+                                                        <a asp-page="./Edit"
+                                                           asp-route-id="@application.AppId"
+                                                           class="dropdown-item">
+                                                            <i class="bi bi-arrow-repeat me-2"></i>
+                                                            Update Status
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <hr class="dropdown-divider">
+                                                    </li>
+
+                                                    <li>
+                                                        <button type="button"
+                                                                class="dropdown-item text-danger btn-delete"
+                                                                data-id="@application.AppId">
+                                                            <i class="bi bi-trash me-2"></i>
+                                                            Delete
+                                                        </button>
+                                                    </li>
+
+                                                </ul>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+            </div>
+
+            @if (Model.Applications.Any())
+            {
+                <div class="card-footer application-table-footer">
+
+                    <div class="footer-summary">
+
                         Showing
                         <strong>@Model.Applications.Count</strong>
                         application(s)
+
                     </div>
-                    <nav>
-                        <!-- Pagination will be added later -->
-                    </nav>
+
                 </div>
             }
+
         </div>
+
     </section>
+
+    <!-- Delete Application Modal -->
+    <div class="modal fade"
+         id="deleteApplicationModal"
+         tabindex="-1"
+         aria-labelledby="deleteApplicationModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title"
+                        id="deleteApplicationModalLabel">
+                        Delete Application
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-0">
+                        Are you sure you want to delete this application?
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn btn-danger" id="btnConfirmDelete">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete
+                    </button>
+                    <form method="post" asp-page-handler="Delete" id="deleteForm">
+                        <input type="hidden" id="deleteAppId" name="appId" />
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 </div>
+
+@section Scripts{
+    <script src="~/js/admin/application/applicationindex.js"></script>
+}

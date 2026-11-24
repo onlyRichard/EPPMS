@@ -1,17 +1,15 @@
-﻿using EPPMS.Application.Interfaces.Repositories;
+﻿
+using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Application.Interfaces.Services;
-
 using EPPMS.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.DependencyInjection
 {
     public static class ServiceRegistration
     {
-        public static IServiceCollection AddServices(this IServiceCollection services)
+        public static IServiceCollection AddServices(
+            this IServiceCollection services)
         {
             ArgumentNullException.ThrowIfNull(services);
 
@@ -24,6 +22,10 @@ namespace EPPMS.Application.DependencyInjection
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<ILookupService, LookupService>();
             services.AddScoped<IErrorPageService, ErrorPageService>();
+            services.AddScoped<IDashboardService, DashboardService>();
+
+            // Default local user
+            services.AddScoped<ICurrentUserService, CurrentUserService>();
 
             return services;
         }

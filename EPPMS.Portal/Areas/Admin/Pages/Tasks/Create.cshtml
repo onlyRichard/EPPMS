@@ -7,9 +7,8 @@
 
 @section Styles
 {
-    <link rel="stylesheet"
-          href="~/css/admin/tasks/tasks-create.css"
-          asp-append-version="true" />
+    <link href="~/css/admin/tasks/tasks-create.css" rel="stylesheet" asp-append-version="true" />
+    @* <link href="~/css/admin/tasks/tasks-create.css" rel="stylesheet" asp-append-version="true" /> *@
 }
 
 <div class="task-create-page">
@@ -36,13 +35,9 @@
 
         <div class="task-create-actions">
 
-            <a asp-page="./Index"
-               class="btn btn-light">
-
+            <a asp-page="./Index" class="btn btn-light">
                 <i class="bi bi-arrow-left"></i>
-
                 Cancel
-
             </a>
 
             <button type="button"
@@ -103,17 +98,37 @@
 
                 <div class="row g-4">
 
-                    <!-- Task Title -->
-
+                    <!-- Application -->
                     <div class="col-lg-6">
 
-                        <label asp-for="Task.Title"
-                               class="form-label">
-
-                            Task Title
-
+                        <label asp-for="Task.AppId" class="form-label">
+                            Application
                             <span class="required">*</span>
+                        </label>
 
+                        <select asp-for="Task.AppId" class="form-select">
+                            <option value="">Select Application</option>
+
+                            @foreach (var item in Model.Applications)
+                            {
+                                <option value="@item.Id">
+                                    @item.Name
+                                </option>
+                            }
+                                             
+                        </select>
+
+                        <span asp-validation-for="Task.AppId"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <!-- Task Title -->
+                    <div class="col-lg-6">
+
+                        <label asp-for="Task.Title" class="form-label">
+                            Task Title
+                            <span class="required">*</span>
                         </label>
 
                         <input asp-for="Task.Title"
@@ -122,53 +137,39 @@
                                placeholder="Enter task title..." />
 
                         <div class="d-flex justify-content-end mt-2">
-
                             <small class="character-counter">
-
                                 <span id="titleCounter">0</span> / 250
-
                             </small>
-
                         </div>
 
                         <span asp-validation-for="Task.Title"
-                              class="text-danger">
-                        </span>
+                              class="text-danger"></span>
 
                     </div>
 
                     <!-- Description -->
-
-                    <div class="col-lg-6">
+                    <div class="col-12">
 
                         <label asp-for="Task.Description"
                                class="form-label">
-
                             Description
-
                             <span class="required">*</span>
-
                         </label>
 
                         <textarea asp-for="Task.Description"
                                   class="form-control"
-                                  rows="8"
+                                  rows="3"
                                   maxlength="2000"
                                   placeholder="Describe the purpose, expected outcome, implementation details, or acceptance criteria for this task..."></textarea>
 
                         <div class="d-flex justify-content-end mt-2">
-
                             <small class="character-counter">
-
                                 <span id="descriptionCounter">0</span> / 2000
-
                             </small>
-
                         </div>
 
                         <span asp-validation-for="Task.Description"
-                              class="text-danger">
-                        </span>
+                              class="text-danger"></span>
 
                     </div>
 
@@ -217,74 +218,49 @@
                     <!-- Card Body -->
 
                     <div class="card-body">
+                        
+                        <div class="row g-3 mb-4">
 
-                        <!-- Relationship Type -->
+                            <div class="col-md-6">
+                                <div class="task-link-card">
 
-                        <label class="form-label">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="LinkType"
+                                           id="linkFeature"
+                                           value="Feature" />
 
-                            Work Item Type
+                                    <label class="form-check-label"
+                                           for="linkFeature">
 
-                            <span class="required">*</span>
+                                        <i class="bi bi-diagram-3"></i>
 
-                        </label>
+                                        <span>Feature</span>
 
-                        <div class="link-task-container mb-4">
+                                    </label>
 
-                            <div class="task-link-card">
-
-                                <input class="form-check-input"
-                                       type="radio"
-                                       name="LinkType"
-                                       id="linkFeature"
-                                       value="Feature" />
-
-                                <label class="form-check-label"
-                                       for="linkFeature">
-
-                                    <i class="bi bi-diagram-3"></i>
-
-                                    <span>Feature</span>
-
-                                </label>
-
+                                </div>
                             </div>
 
-                            <div class="task-link-card">
+                            <div class="col-md-6">
+                                <div class="task-link-card">
 
-                                <input class="form-check-input"
-                                       type="radio"
-                                       name="LinkType"
-                                       id="linkTechnicalModule"
-                                       value="TechnicalModule" />
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="LinkType"
+                                           id="linkTechnicalModule"
+                                           value="TechnicalModule" />
 
-                                <label class="form-check-label"
-                                       for="linkTechnicalModule">
+                                    <label class="form-check-label"
+                                           for="linkTechnicalModule">
 
-                                    <i class="bi bi-cpu"></i>
+                                        <i class="bi bi-cpu"></i>
 
-                                    <span>Technical Module</span>
+                                        <span>Technical Module</span>
 
-                                </label>
+                                    </label>
 
-                            </div>
-
-                            <div class="task-link-card">
-
-                                <input class="form-check-input"
-                                       type="radio"
-                                       name="LinkType"
-                                       id="linkBug"
-                                       value="Bug" />
-
-                                <label class="form-check-label"
-                                       for="linkBug">
-
-                                    <i class="bi bi-bug"></i>
-
-                                    <span>Bug</span>
-
-                                </label>
-
+                                </div>
                             </div>
 
                         </div>
@@ -303,7 +279,7 @@
 
                             </label>
 
-                            <select asp-for="Task.FeatureId"
+                            @* <select asp-for="Task.FeatureId"
                                     class="form-select">
 
                                 <option value="">
@@ -312,10 +288,19 @@
 
                                 @foreach (var item in Model.Feature)
                                 {
-                                    <option value="@item.Id">
+                                    <option value="@item.Id"
+                                            data-app-id="@item.">
                                         @item.Name
                                     </option>
                                 }
+
+                            </select> *@
+                            <select asp-for="Task.FeatureId"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select Feature
+                                </option>
 
                             </select>
 
@@ -326,18 +311,18 @@
 
                         <!-- Technical Module Lookup -->
 
-                        <div id="technicalModuleLookupContainer"
-                             style="display:none;">
-
-                            <label asp-for="Task.TechModuleId"
-                                   class="form-label">
-
+                        <div id="technicalModuleLookupContainer" style="display:none;">
+                            <label asp-for="Task.TechModuleId" class="form-label">
                                 Technical Module
-
                                 <span class="required">*</span>
-
                             </label>
-
+                           @*  <select asp-for="Task.TechModuleId" class="form-select">
+                                <option value=""> Select Technical Module </option>
+                                @foreach (var item in Model.TechnicalModule)
+                                {
+                                    <option value="@item.Id"> @item.Name </option>
+                                }
+                            </select> *@
                             <select asp-for="Task.TechModuleId"
                                     class="form-select">
 
@@ -345,23 +330,13 @@
                                     Select Technical Module
                                 </option>
 
-                                @foreach (var item in Model.TechnicalModule)
-                                {
-                                    <option value="@item.Id">
-                                        @item.Name
-                                    </option>
-                                }
-
                             </select>
-
-                            <span asp-validation-for="Task.TechModuleId"
-                                  class="text-danger"></span>
-
-                        </div>
+                            <span asp-validation-for="Task.TechModuleId" class="text-danger"></span>
+                        </div>  
 
                         <!-- Bug Lookup -->
 
-                        <div id="bugLookupContainer"
+                        @* <div id="bugLookupContainer"
                              style="display:none;">
 
                             <label asp-for="Task.BugId"
@@ -392,18 +367,12 @@
                             <span asp-validation-for="Task.BugId"
                                   class="text-danger"></span>
 
-                        </div>
-
+                        </div> *@
                         <div class="alert alert-light mt-4 mb-0">
-
                             <i class="bi bi-info-circle-fill me-2"></i>
-
                             Select the work item that this task belongs to.
-
                         </div>
-
                     </div>
-
                 </section>
 
             </div>
@@ -651,60 +620,6 @@
         PROGRESS UPDATES
     ======================================================== -->
 
-            <div class="col-xl-6">
-
-                <section class="content-card h-100">
-
-                    <!-- Existing Progress Updates content continues here -->
-
-                    <!-- Card Header -->
-
-                    <div class="card-header">
-
-                        <h2 class="card-section-title">
-
-                            <i class="bi bi-graph-up-arrow"></i>
-
-                            Progress Updates
-
-                        </h2>
-
-                   @*      <p class="card-subtitle">
-
-                            Record the latest implementation progress, completed work,
-                            blockers, deployment activities, or other status updates &nbsp;.
-                        </p> *@
-
-                    </div>
-
-                    <!-- Card Body -->
-
-                    <div class="card-body">
-
-                        <label asp-for="Task.LatestUpdate"
-                               class="form-label">
-                            Latest Update
-                        </label>
-
-                        <textarea asp-for="Task.LatestUpdate"
-                                  class="form-control"
-                                  rows="8"                                  
-                                  placeholder="Enter the latest progress update..."></textarea>
-
-                        <div class="d-flex justify-content-end mt-2">
-                            <small class="character-counter">
-                                <span id="latestUpdateCounter">
-                                    0
-                                </span> / 4000
-                            </small>
-                        </div>
-
-                        <span asp-validation-for="Task.LatestUpdate"
-                              class="text-danger">
-                        </span>
-                    </div>
-                </section>
-            </div>
 
             <!-- =======================================================
                 ADDITIONAL NOTES
@@ -733,7 +648,7 @@
                         </label>
                         <textarea asp-for="Task.Notes"
                                   class="form-control"
-                                  rows="8"
+                                  rows="3"
                                   placeholder="Enter additional notes..."></textarea>
                         <div class="d-flex justify-content-end mt-2">
                             <small class="character-counter">

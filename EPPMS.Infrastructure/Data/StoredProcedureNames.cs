@@ -23,6 +23,9 @@ namespace EPPMS.Infrastructure.Data
             public const string Feature = "dbo.EPPMS_usp_Feature_GetLookup";
             public const string TechnicalModule = "dbo.EPPMS_usp_TechnicalModule_GetLookup";
             public const string Bug = "dbo.EPPMS_usp_Bug_GetLookup";
+            public const string ApprovalStatus = "dbo.EPPMS_usp_Approval_Status_Get";
+            public const string FeatureByAppId = "EPPMS_usp_Feature_ByAppId_GetLookup";
+            public const string TechnicalModuleByAppId = "EPPMS_usp_TechnicalModule_ByAppId_GetLookup";
         }
         public static class User
         {
@@ -62,11 +65,13 @@ namespace EPPMS.Infrastructure.Data
 
         public static class Task
         {
-            public const string Get = "usp_Task_Get";
-            public const string GetById = "usp_Task_GetById";
-            public const string Create = "usp_Task_Create";
-            public const string Update = "usp_Task_Update";
-            public const string Delete = "usp_Task_Delete";
+            public const string Get = "dbo.EPPMS_usp_Task_Get";
+            public const string GetById = "dbo.EPPMS_usp_Task_GetById";
+            public const string Create = "dbo.EPPMS_usp_Task_Create";
+            public const string Update = "dbo.EPPMS_usp_Task_Update";
+            public const string Delete = "dbo.EPPMS_usp_Task_Delete";
+            public const string UpdateDetails = "EPPMS_usp_TaskDetails_Update";
+            public const string GetEditDetails = "EPPMS_usp_Task_GetForEdit";
         }
 
         public static class Bug
@@ -86,7 +91,6 @@ namespace EPPMS.Infrastructure.Data
             public const string Update = "dbo.EPPMS_usp_OngoingTask_Update";
             public const string Delete = "dbo.EPPMS_usp_OngoingTask_Delete";
         }
-
         public static class Dashboard
         {
             public const string Get = "dbo.EPPMS_usp_Dashboard_Get";

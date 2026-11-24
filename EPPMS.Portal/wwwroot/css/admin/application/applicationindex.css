@@ -1,15 +1,59 @@
 ﻿/* ===========================================================
-   Applications Page
+   APPLICATIONS PAGE
+=========================================================== */
+
+:root {
+    --brand-primary: #095F87;
+    --brand-primary-light: #DFF3F9;
+    --brand-success: #066605;
+    --brand-success-light: #E0F3DF;
+    --brand-warning: #FD602B;
+    --brand-warning-light: #FFE8CD;
+    --brand-info: #095F87;
+    --brand-info-light: #DFF3F9;
+    --brand-danger: #D71515;
+    --brand-danger-light: #FCF0F0;
+    --text-primary: #3D3C38;
+    --text-secondary: #344054;
+    --text-muted: #98A2B3;
+    --bg-white: #FFFFFF;
+    --bg-light: #F9FAFB;
+    --border-default: #D0D5DD;
+    --border-light: #E4E7EC;
+    --border-divider: #EAECF0;
+}
+
+
+/* ===========================================================
+   PAGE
 =========================================================== */
 
 .applications-page {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+    container-name: applications;
+    box-sizing: border-box;
 }
 
+
+/* Prevent children from expanding the layout */
+
+.application-header,
+.statistics-section,
+.application-table-section,
+.application-table-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
 /* ===========================================================
-   Application Header
+   APPLICATION HEADER
 =========================================================== */
 
 .application-header {
@@ -20,104 +64,72 @@
         min-height: 72px;
     }
 
+
 /* ===========================================================
-   Page Title
+   PAGE TITLE
 =========================================================== */
 
 .page-title {
     margin: 0;
-    color: #071A38;
-    font-size: 34px;
+    color: var(--text-primary);
+    font-size: 23px;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .page-subtitle {
     margin: 8px 0 0;
-    color: #667085;
-    font-size: 15px;
+    color: var(--text-primary);
+    font-size: 13px;
     line-height: 1.5;
 }
 
+
 /* ===========================================================
-   Toolbar Container
+   TOOLBAR
 =========================================================== */
 
 .application-toolbar-container {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
     width: 100%;
+    min-width: 0;
 }
 
 .application-toolbar {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 5px;
-    width: 100%;
+    gap: 8px;
+    width: auto;
     flex-wrap: wrap;
 }
 
-/* ===========================================================
-   Search
-=========================================================== */
-
-.application-search {
-    position: relative;
-    width: 320px;
-    flex-shrink: 0;
-}
-
-.application-search-input {
-    height: 40px;
-    border: 1px solid #D0D5DD;
-    border-radius: 10px;
-    padding-right: 42px;
-    padding-left: 14px;
-    font-size: 14px;
-    box-shadow: none;
-}
-
-    .application-search-input:focus {
-        border-color: #0B5FFF;
-        box-shadow: 0 0 0 .15rem rgba(11,95,255,.15);
-    }
-
-.application-search-button {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: #344054;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-}
 
 /* ===========================================================
-   Filter Buttons
+   FILTER BUTTON
 =========================================================== */
 
 .application-filter-button {
+    height: 40px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    height: 40px;
     padding: 0 18px;
-    background: #FFFFFF;
-    border: 1px solid #D0D5DD;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
     border-radius: 10px;
-    color: #101828;
+    color: var(--text-primary);
     font-size: 14px;
     font-weight: 600;
-    box-shadow: none;
+    white-space: nowrap;
 }
 
     .application-filter-button:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
+        background: var(--bg-light);
+        border-color: var(--text-muted);
     }
 
     .application-filter-button:focus {
@@ -125,238 +137,726 @@
     }
 
     .application-filter-button i {
-        color: #344054;
+        color: var(--text-secondary);
     }
 
+
 /* ===========================================================
-   New Application Button
+   CREATE BUTTON
 =========================================================== */
 
 .application-create-button {
+    height: 40px;
+    min-width: 165px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 40px;
-    min-width: 165px;
     padding: 0 22px;
-    background: #FF6A13;
-    color: #FFFFFF;
-    border: none;
+    background: var(--brand-primary);
+    border: 0;
     border-radius: 10px;
+    color: var(--bg-white);
     font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
 }
 
     .application-create-button:hover {
-        background: #E85D0C;
-        color: #FFFFFF;
+        background: #05344A;
+        color: var(--bg-white);
     }
 
     .application-create-button:focus {
         box-shadow: none;
     }
-/* ===============================
-   Statistics
-================================== */
+
+
+/* ===========================================================
+   STATISTICS
+=========================================================== */
 
 .statistics-section {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    margin: 20px 0 28px;
 }
 
+
+/*
+   IMPORTANT:
+   CSHTML must use:
+
+   <div class="application-stat-grid">
+
+   instead of Bootstrap row-cols-*.
+*/
+
+.application-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+    .application-stat-grid > .col {
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        padding: 0;
+    }
+
+
+/* ===========================================================
+   STAT CARD
+=========================================================== */
+
 .stat-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 85px;
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    background: #FFFFFF;
-    border: 1px solid #E6EBF2;
-    border-radius: 12px;
-    padding: 16px;
-    height: 100%;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
-    transition: .25s ease;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
     .stat-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(15,23,42,.08);
+        border-color: var(--border-default);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
+
+/* ===========================================================
+   STAT ICON
+=========================================================== */
+
 .stat-icon {
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    border-radius: 10px;
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    font-size: 22px;
 }
 
 .stat-primary {
-    background: #EEF4FF;
-    color: #2563EB;
+    background: #1E82CB;
+    color: white;
 }
 
 .stat-success {
-    background: #EEF9F1;
-    color: #16A34A;
+    background: var(--brand-success);
+    color: var(--brand-success-light);
 }
 
 .stat-warning {
-    background: #FFF8EB;
-    color: #F59E0B;
+    background: var(--brand-warning);
+    color: var(--brand-warning-light);
 }
 
 .stat-danger {
-    background: #FEF1F2;
-    color: #DC2626;
+    background: var(--brand-danger);
+    color: var(--brand-danger-light);
 }
 
-.stat-info {
-    background: #EEF6FF;
-    color: #2563EB;
-}
-
+.stat-info,
 .stat-secondary {
-    background: #F4F6F8;
-    color: #1E3A8A;
+    background: var(--brand-info);
+    color: var(--brand-info-light);
 }
+
+
+/* ===========================================================
+   STAT CONTENT
+=========================================================== */
 
 .stat-content {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .stat-title {
-    margin: 2px 0 8px;
-    font-size: .90rem;
+    margin: 0;
+    overflow: hidden;
+    color: #667085;
+    font-size: 12px;
     font-weight: 600;
-    color: #102A56;
+    line-height: 1.35;
+    text-overflow: ellipsis;
 }
 
 .stat-value {
-    font-size: 2rem;
+    margin-top: 5px;
+    color: var(--text-primary);
+    font-size: 23px;
     font-weight: 700;
-    line-height: 1.1;
-    color: #0F172A;
-    margin-bottom: 12px;
+    line-height: 1;
 }
 
-.stat-change {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: .82rem;
-    font-weight: 600;
-}
 
-    .stat-change small {
-        color: #98A2B3;
-        font-weight: 500;
-    }
-
-    .stat-change.positive {
-        color: #16A34A;
-    }
-
-    .stat-change.negative {
-        color: #DC2626;
-    }
-
-    .stat-change i {
-        font-size: .85rem;
-    }
 /* ===========================================================
-   Responsive
+   TABLE CARD
 =========================================================== */
 
-@media (max-width: 1199.98px) {
+.application-table-card {
+    overflow: hidden;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.25s ease;
+}
 
-    .application-toolbar-container {
-        margin-top: 20px;
+    .application-table-card:hover {
+        box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
     }
 
-    .application-toolbar {
-        justify-content: flex-start;
+    .application-table-card .card-body {
+        min-width: 0;
+    }
+
+
+/* ===========================================================
+   TABLE HEADER
+=========================================================== */
+
+.application-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 28px;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.table-title {
+    margin: 0;
+    color: #071A38;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.table-subtitle {
+    display: block;
+    margin-top: 6px;
+    color: #667085;
+    font-size: 11px;
+}
+
+
+/* ===========================================================
+   TABLE RESPONSIVE WRAPPER
+=========================================================== */
+
+.application-table-card .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ===========================================================
+   TABLE
+=========================================================== */
+
+.application-table {
+    width: 99%;
+    min-width: 1050px;
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+    .application-table thead th {
+        padding: 14px 12px;
+        background: #F8FAFC;
+        border-bottom: 1px solid #E6EBF2;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .application-table tbody td {
+        padding: 3px;
+        vertical-align: middle;
+        border-color: #EEF2F6;
+        color: var(--text-primary);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .application-table tbody tr:hover td {
+        background: #FAFBFC;
+    }
+
+.application-name {
+    color: #101828;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* ===========================================================
+   HEALTH BADGE
+=========================================================== */
+
+.application-health-badge {
+    min-width: 95px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .application-health-badge.healthy,
+    .application-health-badge.good {
+        background: var(--brand-success);
+        color: var(--bg-white);
+    }
+
+    .application-health-badge.pending-provision {
+        background: var(--brand-info);
+        color: var(--bg-white);
+    }
+
+    .application-health-badge.warning {
+        background: var(--brand-warning);
+        color: var(--bg-white);
+    }
+
+    .application-health-badge.critical {
+        background: var(--brand-danger);
+        color: var(--bg-white);
+    }
+
+    .application-health-badge.retired {
+        background: var(--brand-primary);
+        color: var(--bg-white);
+    }
+
+
+/* ===========================================================
+   ACTION BUTTON
+=========================================================== */
+
+.application-action-button {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    background: var(--bg-white);
+    color: #667085;
+}
+
+    .application-action-button:hover {
+        background: var(--bg-light);
+        border-color: var(--text-muted);
+    }
+
+
+/* ===========================================================
+   DROPDOWN
+=========================================================== */
+
+.dropdown-menu {
+    padding: 8px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(16, 24, 40, 0.14);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+    .dropdown-item:hover {
+        background: var(--bg-light);
+    }
+
+.dropdown-divider {
+    margin: 8px 0;
+}
+
+
+/* ===========================================================
+   EMPTY STATE
+=========================================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 30px;
+    text-align: center;
+}
+
+    .empty-state i {
+        color: var(--border-default);
+        font-size: 64px;
+    }
+
+    .empty-state h4 {
+        margin-top: 20px;
+        color: #071A38;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        max-width: 520px;
+        margin-top: 10px;
+        color: #667085;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+
+/* ===========================================================
+   TABLE FOOTER
+=========================================================== */
+
+.application-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px 28px;
+    border-top: 1px solid var(--border-divider);
+    background: var(--bg-white);
+}
+
+.footer-summary {
+    color: #667085;
+    font-size: 14px;
+}
+
+    .footer-summary strong {
+        color: #101828;
+        font-weight: 700;
+    }
+
+
+/* ===========================================================
+   FOCUS
+=========================================================== */
+
+button:focus,
+.btn:focus,
+.dropdown-item:focus,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.15rem rgba(9, 95, 135, 0.15);
+}
+
+
+/* ===========================================================
+   CONTAINER RESPONSIVENESS
+
+   These respond to the actual available width of
+   .applications-page after your sidebar.
+=========================================================== */
+
+
+/* ===========================================================
+   BELOW 1150px CONTENT WIDTH
+   Stats: 5 -> 3
+=========================================================== */
+
+@container applications (max-width: 1150px) {
+
+    .application-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 767.98px) {
 
-    .application-search {
-        width: 100%;
+/* ===========================================================
+   BELOW 900px CONTENT WIDTH
+
+   Header stacks and toolbar moves below heading.
+=========================================================== */
+
+@container applications (max-width: 900px) {
+
+    .application-header .row {
+        min-height: auto;
+    }
+
+    .application-toolbar-container {
+        margin-top: 12px;
+        justify-content: flex-start;
     }
 
     .application-toolbar {
-        gap: 12px;
+        width: auto;
+        justify-content: flex-start;
+    }
+
+    .statistics-section {
+        margin: 16px 0 20px;
+    }
+
+    .application-table-header {
+        padding: 18px 20px;
+    }
+
+    .application-table-footer {
+        padding: 16px 20px;
+    }
+}
+
+
+/* ===========================================================
+   BELOW 750px CONTENT WIDTH
+   Stats: 3 -> 2
+=========================================================== */
+
+@container applications (max-width: 750px) {
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .page-subtitle {
+        font-size: 12px;
+    }
+    /* Statistics */
+
+    .application-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 82px;
+        height: 100%;
+        gap: 11px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .stat-icon {
+        width: 45px;
+        min-width: 45px;
+        height: 45px;
+        border-radius: 11px;
+        font-size: 19px;
+    }
+
+    .stat-title {
+        font-size: 11px;
+    }
+
+    .stat-value {
+        font-size: 21px;
+    }
+    /* Table */
+
+    .application-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        padding: 15px 16px;
+    }
+
+    .table-title {
+        font-size: 15px;
+    }
+
+    .application-table-footer {
+        padding: 14px 16px;
+    }
+}
+
+
+/* ===========================================================
+   BELOW 520px CONTENT WIDTH
+   Stats: 2 -> 1
+=========================================================== */
+
+@container applications (max-width: 520px) {
+    /* Header */
+
+    .page-title {
+        font-size: 19px;
+    }
+
+    .application-toolbar-container,
+    .application-toolbar {
+        width: 100%;
     }
 
     .application-filter-button,
     .application-create-button {
         width: 100%;
-        justify-content: center;
+        min-width: 0;
+    }
+    /* Statistics */
+
+    .statistics-section {
+        margin: 14px 0 18px;
+    }
+
+    .application-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-height: 72px;
+        padding: 12px 14px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+    /* Table */
+
+    .application-table-header {
+        padding: 14px;
+    }
+
+    .application-table-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .footer-summary {
+        font-size: 12px;
+    }
+    /* Empty state */
+
+    .empty-state {
+        padding: 48px 18px;
+    }
+
+        .empty-state i {
+            font-size: 44px;
+        }
+
+        .empty-state h4 {
+            margin-top: 14px;
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            margin-top: 8px;
+            font-size: 12px;
+        }
+}
+
+
+/* ===========================================================
+   VIEWPORT FALLBACK
+
+   Used for older environments where container queries
+   are unavailable.
+=========================================================== */
+
+@media (max-width: 767.98px) {
+
+    @supports not (container-type: inline-size) {
+
+        .application-stat-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .application-toolbar-container {
+            margin-top: 12px;
+            justify-content: flex-start;
+        }
     }
 }
 
-/*Current Health*/
-.application-health-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
+@media (max-width: 575.98px) {
+
+    @supports not (container-type: inline-size) {
+
+        .application-stat-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .application-toolbar,
+        .application-create-button {
+            width: 100%;
+        }
+    }
 }
 
-    .application-health-badge .health-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        flex-shrink: 0;
+
+/* ===========================================================
+   PRINT
+=========================================================== */
+
+@media print {
+
+    .application-toolbar,
+    .dropdown,
+    .application-table-footer {
+        display: none !important;
     }
 
-    .application-health-badge.excellent {
-        background: #EAF7EC;
-        color: #15803D;
-    }
-    .application-health-badge.good {
-        background: #EAF7EC;
-        color: #15803D;
+    .application-table-card {
+        border: 0;
+        box-shadow: none;
     }
 
-        .application-health-badge.good .health-dot {
-            background: #16A34A;
-        }
-    .application-health-badge.warning {
-        background: #FFF7E6;
-        color: #D97706;
+    .table-responsive {
+        overflow: visible !important;
     }
 
-        .application-health-badge.warning .health-dot {
-            background: #F59E0B;
-        }
-    .application-health-badge.critical {
-        background: #FDECEC;
-        color: #DC2626;
+    .application-table {
+        width: 100%;
+        min-width: 0;
     }
-
-        .application-health-badge.critical .health-dot {
-            background: #EF4444;
-        }
-    .application-health-badge.retired {
-        background: #F3F4F6;
-        color: #6B7280;
-    }
-
-        .application-health-badge.retired .health-dot {
-            background: #9CA3AF;
-        }
-
-        .application-health-badge.excellent .health-dot {
-            background: #16A34A;
-        }
+}

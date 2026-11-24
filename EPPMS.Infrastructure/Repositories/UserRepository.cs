@@ -77,13 +77,20 @@ namespace EPPMS.Infrastructure.Repositories
 
         private static void AddUpsertParameters(SqlCommand command,UserDTO user,DateTime lastLoginDateTime,string performedBy)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@MSID",user.MSID,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@DisplayName",user.DisplayName, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@EmailAddress",user.EmailAddress,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@AzureObjectId",user.AzureObjectId,SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@SecurityGroupMemberships",user.SecurityGroupMemberships,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@LastLoginDateTime",lastLoginDateTime,SqlDbType.DateTime2));
-            command.Parameters.Add(DbParameterExtensions.Create("@PerformedBy",performedBy,SqlDbType.NVarChar));
+            try
+            {
+                command.Parameters.Add(DbParameterExtensions.Create("@MSID", user.MSID, SqlDbType.NVarChar));
+                command.Parameters.Add(DbParameterExtensions.Create("@DisplayName", user.DisplayName, SqlDbType.NVarChar));
+                command.Parameters.Add(DbParameterExtensions.Create("@EmailAddress", user.EmailAddress, SqlDbType.NVarChar));
+                //command.Parameters.Add(DbParameterExtensions.Create("@AzureObjectId", user.AzureObjectId, SqlDbType.UniqueIdentifier));
+                command.Parameters.Add(DbParameterExtensions.Create("@SecurityGroupMemberships", user.SecurityGroupMemberships, SqlDbType.NVarChar));
+                command.Parameters.Add(DbParameterExtensions.Create("@LastLoginDateTime", lastLoginDateTime, SqlDbType.DateTime2));
+                command.Parameters.Add(DbParameterExtensions.Create("@PerformedBy", performedBy, SqlDbType.NVarChar));
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
 
         private static void AddUpdateParameters(SqlCommand command,UserUpdateDTO user)
@@ -91,7 +98,7 @@ namespace EPPMS.Infrastructure.Repositories
             command.Parameters.Add(DbParameterExtensions.Create("@MSID",user.MSID,SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@DisplayName",user.DisplayName,SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@EmailAddress",user.EmailAddress,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@AzureObjectId", user.AzureObjectId,SqlDbType.UniqueIdentifier));
+            //command.Parameters.Add(DbParameterExtensions.Create("@AzureObjectId", user.AzureObjectId,SqlDbType.UniqueIdentifier));
             command.Parameters.Add(DbParameterExtensions.Create("@SecurityGroupMemberships",user.SecurityGroupMemberships, SqlDbType.NVarChar));
         }
 
@@ -107,7 +114,7 @@ namespace EPPMS.Infrastructure.Repositories
                 MSID = reader.GetString(reader.GetOrdinal("MSID")),
                 DisplayName = reader.GetString(reader.GetOrdinal("DisplayName")),
                 EmailAddress = reader.GetString(reader.GetOrdinal("EmailAddress")),
-                AzureObjectId = reader.GetGuid(reader.GetOrdinal("AzureObjectId")),
+                //AzureObjectId = reader.GetGuid(reader.GetOrdinal("AzureObjectId")),
                 SecurityGroupMemberships = reader.IsDBNull(securityGroupMembershipsOrdinal)
                         ? null
                         : reader.GetString(securityGroupMembershipsOrdinal)
@@ -126,7 +133,7 @@ namespace EPPMS.Infrastructure.Repositories
                 MSID = reader.GetString(reader.GetOrdinal("MSID")),
                 DisplayName = reader.GetString(reader.GetOrdinal("DisplayName")),
                 EmailAddress = reader.GetString(reader.GetOrdinal("EmailAddress")),
-                AzureObjectId = reader.GetGuid(reader.GetOrdinal("AzureObjectId")),
+                //AzureObjectId = reader.GetString(reader.GetOrdinal("AzureObjectId")),
                 SecurityGroupMemberships = reader.IsDBNull(securityGroupMembershipsOrdinal)
                         ? null
                         : reader.GetString(securityGroupMembershipsOrdinal),

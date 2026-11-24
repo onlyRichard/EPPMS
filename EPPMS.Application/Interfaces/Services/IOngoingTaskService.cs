@@ -7,21 +7,21 @@ namespace EPPMS.Application.Interfaces.Services
         #region Queries
 
         Task<List<OngoingTaskDetailsDTO>> GetOngoingTasksAsync(
-            Guid? ongoingTaskId = null,
-            Guid? appId = null,
+            int? ongoingTaskId = null,
+            int? appId = null,
             int? typeId = null,
             int? severityId = null,
             int? priorityId = null,
             int? statusId = null,
             bool isActive = true);
 
-        Task<OngoingTaskDetailsDTO> GetOngoingTaskDetailsAsync(Guid ongoingTaskId);
+        Task<OngoingTaskDetailsDTO> GetOngoingTaskDetailsAsync(int ongoingTaskId);
         #endregion
 
         #region Commands
         Task<bool> CreateOngoingTaskAsync(OngoingTaskCreateDTO ongoingTask);
         Task<bool> UpdateOngoingTaskAsync(OngoingTaskUpdateDTO ongoingTask);
-        Task<bool> DeleteOngoingTaskAsync(Guid ongoingTaskId, string updatedBy);
+        Task<bool> DeleteOngoingTaskAsync(int ongoingTaskId, string updatedBy);
         #endregion
     }
 }

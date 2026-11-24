@@ -19,8 +19,8 @@ namespace EPPMS.Infrastructure.Repositories
         #region Queries
 
         public async Task<List<OngoingTaskDetailsDTO>> GetOngoingTasksAsync(
-            Guid? ongoingTaskId = null,
-            Guid? appId = null,
+            int? ongoingTaskId = null,
+            int? appId = null,
             int? typeId = null,
             int? severityId = null,
             int? priorityId = null,
@@ -31,8 +31,8 @@ namespace EPPMS.Infrastructure.Repositories
             await using SqlCommand command = new(StoredProcedureNames.OngoingTask.Get, connection);
             command.CommandType = CommandType.StoredProcedure;
 
-            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", appId, SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", appId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@TypeId", typeId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@SeverityId", severityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", priorityId, SqlDbType.Int));
@@ -51,13 +51,13 @@ namespace EPPMS.Infrastructure.Repositories
             return ongoingTasks;
         }
 
-        public async Task<OngoingTaskDetailsDTO?> GetOngoingTaskByIdAsync(Guid ongoingTaskId)
+        public async Task<OngoingTaskDetailsDTO?> GetOngoingTaskByIdAsync(int ongoingTaskId)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.OngoingTask.GetById, connection);
             command.CommandType = CommandType.StoredProcedure;
 
-            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.Int));
 
             await using SqlDataReader reader = await command.ExecuteReaderAsync();
 
@@ -95,13 +95,13 @@ namespace EPPMS.Infrastructure.Repositories
             return await command.ExecuteNonQueryAsync() > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid ongoingTaskId, string updatedBy)
+        public async Task<bool> DeleteAsync(int ongoingTaskId, string updatedBy)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.OngoingTask.Delete, connection);
             command.CommandType = CommandType.StoredProcedure;
 
-            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTaskId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", updatedBy, SqlDbType.NVarChar));
 
             return await command.ExecuteNonQueryAsync() > 0;
@@ -111,8 +111,8 @@ namespace EPPMS.Infrastructure.Repositories
 
         private static void AddCreateParameters(SqlCommand command, OngoingTaskCreateDTO ongoingTask)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTask.OngoingTaskId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", ongoingTask.AppId, SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTask.OngoingTaskId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", ongoingTask.AppId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@TypeId", ongoingTask.TypeId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@Title", ongoingTask.Title, SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@Description", ongoingTask.Description, SqlDbType.NVarChar));
@@ -127,8 +127,8 @@ namespace EPPMS.Infrastructure.Repositories
 
         private static void AddUpdateParameters(SqlCommand command, OngoingTaskUpdateDTO ongoingTask)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTask.OngoingTaskId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", ongoingTask.AppId, SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@OngoingTaskId", ongoingTask.OngoingTaskId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", ongoingTask.AppId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@TypeId", ongoingTask.TypeId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@Title", ongoingTask.Title, SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@Description", ongoingTask.Description, SqlDbType.NVarChar));
@@ -154,8 +154,8 @@ namespace EPPMS.Infrastructure.Repositories
 
             return new OngoingTaskDetailsDTO
             {
-                OngoingTaskId = reader.GetGuid(reader.GetOrdinal("OngoingTaskId")),
-                AppId = reader.GetGuid(reader.GetOrdinal("AppId")),
+                OngoingTaskId = reader.GetInt32(reader.GetOrdinal("OngoingTaskId")),
+                AppId = reader.GetInt32(reader.GetOrdinal("AppId")),
                 ApplicationModule = reader.GetString(reader.GetOrdinal("ApplicationModule")),
 
                 TypeId = reader.GetInt32(reader.GetOrdinal("TypeId")),

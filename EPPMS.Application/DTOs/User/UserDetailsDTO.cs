@@ -9,7 +9,7 @@ namespace EPPMS.Application.DTOs.User
         public string MSID { get; set; } = string.Empty;
         public string DisplayName { get; set; } = string.Empty;
         public string EmailAddress { get; set; } = string.Empty;
-        public Guid AzureObjectId { get; set; }
+        //public string AzureObjectId { get; set; }
         public string? SecurityGroupMemberships { get; set; }
         public DateTime? LastLoginDateTime { get; set; }
         public string? CreatedBy { get; set; }

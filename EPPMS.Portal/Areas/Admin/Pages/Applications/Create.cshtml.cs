@@ -1,11 +1,6 @@
 using EPPMS.Application.DTOs.Application.Requests;
-using EPPMS.Application.DTOs.Common;
 using EPPMS.Application.DTOs.Lookup;
-using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Application.Interfaces.Services;
-using EPPMS.Portal.Services.Interfaces;
-using EPPMS.Portal.ViewModels.Application;
-using EPPMS.Portal.ViewModels.Common;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -14,11 +9,13 @@ namespace EPPMS.Portal.Areas.Admin.Pages.Applications;
 public sealed class CreateModel : PageModel
 {
     private readonly ILookupService _lookupService;
+    private readonly ICurrentUserService _currentUserService;
     private readonly IApplicationService _applicationService;
-    public CreateModel(ILookupService lookupService, IApplicationService applicationService)
+    public CreateModel(ILookupService lookupService, IApplicationService applicationService, ICurrentUserService currentUserService)
     {
         ArgumentNullException.ThrowIfNull(lookupService);
         _lookupService = lookupService;
+        _currentUserService = currentUserService;
         _applicationService = applicationService;
     }
 
@@ -35,6 +32,7 @@ public sealed class CreateModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
+        
         if (!ModelState.IsValid)
         {
             await LoadLookupsAsync(cancellationToken);
@@ -43,6 +41,7 @@ public sealed class CreateModel : PageModel
 
         try
         {
+            Application.CreatedBy = _currentUserService.MSID;
             await _applicationService.CreateApplicationAsync(Application);
 
             TempData["Success"] = "Application created successfully.";

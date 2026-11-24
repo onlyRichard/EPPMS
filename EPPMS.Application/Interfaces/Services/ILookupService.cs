@@ -17,7 +17,10 @@ namespace EPPMS.Application.Interfaces.Services
         Task<IReadOnlyList<LookupResponseDTO>> GetTypesAsync(CancellationToken cancellationToken);
         Task<IReadOnlyList<ModulesLookupResponseDTO>> GetApplicationAsync(CancellationToken cancellationToken);
         Task<IReadOnlyList<ModulesLookupResponseDTO>> GetFeatureAsync(CancellationToken cancellationToken);
+        Task<IReadOnlyList<ModulesLookupResponseDTO>> GetFeatureAsync(int appid, CancellationToken cancellationToken);
         Task<IReadOnlyList<ModulesLookupResponseDTO>> GetTechnicalModuleAsync(CancellationToken cancellationToken);
+        Task<IReadOnlyList<ModulesLookupResponseDTO>> GetTechnicalModuleAsync(int appid, CancellationToken cancellationToken);
         Task<IReadOnlyList<ModulesLookupResponseDTO>> GetBugAsync(CancellationToken cancellationToken);
+        Task<IReadOnlyList<LookupResponseDTO>> GetApprovalStatusAsync(CancellationToken cancellationToken);
     }
 }

@@ -10,11 +10,7 @@ namespace EPPMS.Application.Interfaces.Services
         #endregion
 
         #region Commands
-        Task<bool> SynchronizeUserAsync(
-            UserDTO user,
-            DateTime lastLoginDateTime,
-            string performedBy);
-
+        Task<bool> SynchronizeUserAsync(UserDTO user, DateTime lastLoginDateTime, string performedBy);
         Task<bool> UpdateUserAsync(UserUpdateDTO user);
         Task<bool> DeleteUserAsync(string msid);
         #endregion

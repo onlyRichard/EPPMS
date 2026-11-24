@@ -56,7 +56,7 @@ namespace EPPMS.API.Controllers.Admin.ProductManagement
 
         [HttpPut("{appId:guid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> UpdateApplication(Guid appId,[FromBody] ApplicationUpdateDTO application)
+        public async Task<IActionResult> UpdateApplication(string appId,[FromBody] ApplicationUpdateDTO application)
         {
             application.AppId = appId;
             bool updated = await _applicationService.UpdateApplicationAsync(application);

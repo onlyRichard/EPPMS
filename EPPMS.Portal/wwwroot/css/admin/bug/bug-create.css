@@ -2,10 +2,96 @@
    Bug Create Page
 ========================================================== */
 
+:root {
+    /* ===========================
+       Brand Colors
+    ============================ */
+
+    --brand-primary: #095F87;
+    --brand-primary-light: #DFF3F9;
+    --brand-success: #066605;
+    --brand-success-light: #E0F3DF;
+    --brand-warning: #FD602B;
+    --brand-warning-light: #FFE8CD;
+    --brand-accent: #D74120;
+    --brand-accent-hover: #C93919;
+    --brand-info: #095F87;
+    --brand-info-light: #DFF3F9;
+    --brand-danger: #D71515;
+    --brand-danger-light: #FCF0F0;
+    /* ===========================
+       Text
+    ============================ */
+
+    --text-primary: #3D3C38;
+    --text-secondary: #344054;
+    --text-muted: #98A2B3;
+    /* ===========================
+       Health / Status
+    ============================ */
+
+    --health-excellent: #16A34A;
+    /* Note:
+       Good uses brand-success
+       Warning uses brand-warning
+       Critical currently uses brand-warning
+       Retired uses brand-primary
+    */
+    /* ===========================
+       Validation
+    ============================ */
+
+    --color-danger: #DC2626;
+    /* ===========================
+       Borders
+    ============================ */
+
+    --border-default: #D0D5DD;
+    --border-light: #E4E7EC;
+    --border-card: #E6EBF2;
+    --border-divider: #EAECF0;
+    --border-hover: #98A2B3;
+    /* ===========================
+       Backgrounds
+    ============================ */
+
+    --bg-white: #FFFFFF;
+    --warm-white: #FAF8F2;
+    --bg-light: #F9FAFB;
+    /* ===========================
+       Typography Helpers
+    ============================ */
+
+    --title-color: #3D3C38;
+    --subtitle-color: #3D3C38;
+    /* ===========================
+       Focus States
+    ============================ */
+
+    --focus-border: #3D3C38;
+    --focus-shadow: rgba(11, 95, 255, 0.15);
+    /* ===========================
+       Shadows
+    ============================ */
+
+    --shadow-card: 0 2px 8px rgba(15, 23, 42, .04);
+    --shadow-card-hover: 0 8px 18px rgba(15, 23, 42, .08);
+    /* ===========================
+       Border Radius
+    ============================ */
+
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    /*Buttons*/
+    --button-dark-orange: #D74120;
+    --button-hover: #C93919;
+}
+
 .bug-create-page {
     max-width: 1600px;
     margin: 0 auto;
-    padding: 32px;
 }
 
 /* ==========================================================
@@ -44,7 +130,7 @@
 .page-title {
     margin: 0;
     color: #071A38;
-    font-size: 34px;
+    font-size: 23px;
     font-weight: 700;
     line-height: 1.2;
 }
@@ -53,13 +139,36 @@
     margin-top: 10px;
     margin-bottom: 0;
     color: #667085;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.6;
 }
 
 /* ==========================================================
    Header Buttons
 ========================================================== */
+.btn-bug-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    min-width: 120px;
+    padding: 0 22px;
+    background: #FFFFFF;
+    border: 1px solid #D0D5DD;
+    border-radius: 10px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.btn-bug-cancel:hover {
+    background: #F9FAFB;
+    border-color: #98A2B3;
+    color: #344054;
+}
+
 
 .bug-create-actions {
     display: flex;
@@ -71,8 +180,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #FF6A13;
-    color: #FFFFFF;
+    background: #095F87;
+    color: var(--bg-white);
     border: none;
     border-radius: 10px;
     padding: 11px 22px;
@@ -82,8 +191,8 @@
 }
 
     .btn-save-bug:hover {
-        background: #E85D0C;
-        color: #FFFFFF;
+        background: #05344A;
+        color: var(--bg-white);
     }
 
     .btn-save-bug:focus {
@@ -105,7 +214,7 @@
 .card-section-title {
     margin: 0 0 24px;
     color: #071A38;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
 }
 
@@ -119,7 +228,7 @@
     gap: 4px;
     margin-bottom: 8px;
     color: #344054;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -248,15 +357,7 @@ input[type="number"]::-webkit-outer-spin-button {
    Form Labels
 ========================================================== */
 
-.form-label {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 8px;
-    color: #344054;
-    font-size: 14px;
-    font-weight: 600;
-}
+
 
 .required {
     color: #D92D20;

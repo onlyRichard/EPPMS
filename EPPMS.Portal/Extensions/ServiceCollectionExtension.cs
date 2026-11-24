@@ -10,9 +10,7 @@ public static class ServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
 
-        services
-            .AddApplication()
-            .AddInfrastructure(configuration);
+        services.AddApplication().AddInfrastructure(configuration);
 
         return services;
     }

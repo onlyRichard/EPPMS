@@ -6,22 +6,15 @@ namespace EPPMS.Application.Interfaces.Services
     {
         #region Queries
 
-        Task<List<TaskDetailsDTO>> GetTasksAsync(
-            Guid? taskId = null,
-            Guid? featureId = null,
-            Guid? techModuleId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true);
-
-        Task<TaskDetailsDTO> GetTaskDetailsAsync(Guid taskId);
-
+        Task<List<TaskDetailsDTO>> GetTasksAsync(int? taskId = null,int? featureId = null,int? techModuleId = null,int? priorityId = null, int? statusId = null, bool isActive = true);
+        Task<TaskDetailsDTO> GetTaskDetailsAsync(int taskId);
         #endregion
 
         #region Commands
         Task<bool> CreateTaskAsync(TaskCreateDTO task);
         Task<bool> UpdateTaskAsync(TaskUpdateDTO task);
-        Task<bool> DeleteTaskAsync(Guid taskId, string updatedBy);
+        Task<bool> UpdateDetailsTaskAsync(TaskUpdateDetailsDTO task);
+        Task<bool> DeleteTaskAsync(int taskId, string updatedBy);
         #endregion
     }
 }

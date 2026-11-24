@@ -10,16 +10,16 @@ public class CreateModel : PageModel
 {
     private readonly ILookupService _lookupService;
     private readonly IBugService _bugService;
+    private readonly ICurrentUserService _currentUserService;
 
-    public CreateModel(
-        ILookupService lookupService,
-        IBugService bugService)
+    public CreateModel(ILookupService lookupService, IBugService bugService, ICurrentUserService currentUserService )
     {
         ArgumentNullException.ThrowIfNull(lookupService);
         ArgumentNullException.ThrowIfNull(bugService);
 
         _lookupService = lookupService;
         _bugService = bugService;
+        _currentUserService = currentUserService;
     }
 
     [BindProperty]
@@ -31,6 +31,7 @@ public class CreateModel : PageModel
     public IReadOnlyList<LookupResponseDTO> Statuses { get; private set; } = [];
     public IReadOnlyList<LookupResponseDTO> ReleaseStatuses { get; private set; } = [];
     public IReadOnlyList<LookupResponseDTO> TestingStatuses { get; private set; } = [];
+    public IReadOnlyList<LookupResponseDTO> Type { get; private set;  } = [];
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
@@ -47,6 +48,7 @@ public class CreateModel : PageModel
 
         try
         {
+            Bug.CreatedBy = _currentUserService.MSID;
             await _bugService.CreateBugAsync(Bug);
 
             TempData["Success"] = "Bug created successfully.";
@@ -66,15 +68,12 @@ public class CreateModel : PageModel
     private async Task LoadLookupsAsync(CancellationToken cancellationToken)
     {
         Applications = await _lookupService.GetApplicationAsync(cancellationToken);
-
         Severities = await _lookupService.GetSeveritiesAsync(cancellationToken);
-
         Priorities = await _lookupService.GetPrioritiesAsync(cancellationToken);
-
         Statuses = await _lookupService.GetStatusesAsync(cancellationToken);
-
         ReleaseStatuses = await _lookupService.GetReleaseStatusesAsync(cancellationToken);
-
         TestingStatuses = await _lookupService.GetTestingStatusesAsync(cancellationToken);
+        //Type = await _lookupService.GetTypesAsync(cancellationToken);
+        
     }
 }

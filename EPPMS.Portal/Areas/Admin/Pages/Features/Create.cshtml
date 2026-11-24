@@ -22,20 +22,16 @@
     <section class="feature-create-header">
         <div class="feature-create-title">
             <div class="row align-items-start g-3">
-
                 <div class="col-lg">
                   @*   <a asp-page="./Index" class="page-back-link">
                         <i class="bi bi-arrow-left"></i>
                         Back to Features
                     </a> *@
-
                     <h1 class="page-title">Add New Feature</h1>
-
                     <p class="page-subtitle">
                         Create a new feature request for an application.
                     </p>
                 </div>
-
                 <div class="col-lg-auto">
                     <div class="page-actions">
                         <a asp-page="./Index" class="btn btn-light">
@@ -70,7 +66,7 @@
 
                 <!-- Application -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.AppId" class="form-label required-field"> Application </label>
+                    <label asp-for="Feature.AppId" class="form-label required-field"> Application <span class="required">*</span> </label>
                     <select asp-for="Feature.AppId"  class="form-select" id="AppId">
                         <option value="">Select Application</option>
                         @foreach (var item in Model.Applications)
@@ -83,36 +79,23 @@
 
                 <!-- Title -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.Title"
-                           class="form-label required-field">
-                        Title
-                    </label>
-                    <input asp-for="Feature.Title"
-                           class="form-control"
-                           placeholder="Enter feature title" />
-                    <span asp-validation-for="Feature.Title"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.Title" class="form-label required-field">Title <span class="required">*</span> </label>
+                    <input asp-for="Feature.Title" class="form-control" placeholder="Enter feature title" />
+                    <span asp-validation-for="Feature.Title" class="text-danger"></span>
                 </div>
 
                 <!-- Request Type -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.RequestTypeId"
-                           class="form-label required-field">
-                        Request Type
-                    </label>
-                    <select asp-for="Feature.RequestTypeId"
-                            class="form-select"
-                            id="RequestTypeId">
+                    <label asp-for="Feature.RequestTypeId" class="form-label required-field"> Request Type<span class="required"> *</span> </label>
+                    <select asp-for="Feature.RequestTypeId" class="form-select" id="RequestTypeId">
                         <option value="">Select Request Type</option>
                         @foreach (var item in Model.RequestTypes)
                         {
                             <option value="@item.Id">@item.Name</option>
                         }
                     </select>
-                    <span asp-validation-for="Feature.RequestTypeId"
-                          class="text-danger"></span>
+                    <span asp-validation-for="Feature.RequestTypeId" class="text-danger"></span>
                 </div>
-
             </div>
 
             <!-- ==========================================
@@ -120,209 +103,108 @@
             =========================================== -->
 
             <div class="row g-4 mt-1">
-
                 <!-- Description -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.Description"
-                           class="form-label required-field">
-                        Description
-                    </label>
-                    <textarea asp-for="Feature.Description"
-                              rows="6"
-                              class="form-control"
-                              placeholder="Describe the requested feature..."></textarea>
-                    <span asp-validation-for="Feature.Description"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.Description" class="form-label required-field"> Description <span class="required"> *</span></label>
+                    <textarea asp-for="Feature.Description" rows="6" class="form-control" placeholder="Describe the requested feature..."></textarea>
+                    <span asp-validation-for="Feature.Description" class="text-danger"></span>
                 </div>
-
                 <!-- Business Need -->
-                <div class="col-lg-4 ">
+                @* <div class="col-lg-4 ">
                     <label asp-for="Feature.BusinessNeed"
-                           class="form-label required-field">
+                           class="form-label">
                         Business Need
                     </label>
-                    <textarea asp-for="Feature.BusinessNeed"
-                              rows="6"
-                              class="form-control"
-                              placeholder="Describe the business need..."></textarea>
-                    <span asp-validation-for="Feature.BusinessNeed"
-                          class="text-danger"></span>
-                </div>
+                    <textarea asp-for="Feature.BusinessNeed" rows="6" class="form-control" placeholder="Describe the business need..."></textarea>
+                </div> *@
 
                 <!-- Initial Technical Assessment -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.InitialTechAssessment"
-                           class="form-label">
-                        Initial Technical Assessment
-                    </label>
-                    <textarea asp-for="Feature.InitialTechAssessment"
-                              rows="6"
-                              class="form-control"
-                              placeholder="Provide an initial technical assessment..."></textarea>
-                    <span asp-validation-for="Feature.InitialTechAssessment"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.InitialTechAssessment" class="form-label"> Initial Technical Assessment </label>
+                    <textarea asp-for="Feature.InitialTechAssessment" rows="6" class="form-control" placeholder="Provide an initial technical assessment..."></textarea>
                 </div>
-
             </div>
 
-            <!-- ==========================================
-                 Row 3
-            =========================================== -->
+            <!-- Row 3 -->
 
             <div class="row g-4 mt-1">
 
                 <!-- Requested By -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.RequestedBy"
-                           class="form-label required-field">
-                        Requested By
-                    </label>
-                    <input asp-for="Feature.RequestedBy"
-                           class="form-control"
-                           placeholder="Enter requester" />
-                    <span asp-validation-for="Feature.RequestedBy"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.RequestedBy" class="form-label"> Requested By <span class="required"> *</span> </label>
+                    <input asp-for="Feature.RequestedBy" class="form-control" placeholder="Enter requester" /> 
+                    <span asp-validation-for="Feature.RequestedBy" class="text-danger"></span>
                 </div>
 
                 <!-- Date Raised -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.DateRaised"
-                           class="form-label required-field">
-                        Date Raised
-                    </label>
-                    <input asp-for="Feature.DateRaised"
-                           type="date"
-                           class="form-control" />
-                    <span asp-validation-for="Feature.DateRaised"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.DateRaised" class="form-label"> Date Raised </label>
+                    <input asp-for="Feature.DateRaised" type="date" class="form-control" />
                 </div>
-
                 <!-- Priority -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.PriorityId"
-                           class="form-label required-field">
-                        Priority
-                    </label>
-                    <select asp-for="Feature.PriorityId"
-                            class="form-select"
-                            id="PriorityId">
+                    <label asp-for="Feature.PriorityId" class="form-label required-field"> Priority <span class="required"> *</span> </label>
+                    <select asp-for="Feature.PriorityId" class="form-select" id="PriorityId">
                         <option value="">Select Priority</option>
                         @foreach (var item in Model.Priorities)
                         {
                             <option value="@item.Id">@item.Name</option>
                         }
                     </select>
-                    <span asp-validation-for="Feature.PriorityId"
-                          class="text-danger"></span>
+                    <span asp-validation-for="Feature.PriorityId" class="text-danger"></span>
                 </div>
-
             </div>
-            <!-- ==========================================
-                 Row 4
-            =========================================== -->
+            <!-- Row 4 -->
 
             <div class="row g-4 mt-1">
-
                 <!-- Users Impacted -->
-                <div class="col-lg-4 ">
-                    <label asp-for="Feature.UsersImpacted"
-                           class="form-label required-field">
-                        Users Impacted
-                    </label>
-                    <input asp-for="Feature.UsersImpacted"
-                           type="number"
-                           min="1"
-                           class="form-control"
-                           placeholder="Enter estimated users" />
-                    <span asp-validation-for="Feature.UsersImpacted"
-                          class="text-danger"></span>
+                <div class="col-lg-4 "> <label asp-for="Feature.UsersImpacted" class="form-label"> Users Impacted </label>
+                    <input asp-for="Feature.UsersImpacted" type="number" min="1" class="form-control" placeholder="Enter estimated users" />
                 </div>
 
                 <!-- Complexity -->
                 <div class="col-lg-4 ">
-                    <label asp-for="Feature.ComplexityId"
-                           class="form-label required-field">
-                        Complexity
-                    </label>
-                    <select asp-for="Feature.ComplexityId"
-                            class="form-select"
-                            id="ComplexityId">
-                        <option value="">Select Complexity</option>
-                        @foreach (var item in Model.Complexities)
+                    <label asp-for="Feature.ApprovalStatusId" class="form-label required-field"> Approval Status <span class="required"> *</span> </label>
+                    <select asp-for="Feature.ApprovalStatusId" class="form-select" id="ApprovalStatus">
+                        <option value="">Select Approval Status</option>
+                        @foreach (var item in Model.ApprovalStatus)
                         {
                             <option value="@item.Id">@item.Name</option>
                         }
                     </select>
-                    <span asp-validation-for="Feature.ComplexityId"
-                          class="text-danger"></span>
+                    <span asp-validation-for="Feature.ApprovalStatusId" class="text-danger"></span>
                 </div>
 
-                <!-- Approx. Effort -->
-                <div class="col-lg-4 ">
-                    <label asp-for="Feature.ApproxEffort"
-                           class="form-label required-field">
-                        Approx. Effort (Hours)
+                @* <!-- Approx. Effort -->
+                <div class="col-lg-4" id="approvebycontainer">
+                    <label asp-for="Feature.ApprovedBy"  class="form-label">
+                       Approved by
                     </label>
-                    <input asp-for="Feature.ApproxEffort"
-                           type="number"
-                           min="0"
-                           step="0.25"
-                           class="form-control"
-                           placeholder="0.00" />
-                    <span asp-validation-for="Feature.ApproxEffort"
-                          class="text-danger"></span>
-                </div>
+                    <input asp-for="Feature.ApprovedBy" type="text" class="form-control form-control-sm" />
+                </div> *@
 
             </div>
 
-            <!-- ==========================================
-                 Row 5
-            =========================================== -->
+            <!-- Row 5 -->
 
             <div class="row g-4 mt-1">
-
                 <!-- Expected Value -->
-                <div class="col-lg-6 ">
-                    <label asp-for="Feature.ExpectedValue"
-                           class="form-label required-field">
-                        Expected Value
-                    </label>
-                    <textarea asp-for="Feature.ExpectedValue"
-                              rows="5"
-                              class="form-control"
-                              placeholder="Describe the expected business value..."></textarea>
-                    <span asp-validation-for="Feature.ExpectedValue"
-                          class="text-danger"></span>
-                </div>
-
+               @*  <div class="col-lg-6 ">
+                    <label asp-for="Feature.ExpectedValue" class="form-label "> Expected Value </label>
+                    <textarea asp-for="Feature.ExpectedValue" rows="5" class="form-control" placeholder="Describe the expected business value..."></textarea>
+                </div> *@
                 <!-- Links / Notes -->
                 <div class="col-lg-6 ">
-                    <label asp-for="Feature.LinksNotes"
-                           class="form-label">
-                        Links / Notes
-                    </label>
-                    <textarea asp-for="Feature.LinksNotes"
-                              rows="5"
-                              class="form-control"
-                              placeholder="Supporting links, references or additional notes..."></textarea>
-                    <span asp-validation-for="Feature.LinksNotes"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.LinksNotes" class="form-label"> Notes </label>
+                    <textarea asp-for="Feature.LinksNotes" rows="5" class="form-control" placeholder="Supporting links, references or additional notes..."></textarea>
+                    <span asp-validation-for="Feature.LinksNotes" class="text-danger"></span>
                 </div>
-
             </div>
-
-            <!-- ==========================================
-                 Row 6
-            =========================================== -->
-
+            <!-- Row 6 -->
             <div class="row g-4 mt-1">
-
                 <!-- Status -->
                 <div class="col-lg-6 ">
-                    <label asp-for="Feature.StatusId"
-                           class="form-label required-field">
-                        Status
-                    </label>
+                    <label asp-for="Feature.StatusId" class="form-label required-field"> Status </label>
                     <select asp-for="Feature.StatusId"
                             class="form-select"
                             id="StatusId">
@@ -332,25 +214,15 @@
                             <option value="@item.Id">@item.Name</option>
                         }
                     </select>
-                    <span asp-validation-for="Feature.StatusId"
-                          class="text-danger"></span>
+                    <span asp-validation-for="Feature.StatusId" class="text-danger"></span>
                 </div>
 
                 <!-- Target Release -->
                 <div class="col-lg-6 ">
-                    <label asp-for="Feature.TargetRelease"
-                           class="form-label">
-                        Target Release
-                    </label>
-                    <input asp-for="Feature.TargetRelease"
-                           type="date"
-                           class="form-control" />
-                    <span asp-validation-for="Feature.TargetRelease"
-                          class="text-danger"></span>
+                    <label asp-for="Feature.TargetRelease" class="form-label"> Target Release </label>
+                    <input asp-for="Feature.TargetRelease" type="date" class="form-control" />
                 </div>
-
             </div>
-
         </div>
     </form>
 

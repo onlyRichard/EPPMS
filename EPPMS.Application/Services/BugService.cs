@@ -23,24 +23,12 @@ namespace EPPMS.Application.Services
         #endregion
 
         #region Queries
-        public async Task<List<BugDetailsDTO>> GetBugsAsync(
-            Guid? bugId = null,
-            Guid? appId = null,
-            int? severityId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true)
+        public async Task<List<BugDetailsDTO>> GetBugsAsync(int? bugId = null,int? appId = null,int? severityId = null,int? priorityId = null, int? statusId = null, bool isActive = true)
         {
-            return await _bugRepository.GetBugsAsync(
-                bugId,
-                appId,
-                severityId,
-                priorityId,
-                statusId,
-                isActive);
+            return await _bugRepository.GetBugsAsync(bugId,appId,severityId,priorityId,statusId,isActive);
         }
 
-        public async Task<BugDetailsDTO> GetBugDetailsAsync(Guid bugId)
+        public async Task<BugDetailsDTO> GetBugDetailsAsync(int bugId)
         {
             var bug = await _bugRepository.GetBugByIdAsync(bugId);
 
@@ -61,7 +49,7 @@ namespace EPPMS.Application.Services
         {
             return await _bugRepository.UpdateAsync(bug);
         }
-        public async Task<bool> DeleteBugAsync(Guid bugId, string updatedBy)
+        public async Task<bool> DeleteBugAsync(int bugId, string updatedBy)
         {
             return await _bugRepository.DeleteAsync(bugId, updatedBy);
         }

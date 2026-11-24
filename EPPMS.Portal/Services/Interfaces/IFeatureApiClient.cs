@@ -7,14 +7,14 @@ public interface IFeatureApiClient
     #region Queries
     Task<List<FeatureListViewModel>> GetFeaturesAsync(
         string? search = null,
-        Guid? appId = null,
+        int appId = null,
         int? priorityId = null,
         int? statusId = null,
         int? requestTypeId = null,
         bool isActive = true,
         CancellationToken cancellationToken = default);
 
-    Task<FeatureDetailsViewModel?> GetFeatureAsync(Guid featureId,CancellationToken cancellationToken = default);
+    Task<FeatureDetailsViewModel?> GetFeatureAsync(int featureId,CancellationToken cancellationToken = default);
     #endregion
 
     #region Commands

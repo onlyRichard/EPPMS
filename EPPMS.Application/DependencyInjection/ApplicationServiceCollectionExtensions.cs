@@ -10,9 +10,7 @@ namespace EPPMS.Application.DependencyInjection
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             ArgumentNullException.ThrowIfNull(services);
-
             services.AddServices();
-
             return services;
         }
     }

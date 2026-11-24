@@ -30,5 +30,8 @@ namespace EPPMS.Application.DTOs.Task
         public string IsActive { get; set; }
         public string BugId { get; set; }
         public string BugTitle { get; set; }
+        public string AssignTo { get; set; }
+        public string AppId { get; set; }
+        public string Application { get; set; }
     }
 }

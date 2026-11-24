@@ -6,127 +6,143 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/admin/dashboard/dashboard-index.css" />
+    
+    <link rel="stylesheet" href="~/css/admin/dashboard/dashboard-index.css" asp-append-version="true" />
 }
 
-
 <!-- =============================================================
-     DASHBOARD MAIN CONTENT
+     PROJECT TRACKER DASHBOARD
      ============================================================= -->
 <div class="dashboard-page">
 
-      @*  <!-- =====================================================
-             TOP HEADER
+    <div class="dashboard-content">
+
+        <!-- =====================================================
+             PAGE HEADER
              ===================================================== -->
-        <header class="dashboard-topbar">
+        <div class="dashboard-page-header">
 
-            <div class="dashboard-user-area">
+            <div class="dashboard-page-heading">
 
-                <span class="dashboard-user-greeting">
-                    Hi Peralta, Richard Niel B
-                </span>
+                <h1>
+                    Project Tracker - High Level Summary
+                </h1>
 
-                <button type="button"
-                        class="dashboard-user-button"
-                        aria-label="User menu">
-
-                    <span class="dashboard-user-avatar">
-                        RP
-                    </span>
-
-                    <i class="bi bi-chevron-down"></i>
-
-                </button>
+                <p>
+                    A consolidated view of projects, features,
+                    technical modules, tasks, and bugs &amp;
+                    enhancements across the portfolio.
+                </p>
 
             </div>
 
-        </header> *@
+        </div>
 
 
         <!-- =====================================================
-             CONTENT
+             KPI CARDS
              ===================================================== -->
-        <div class="dashboard-content">
+    </div>
+
+
+    <!-- =====================================================
+             DASHBOARD FILTERS
+             ===================================================== -->
+    <div class="dashboard-filter-bar">
+
+        <!-- Project -->
+        <div class="dashboard-filter-item">
+            <select id="dashboardProjectFilter"
+                    class="dashboard-filter-select"
+                    aria-label="Filter by project">
+                <option value="">All Projects</option>
+            </select>
+        </div>
+
+        <!-- Workstream -->
+        <div class="dashboard-filter-item">
+            <select id="dashboardWorkstreamFilter"
+                    class="dashboard-filter-select"
+                    aria-label="Filter by workstream">
+                <option value="">All Workstreams</option>
+                <option value="features">Features &amp; Epics</option>
+                <option value="modules">Technical Modules</option>
+                <option value="tasks">Tasks</option>
+                <option value="bugs">Bugs &amp; Enhancements</option>
+            </select>
+        </div>
+
+        <!-- Status -->
+        <div class="dashboard-filter-item">
+            <select id="dashboardStatusFilter"
+                    class="dashboard-filter-select"
+                    aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="pipeline">Pipeline</option>
+                <option value="inProgress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="uat">UAT</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <!-- Environment -->
+        <div class="dashboard-filter-item">
+            <select id="dashboardEnvironmentFilter"
+                    class="dashboard-filter-select"
+                    aria-label="Filter by environment">
+                <option value="">All Environments</option>
+            </select>
+        </div>
+
+        <!-- Time -->
+        <div class="dashboard-filter-item dashboard-filter-date">
+
+            <i class="bi bi-calendar3"></i>
+
+            <select id="dashboardTimeFilter"
+                    class="dashboard-filter-select"
+                    aria-label="Filter by time">
+                <option value="">All Time</option>
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="180">Last 6 Months</option>
+                <option value="365">Last 12 Months</option>
+            </select>
+
+        </div>
+
+
+        <!-- Reset -->
+        <button type="button"
+                id="dashboardResetFilters"
+                class="dashboard-reset-filters">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+
+            <span>
+                Reset Filters
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+             KPI CARDS
+             ===================================================== -->
+        <div class="row dashboard-kpi-row">
 
             <!-- =================================================
-                 PAGE HEADER
+                 APPLICATIONS
                  ================================================= -->
-            <div class="dashboard-page-header">
+            <div class="col-xxl-2 col-xl-4 col-md-6">
 
-                <div class="dashboard-page-heading">
+                <div class="dashboard-kpi-card dashboard-kpi-applications">
 
-                    <h1>
-                        Project Tracker - High Level Summary
-                    </h1>
-
-                    <p>
-                        A consolidated view of projects, features,
-                        technical modules, tasks, and bugs &amp;
-                        enhancements across the portfolio.
-                    </p>
-
-                </div>
-
-                <div class="dashboard-page-actions">
-
-                    <div class="dashboard-filter">
-
-                        <select id="projectFilter"
-                                class="form-select dashboard-filter-select">
-
-                            <option value="">
-                                All Projects
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="dashboard-as-of">
-
-                        <i class="bi bi-calendar3"></i>
-
-                        <div>
-
-                            <span>As of</span>
-
-                            <strong id="dashboardAsOfDate">
-                                --
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                    <button type="button"
-                            class="btn dashboard-refresh-button"
-                            id="dashboardRefreshButton">
-
-                        <i class="bi bi-arrow-clockwise"></i>
-
-                        Refresh
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 KPI CARDS
-                 ================================================= -->
-            <div class="row dashboard-kpi-row">
-
-            <!-- Applications -->
-            <div class="col-xl col-md-6">
-
-                <div class="dashboard-kpi-card">
-
-                    <div class="dashboard-kpi-icon dashboard-kpi-icon-applications">
-
-                        <i class="bi bi-grid-3x3-gap-fill"></i>
-
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-grid-fill"></i>
                     </div>
 
                     <div class="dashboard-kpi-content">
@@ -141,136 +157,12 @@
                         </div>
 
                         <div class="dashboard-kpi-description">
-                            Total Applications
+                            Total Projects
                         </div>
 
                     </div>
 
-                </div>
-
-            </div>
-
-
-                <!-- Features & Epics -->
-                <div class="col-xl col-md-6">
-
-                    <div class="dashboard-kpi-card">
-
-                        <div class="dashboard-kpi-icon dashboard-kpi-icon-features">
-                            <i class="bi bi-diagram-3"></i>
-                        </div>
-
-                        <div class="dashboard-kpi-content">
-
-                            <div class="dashboard-kpi-title">
-                                Features &amp; Epics
-                            </div>
-
-                            <div class="dashboard-kpi-value"
-                                 id="totalFeaturesEpics">
-                                0
-                            </div>
-
-                            <div class="dashboard-kpi-description">
-                                Total Features &amp; Epics
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Technical Modules -->
-                <div class="col-xl col-md-6">
-
-                    <div class="dashboard-kpi-card">
-
-                        <div class="dashboard-kpi-icon dashboard-kpi-icon-modules">
-                            <i class="bi bi-box"></i>
-                        </div>
-
-                        <div class="dashboard-kpi-content">
-
-                            <div class="dashboard-kpi-title">
-                                Technical Modules
-                            </div>
-
-                            <div class="dashboard-kpi-value"
-                                 id="totalTechnicalModules">
-                                0
-                            </div>
-
-                            <div class="dashboard-kpi-description">
-                                Total Technical Modules
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Tasks -->
-                <div class="col-xl col-md-6">
-
-                    <div class="dashboard-kpi-card">
-
-                        <div class="dashboard-kpi-icon dashboard-kpi-icon-tasks">
-                            <i class="bi bi-list-task"></i>
-                        </div>
-
-                        <div class="dashboard-kpi-content">
-
-                            <div class="dashboard-kpi-title">
-                                Tasks
-                            </div>
-
-                            <div class="dashboard-kpi-value"
-                                 id="totalTasks">
-                                0
-                            </div>
-
-                            <div class="dashboard-kpi-description">
-                                Total Tasks
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Bugs & Enhancements -->
-                <div class="col-xl col-md-6">
-
-                    <div class="dashboard-kpi-card">
-
-                        <div class="dashboard-kpi-icon dashboard-kpi-icon-bugs">
-                            <i class="bi bi-bug"></i>
-                        </div>
-
-                        <div class="dashboard-kpi-content">
-
-                            <div class="dashboard-kpi-title">
-                                Bugs &amp; Enhancements
-                            </div>
-
-                            <div class="dashboard-kpi-value"
-                                 id="totalBugsEnhancements">
-                                0
-                            </div>
-
-                            <div class="dashboard-kpi-description">
-                                Total Bugs &amp; Enhancements
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <div class="dashboard-kpi-accent"></div>
 
                 </div>
 
@@ -278,324 +170,694 @@
 
 
             <!-- =================================================
-                 DASHBOARD CHARTS
+                 FEATURES & EPICS
                  ================================================= -->
-            <div class="row dashboard-chart-row">
+            <div class="col-xxl-2 col-xl-4 col-md-6">
 
-                <!-- =============================================
-                     WORK ITEM DISTRIBUTION
-                     ============================================= -->
-                <div class="col-xl-4">
+                <div class="dashboard-kpi-card dashboard-kpi-features">
 
-                    <section class="dashboard-card dashboard-chart-card">
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
 
-                        <div class="dashboard-card-header">
+                    <div class="dashboard-kpi-content">
 
-                            <h2>
-                                Work Item Distribution
-                            </h2>
-
-                            <p>
-                                Total count per module
-                            </p>
-
+                        <div class="dashboard-kpi-title">
+                            Features &amp; Epics
                         </div>
 
-                        <div class="dashboard-chart-container">
-
-                            <canvas id="workItemDistributionChart"></canvas>
-
+                        <div class="dashboard-kpi-value"
+                             id="totalFeaturesEpics">
+                            0
                         </div>
 
-                    </section>
+                        <div class="dashboard-kpi-description"
+                             id="featuresPortfolioPercentage">
+                            0% of portfolio
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-kpi-accent"></div>
 
                 </div>
 
+            </div>
 
-                <!-- =============================================
-                     OVERALL STATUS DISTRIBUTION
-                     ============================================= -->
-                <div class="col-xl-4">
 
-                    <section class="dashboard-card dashboard-chart-card">
+            <!-- =================================================
+                 TECHNICAL MODULES
+                 ================================================= -->
+            <div class="col-xxl-2 col-xl-4 col-md-6">
 
-                        <div class="dashboard-card-header">
+                <div class="dashboard-kpi-card dashboard-kpi-modules">
+
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-box"></i>
+                    </div>
+
+                    <div class="dashboard-kpi-content">
+
+                        <div class="dashboard-kpi-title">
+                            Technical Modules
+                        </div>
+
+                        <div class="dashboard-kpi-value"
+                             id="totalTechnicalModules">
+                            0
+                        </div>
+
+                        <div class="dashboard-kpi-description"
+                             id="modulesPortfolioPercentage">
+                            0% of portfolio
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-kpi-accent"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TASKS
+                 ================================================= -->
+            <div class="col-xxl-2 col-xl-4 col-md-6">
+
+                <div class="dashboard-kpi-card dashboard-kpi-tasks">
+
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-list-task"></i>
+                    </div>
+
+                    <div class="dashboard-kpi-content">
+
+                        <div class="dashboard-kpi-title">
+                            Tasks
+                        </div>
+
+                        <div class="dashboard-kpi-value"
+                             id="totalTasks">
+                            0
+                        </div>
+
+                        <div class="dashboard-kpi-description"
+                             id="tasksPortfolioPercentage">
+                            0% of portfolio
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-kpi-accent"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BUGS & ENHANCEMENTS
+                 ================================================= -->
+            <div class="col-xxl-2 col-xl-4 col-md-6">
+
+                <div class="dashboard-kpi-card dashboard-kpi-bugs">
+
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-bug"></i>
+                    </div>
+
+                    <div class="dashboard-kpi-content">
+
+                        <div class="dashboard-kpi-title">
+                            Bugs &amp; Enhancements
+                        </div>
+
+                        <div class="dashboard-kpi-value"
+                             id="totalBugsEnhancements">
+                            0
+                        </div>
+
+                        <div class="dashboard-kpi-description"
+                             id="bugsPortfolioPercentage">
+                            0% of portfolio
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-kpi-accent"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TOTAL TRACKED ITEMS
+                 ================================================= -->
+            <div class="col-xxl-2 col-xl-4 col-md-6">
+
+                <div class="dashboard-kpi-card dashboard-kpi-total">
+
+                    <div class="dashboard-kpi-icon">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+
+                    <div class="dashboard-kpi-content">
+
+                        <div class="dashboard-kpi-title">
+                            Total Tracked Items
+                        </div>
+
+                        <div class="dashboard-kpi-value"
+                             id="totalTrackedItems">
+                            0
+                        </div>
+
+                        <div class="dashboard-kpi-description">
+                            Across
+                            <span id="totalTrackedApplications">
+                                0
+                            </span>
+                            applications
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-kpi-accent"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             EXECUTIVE OVERVIEW ROW
+             ===================================================== -->
+        <div class="row dashboard-executive-row">
+
+            <!-- =================================================
+                 OVERALL STATUS DISTRIBUTION
+                 ================================================= -->
+            <div class="col-xl-6">
+
+                <section class="dashboard-card dashboard-status-card">
+
+                    <!-- Card Header -->
+                    <div class="dashboard-section-header">
+
+                        <div>
 
                             <h2>
                                 Overall Status Distribution
                             </h2>
 
                             <p>
-                                Across all modules
+                                Across all workstreams
                             </p>
 
                         </div>
 
-                        <div class="dashboard-chart-container dashboard-status-chart">
+                    </div>
 
-                            <canvas id="overallStatusDistributionChart"></canvas>
 
+                    <!-- Card Content -->
+                    <div class="dashboard-status-content">
+
+                        <!-- =====================================
+                             DOUGHNUT
+                             ===================================== -->
+                        <div class="dashboard-status-donut">
+
+                            <canvas id="overallStatusDistributionChart">
+                            </canvas>
+
+                            <!-- Doughnut Center -->
+                            <div class="dashboard-donut-center">
+
+                                <strong id="statusTotalItems">
+                                    0
+                                </strong>
+
+                                <span>
+                                    Total Items
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+                             STATUS LEGEND
+                             ===================================== -->
+                        <div class="dashboard-status-legend">
+
+                            <!-- Completed -->
+                            <div class="status-legend-item">
+
+                                <span class="status-dot completed">
+                                </span>
+
+                                <span class="status-label">
+                                    Completed
+                                </span>
+
+                                <strong id="statusCompleted">
+                                    0
+                                </strong>
+
+                                <span id="statusCompletedPercentage">
+                                    (0%)
+                                </span>
+
+                            </div>
+
+
+                            <!-- In Progress -->
+                            <div class="status-legend-item">
+
+                                <span class="status-dot progress">
+                                </span>
+
+                                <span class="status-label">
+                                    In Progress
+                                </span>
+
+                                <strong id="statusInProgress">
+                                    0
+                                </strong>
+
+                                <span id="statusInProgressPercentage">
+                                    (0%)
+                                    <                                <span id="statusInProgressPercentage">
+                                        (0%)
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Pipeline -->
+                                <div class="status-legend-item">
+
+                                    <span class="status-dot pipeline">
+                                    </span>
+
+                                    <span class="status-label">
+                                        Pipeline
+                                    </span>
+
+                                    <strong id="statusPipeline">
+                                        0
+                                    </strong>
+
+                                    <span id="statusPipelinePercentage">
+                                        (0%)
+                                    </span>
+
+                                </div>
+
+
+                                <!-- UAT -->
+                                <div class="status-legend-item">
+
+                                    <span class="status-dot uat">
+                                    </span>
+
+                                    <span class="status-label">
+                                        UAT
+                                    </span>
+
+                                    <strong id="statusUat">
+                                        0
+                                    </strong>
+
+                                    <span id="statusUatPercentage">
+                                        (0%)
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Cancelled -->
+                                <div class="status-legend-item">
+
+                                    <span class="status-dot cancelled">
+                                    </span>
+
+                                    <span class="status-label">
+                                        Cancelled
+                                    </span>
+
+                                    <strong id="statusCancelled">
+                                        0
+                                    </strong>
+
+                                    <span id="statusCancelledPercentage">
+                                        (0%)
+                                    </span>
+
+                                </div>
+
+                            </div>
+                            <!-- END STATUS LEGEND -->
+
+                        </div>
+                        <!-- END STATUS CONTENT -->
+
+                    </section>
+
+                </div>
+                <!-- END OVERALL STATUS DISTRIBUTION -->
+                <!-- =================================================
+                 EXECUTIVE ATTENTION
+                 ================================================= -->
+                <div class="col-xl-6">
+
+                    <section class="dashboard-card dashboard-attention-card">
+
+                        <div class="dashboard-section-header dashboard-attention-header">
+
+                            <div>
+
+                                <h2>
+                                    Executive Attention
+                                </h2>
+
+                                <p>
+                                    Key items that need leadership awareness
+                                </p>
+
+                            </div>
+
+                            @* <button type="button"
+                                    id="viewAllExecutiveAttention"
+                                    class="dashboard-view-all">
+
+                                <span>
+                                    View All
+                                </span>
+
+                                @* <i class="bi bi-arrow-right"></i> 
+
+                            </button> *@
+
+                        </div>
+
+                        <!--
+                        Populated dynamically by:
+                        Dashboard.renderExecutiveAttention()
+                    -->
+                        <div id="executiveAttentionList"
+                             class="dashboard-attention-list">
                         </div>
 
                     </section>
 
                 </div>
-
-
-                <!-- =============================================
-                     ITEMS PER PROJECT
-                     ============================================= -->
-                <div class="col-xl-4">
-
-                    <section class="dashboard-card dashboard-chart-card">
-
-                        <div class="dashboard-card-header">
-
-                            <h2>
-                                Items per Project
-                            </h2>
-
-                            <p>
-                                Total work items per project
-                            </p>
-
-                        </div>
-
-                        <div class="dashboard-chart-container">
-
-                            <canvas id="itemsPerProjectChart"></canvas>
-
-                        </div>
-
-                    </section>
-
-                </div>
+                <!-- END EXECUTIVE ATTENTION -->
 
             </div>
+            <!-- END EXECUTIVE OVERVIEW ROW -->
+            <!-- =====================================================
+             WORKSTREAM PERFORMANCE
+             ===================================================== -->
+            <section class="dashboard-card dashboard-workstream-section">
 
-
-            <!-- =================================================
-                 PROJECT BREAKDOWN
-                 ================================================= -->
-            <section class="dashboard-card dashboard-project-card">
-
-                <div class="dashboard-card-header dashboard-project-header">
+                <div class="dashboard-section-header">
 
                     <div>
+
+                        <h2>
+                            Workstream Performance
+                        </h2>
+
+                        <p>
+                            Volume and delivery status by workstream
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row dashboard-workstream-row">
+
+                    <!-- =================================================
+                     FEATURES & EPICS
+                     ================================================= -->
+                    <div class="col-xl-3 col-md-6">
+
+                        <div id="workstreamFeatures"
+                             class="dashboard-workstream-card">
+
+                            <!-- Populated dynamically by JavaScript -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                     TECHNICAL MODULES
+                     ================================================= -->
+                    <div class="col-xl-3 col-md-6">
+
+                        <div id="workstreamModules"
+                             class="dashboard-workstream-card">
+
+                            <!-- Populated dynamically by JavaScript -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                     TASKS
+                     ================================================= -->
+                    <div class="col-xl-3 col-md-6">
+
+                        <div id="workstreamTasks"
+                             class="dashboard-workstream-card">
+
+                            <!-- Populated dynamically by JavaScript -->
+
+                        </div>
+
+                    </div>
+
+
+<!-- =================================================
+BUGS & ENHANCEMENTS
+==================
+                    <!-- =================================================
+                    BUGS & ENHANCEMENTS
+                    ================================================= -->
+                    <div class="col-xl-3 col-md-6">
+
+                        <div id="workstreamBugs"
+                             class="dashboard-workstream-card">
+
+                            <!-- Populated dynamically by JavaScript -->
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- END WORKSTREAM ROW -->
+
+            </section>
+            <!-- END WORKSTREAM PERFORMANCE -->
+            <!-- =====================================================
+                 PROJECT BREAKDOWN
+                 ===================================================== -->
+            <section class="dashboard-card dashboard-project-card">
+
+                <!-- =================================================
+                     PROJECT BREAKDOWN TOOLBAR
+                     ================================================= -->
+                <div class="dashboard-project-toolbar">
+
+                    <div class="dashboard-project-title">
 
                         <h2>
                             Project Breakdown
                         </h2>
 
                         <p>
-                            Detailed summary per project
+                            Detailed view of all projects and workstreams
                         </p>
 
                     </div>
 
-                    <button type="button"
-                            class="btn dashboard-export-button"
-                            id="dashboardExportButton">
 
-                        <i class="bi bi-download"></i>
+                    <div class="dashboard-project-actions">
 
-                        Export
+                        <!-- =========================================
+                             PROJECT SEARCH
+                             ========================================= -->
+                        <div class="dashboard-project-search">
 
-                    </button>
+                            <i class="bi bi-search"></i>
+
+                            <input type="text"
+                                   id="projectSearch"
+                                   aria-label="Search project"
+                                   placeholder="Search project..."
+                                   autocomplete="off" />
+
+                        </div>
+
+
+                        <!-- =========================================
+                             EXPORT
+                             ========================================= -->
+                        <button type="button"
+                                id="dashboardExportButton"
+                                class="dashboard-export-button">
+
+                            <i class="bi bi-download"></i>
+
+                            <span>
+                                Export
+                            </span>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
 
-                <!-- =============================================
-                     TABLE
-                     ============================================= -->
+                <!-- =================================================
+                     PROJECT BREAKDOWN TABLE
+                     ================================================= -->
                 <div class="dashboard-table-wrapper">
 
                     <table class="table dashboard-project-table">
 
+                        <!-- =========================================
+                             TABLE HEADER
+                             ========================================= -->
                         <thead>
 
                             <tr>
 
-                                <th rowspan="2"
-                                    class="dashboard-project-column">
+                                <th scope="col">
                                     Project
                                 </th>
 
-                                <th colspan="5"
-                                    class="dashboard-group-features">
+                                <th scope="col">
                                     Features &amp; Epics
                                 </th>
 
-                                <th colspan="5"
-                                    class="dashboard-group-modules">
+                                <th scope="col">
                                     Technical Modules
                                 </th>
 
-                                <th colspan="5"
-                                    class="dashboard-group-tasks">
+                                <th scope="col">
                                     Tasks
                                 </th>
 
-                                <th colspan="6"
-                                    class="dashboard-group-bugs">
+                                <th scope="col">
                                     Bugs &amp; Enhancements
                                 </th>
 
-                                <th rowspan="2"
-                                    class="dashboard-total-column">
-                                    Total<br />
-                                    Items
+                                <th scope="col">
+                                    Total Items
                                 </th>
 
-                            </tr>
-
-                            <tr>
-
-                                <!-- Features & Epics -->
-                                <th>Pipeline</th>
-                                <th>In Progress</th>
-                                <th>Completed</th>
-                                <th>Cancelled</th>
-                                <th>Total</th>
-
-                                <!-- Technical Modules -->
-                                <th>Pipeline</th>
-                                <th>In Progress</th>
-                                <th>Completed</th>
-                                <th>Cancelled</th>
-                                <th>Total</th>
-
-                                <!-- Tasks -->
-                                <th>Pipeline</th>
-                                <th>In Progress</th>
-                                <th>Completed</th>
-                                <th>Cancelled</th>
-                                <th>Total</th>
-
-                                <!-- Bugs & Enhancements -->
-                                <th>Pipeline</th>
-                                <th>In Progress</th>
-                                <th>Completed</th>
-                                <th>Cancelled</th>
-                                <th>UAT</th>
-                                <th>Total</th>
+                                <th scope="col">
+                                    % of Portfolio
+                                </th>
 
                             </tr>
 
                         </thead>
 
 
-                        <!-- JavaScript populates project rows -->
+                        <!-- =========================================
+                             TABLE BODY
+                             ========================================= -->
                         <tbody id="projectBreakdownBody">
+
+                            <!--
+                                Populated dynamically by:
+                                Dashboard.renderProjects()
+                            -->
+
                         </tbody>
 
 
-                        <!-- JavaScript populates grand totals -->
+                        <!-- =========================================
+                             TABLE FOOTER
+                             ========================================= -->
                         <tfoot>
 
                             <tr>
 
+                                <!-- Project -->
                                 <td>
-                                    Total
+                                    <strong>
+                                        Total
+                                    </strong>
                                 </td>
 
 
                                 <!-- Features & Epics -->
-                                <td id="totalFeaturesPipeline">
-                                    0
-                                </td>
-
-                                <td id="totalFeaturesInProgress">
-                                    0
-                                </td>
-
-                                <td id="totalFeaturesCompleted">
-                                    0
-                                </td>
-
-                                <td id="totalFeaturesCancelled">
-                                    0
-                                </td>
-
                                 <td id="totalFeatures">
                                     0
                                 </td>
 
 
                                 <!-- Technical Modules -->
-                                <td id="totalModulesPipeline">
-                                    0
-                                </td>
-
-                                <td id="totalModulesInProgress">
-                                    0
-                                </td>
-
-                                <td id="totalModulesCompleted">
-                                    0
-                                </td>
-
-                                <td id="totalModulesCancelled">
-                                    0
-                                </td>
-
                                 <td id="totalModules">
                                     0
                                 </td>
 
 
                                 <!-- Tasks -->
-                                <td id="totalTasksPipeline">
-                                    0
-                                </td>
-
-                                <td id="totalTasksInProgress">
-                                    0
-                                </td>
-
-                                <td id="totalTasksCompleted">
-                                    0
-                                </td>
-
-                                <td id="totalTasksCancelled">
-                                    0
-                                </td>
-
                                 <td id="totalTasksCount">
                                     0
                                 </td>
 
 
                                 <!-- Bugs & Enhancements -->
-                                <td id="totalBugsPipeline">
-                                    0
-                                </td>
-
-                                <td id="totalBugsInProgress">
-                                    0
-                                </td>
-
-                                <td id="totalBugsCompleted">
-                                    0
-                                </td>
-
-                                <td id="totalBugsCancelled">
-                                    0
-                                </td>
-
-                                <td id="totalBugsUat">
-                                    0
-                                </td>
-
                                 <td id="totalBugs">
                                     0
                                 </td>
 
 
-                                <!-- Grand Total -->
+                                <!-- Total Work Items -->
                                 <td id="totalWorkItems">
                                     0
+                                </td>
+
+
+                                <!-- Portfolio Percentage -->
+                                <td>
+
+                                    <div class="portfolio-percentage">
+
+                                        <div class="portfolio-progress-track">
+
+                                            <div class="portfolio-progress-bar"
+                                                 style="width: 100%;">
+                                            </div>
+
+                                        </div>
+
+                                        <span>
+                                            100%
+                                        </span>
+
+                                    </div>
+
                                 </td>
 
                             </tr>
@@ -605,13 +867,74 @@
                     </table>
 
                 </div>
+                <!-- END TABLE WRAPPER -->
 
             </section>
+            <!-- END PROJECT BREAKDOWN -->
 
         </div>
-</div>
+        <!-- END DASHBOARD CONTENT -->
+
+    </div>
+    <!-- END DASHBOARD PAGE -->
+    <!-- =============================================================
+         EXECUTIVE ATTENTION - VIEW ALL OFFCANVAS
+         ============================================================= -->
+    <div class="offcanvas offcanvas-end dashboard-attention-offcanvas"
+         tabindex="-1"
+         id="executiveAttentionOffcanvas"
+         aria-labelledby="executiveAttentionOffcanvasLabel">
+
+        <!-- =========================================================
+             OFFCANVAS HEADER
+             ========================================================= -->
+        <div class="offcanvas-header">
+
+            <div class="dashboard-offcanvas-heading">
+
+                <h5 class="offcanvas-title"
+                    id="executiveAttentionOffcanvasLabel">
+
+                    Executive Attention
+
+                </h5>
+
+                <p class="dashboard-offcanvas-description">
+
+                    Portfolio items requiring leadership awareness
+
+                </p>
+
+            </div>
 
 
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close">
+            </button>
+
+        </div>
+
+
+        <!-- =========================================================
+             OFFCANVAS BODY
+             ========================================================= -->
+        <div class="offcanvas-body">
+
+            <!--
+                Full Executive Attention list is dynamically
+                generated by Dashboard.renderExecutiveAttention()
+            -->
+            <div id="executiveAttentionAll"
+                 class="dashboard-attention-all">
+            </div>
+
+        </div>
+
+    </div>
+    <!-- END EXECUTIVE ATTENTION OFFCANVAS -->
 @section Scripts {
-    <script src="~/js/admin/dashboard/dashboard-index.js"></script>
-}
+        <script src="~/js/admin/dashboard/dashboard-index.js" asp-append-version="true"> </script>
+        
+ }

@@ -115,9 +115,7 @@ namespace EPPMS.Application.Services
 
         private static string GenerateReference()
         {
-            return Guid.NewGuid()
-                .ToString("N")[..12]
-                .ToUpperInvariant();
+            return Guid.NewGuid().ToString("N")[..12].ToUpperInvariant();
         }
     }
 }

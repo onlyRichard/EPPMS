@@ -7,8 +7,46 @@
       "destination": "wwwroot/bootstrap-icons/"
     },
     {
+      "library": "Chart.js@4.5.1",
+      "destination": "wwwroot/Chart.js/"
+    },
+    {
       "library": "toastr.js@2.1.4",
       "destination": "wwwroot/toastr.js/"
+    },
+    {
+      "provider": "unpkg",
+      "library": "datatables.net@2.3.5",
+      "destination": "wwwroot/datatables.net/",
+      "files": [
+        "js/dataTables.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "datatables.net-bs5@2.3.5",
+      "destination": "wwwroot/datatables.net-bs5/",
+      "files": [
+        "js/dataTables.bootstrap5.min.js",
+        "css/dataTables.bootstrap5.min.css"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "datatables.net-responsive@3.0.7",
+      "destination": "wwwroot/datatables.net-responsive/",
+      "files": [
+        "js/dataTables.responsive.min.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "datatables.net-responsive-bs5@3.0.7",
+      "destination": "wwwroot/datatables.net-responsive-bs5/",
+      "files": [
+        "js/responsive.bootstrap5.min.js",
+        "css/responsive.bootstrap5.min.css"
+      ]
     }
   ]
 }

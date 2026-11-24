@@ -23,24 +23,12 @@ namespace EPPMS.Application.Services
         #endregion
 
         #region Queries
-        public async Task<List<TaskDetailsDTO>> GetTasksAsync(
-            Guid? taskId = null,
-            Guid? featureId = null,
-            Guid? techModuleId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true)
+        public async Task<List<TaskDetailsDTO>> GetTasksAsync(int? taskId = null,int? featureId = null,int? techModuleId = null,int? priorityId = null,int? statusId = null,bool isActive = true)
         {
-            return await _taskRepository.GetTasksAsync(
-                taskId,
-                featureId,
-                techModuleId,
-                priorityId,
-                statusId,
-                isActive);
+            return await _taskRepository.GetTasksAsync(taskId,featureId,techModuleId,priorityId,statusId,isActive);
         }
 
-        public async Task<TaskDetailsDTO> GetTaskDetailsAsync(Guid taskId)
+        public async Task<TaskDetailsDTO> GetTaskDetailsAsync(int taskId)
         {
             var task = await _taskRepository.GetTaskByIdAsync(taskId);
 
@@ -62,9 +50,14 @@ namespace EPPMS.Application.Services
         {
             return await _taskRepository.UpdateAsync(task);
         }
-        public async Task<bool> DeleteTaskAsync(Guid taskId, string updatedBy)
+        public async Task<bool> DeleteTaskAsync(int taskId, string updatedBy)
         {
             return await _taskRepository.DeleteAsync(taskId, updatedBy);
+        }
+
+        public async Task<bool> UpdateDetailsTaskAsync(TaskUpdateDetailsDTO task)
+        {
+            return await _taskRepository.UpdateDetailsAsync(task);
         }
         #endregion
     }

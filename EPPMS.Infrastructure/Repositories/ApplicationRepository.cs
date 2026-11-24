@@ -36,12 +36,12 @@ namespace EPPMS.Infrastructure.Repositories
             return applications;
         }
 
-        public async Task<ApplicationListResponseDTO?> GetApplicationByIdAsync(Guid appId)
+        public async Task<ApplicationListResponseDTO?> GetApplicationByIdAsync(int appId)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Application.GetById,connection);
             command.CommandType = CommandType.StoredProcedure;
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId",appId,SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId",appId,SqlDbType.Int));
             await using SqlDataReader reader = await command.ExecuteReaderAsync();
             if (await reader.ReadAsync())
             {
@@ -57,16 +57,11 @@ namespace EPPMS.Infrastructure.Repositories
         {
             try
             {
-                application.AppId = Guid.NewGuid();
-                application.CreatedBy = "MS/rperal15";
-
+                //application.AppId = int.Newint();
                 await using SqlConnection connection = await CreateConnectionAsync();
                 await using SqlCommand command = new(StoredProcedureNames.Application.Create, connection);
-
                 command.CommandType = CommandType.StoredProcedure;
-
                 AddCreateParameters(command, application);
-
                 return await command.ExecuteNonQueryAsync() > 0;
             }
             catch (SqlException ex)
@@ -84,12 +79,12 @@ namespace EPPMS.Infrastructure.Repositories
             return await command.ExecuteNonQueryAsync() > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid appId, string updatedBy)
+        public async Task<bool> DeleteAsync(int appId, string updatedBy)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Application.Delete,connection);
             command.CommandType = CommandType.StoredProcedure;
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId",appId,SqlDbType.UniqueIdentifier));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId",appId,SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy",updatedBy,SqlDbType.NVarChar));
             return await command.ExecuteNonQueryAsync() > 0;
         }
@@ -99,9 +94,9 @@ namespace EPPMS.Infrastructure.Repositories
         #region Parameter Configuration
         private static void AddCreateParameters(SqlCommand command,ApplicationCreateDTO application)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", application.AppId, SqlDbType.UniqueIdentifier));
+            //command.Parameters.Add(DbParameterExtensions.Create("@AppId", application.AppId, SqlDbType.UniqueIdentifier));
             command.Parameters.Add(DbParameterExtensions.Create("@ApplicationModule", application.ApplicationModule, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Purpose", application.Purpose, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@Description", application.Description, SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@TechDetails", application.TechDetails, SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@ProductionUrl", application.ProductionUrl, SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@CurrentHealthId", application.CurrentHealthId, SqlDbType.Int));
@@ -111,14 +106,14 @@ namespace EPPMS.Infrastructure.Repositories
 
         private static void AddUpdateParameters(SqlCommand command,ApplicationUpdateDTO application)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", application.AppId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApplicationModule", application.ApplicationModule, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Purpose", application.Purpose, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", int.Parse(application.AppId), SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@ApplicationModule",application.ApplicationModule, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@Purpose", application.Description,SqlDbType.NVarChar));
             command.Parameters.Add(DbParameterExtensions.Create("@TechDetails", application.TechDetails, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ProductionUrl", application.ProductionUrl, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@CurrentHealthId", application.CurrentHealthId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Notes", application.Notes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", application.UpdatedBy, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@ProductionUrl",application.ProductionUrl, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@CurrentHealthId", Convert.ToInt32(application.CurrentHealthId), SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@Notes", string.IsNullOrWhiteSpace(application.Notes) ? DBNull.Value : application.Notes, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy",application.UpdatedBy, SqlDbType.NVarChar));
         }
 
         #endregion
@@ -126,31 +121,21 @@ namespace EPPMS.Infrastructure.Repositories
         #region Mapping
         private static ApplicationListResponseDTO MapApplication(SqlDataReader reader)
         {
-            int notesOrdinal = reader.GetOrdinal("Notes");
-            int updatedByOrdinal = reader.GetOrdinal("UpdatedBy");
-            int updatedDateTimeOrdinal = reader.GetOrdinal("UpdatedDateTime");
-
             return new ApplicationListResponseDTO
             {
-                AppId = reader.GetGuid(reader.GetOrdinal("AppId")),
-                ApplicationModule = reader.GetString(reader.GetOrdinal("ApplicationModule")),
-                Purpose = reader.GetString(reader.GetOrdinal("Purpose")),
-                TechDetails = reader.GetString(reader.GetOrdinal("TechDetails")),
-                ProductionUrl = reader.GetString(reader.GetOrdinal("ProductionUrl")),
-                CurrentHealthId = reader.GetInt32(reader.GetOrdinal("CurrentHealthId")),
-                CurrentHealth = reader.GetString(reader.GetOrdinal("CurrentHealth")),
-                Notes = reader.IsDBNull(notesOrdinal)
-                    ? null
-                    : reader.GetString(notesOrdinal),
-                CreatedBy = reader.GetString(reader.GetOrdinal("CreatedBy")),
-                CreatedDateTime = reader.GetDateTime(reader.GetOrdinal("CreatedDateTime")),
-                UpdatedBy = reader.IsDBNull(updatedByOrdinal)
-                    ? null
-                    : reader.GetString(updatedByOrdinal),
-                UpdatedDateTime = reader.IsDBNull(updatedDateTimeOrdinal)
-                    ? null
-                    : reader.GetDateTime(updatedDateTimeOrdinal),
-                IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive"))
+                AppId = reader["AppId"]?.ToString() ?? string.Empty,
+                ApplicationModule = reader["ApplicationModule"]?.ToString() ?? string.Empty,
+                Description = reader["Description"]?.ToString() ?? string.Empty,
+                TechDetails = reader["TechDetails"]?.ToString() ?? string.Empty,
+                ProductionUrl = reader["ProductionUrl"]?.ToString() ?? string.Empty,
+                CurrentHealthId = reader["CurrentHealthId"]?.ToString() ?? string.Empty,
+                CurrentHealth = reader["CurrentHealth"]?.ToString() ?? string.Empty,
+                Notes = reader["Notes"]?.ToString() ?? string.Empty,
+                CreatedBy = reader["CreatedBy"]?.ToString() ?? string.Empty,
+                CreatedDateTime = reader["CreatedDateTime"]?.ToString() ?? string.Empty,
+                UpdatedBy = reader["UpdatedBy"]?.ToString() ?? string.Empty,
+                UpdatedDateTime = reader["UpdatedDateTime"]?.ToString() ?? string.Empty,
+                IsActive = reader["IsActive"]?.ToString() ?? string.Empty
             };
         }
         #endregion

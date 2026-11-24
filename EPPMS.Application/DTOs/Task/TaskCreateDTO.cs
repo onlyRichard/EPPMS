@@ -6,10 +6,10 @@ namespace EPPMS.Application.DTOs.Task
 {
     public class TaskCreateDTO
     {
-        public Guid TaskId { get; set; }
-        public Guid? FeatureId { get; set; }
-        public Guid? TechModuleId { get; set; }
-        public Guid? BugId { get; set; } 
+        public int TaskId { get; set; }
+        public int? FeatureId { get; set; }
+        public int? TechModuleId { get; set; }
+        public int? BugId { get; set; } 
         public string Title { get; set; } = string.Empty;
         public string? Description { get; set; }
         public int PriorityId { get; set; }
@@ -22,5 +22,6 @@ namespace EPPMS.Application.DTOs.Task
         public string? Notes { get; set; }
         public string? CreatedBy { get; set; } = string.Empty;
         public string? AssignTo { get; set; }
+        public int AppId { get; set; }
     }
 }

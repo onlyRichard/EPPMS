@@ -12,11 +12,13 @@ namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
     {
         private readonly ILookupService _lookupService;
         private readonly ITechnicalModuleService _technicalmoduleService;
-        public CreateModel(ILookupService lookupService, ITechnicalModuleService technicalmoduleService)
+        private readonly ICurrentUserService _currentUserService;
+        public CreateModel(ILookupService lookupService, ITechnicalModuleService technicalmoduleService, ICurrentUserService currentUserService)
         {
             ArgumentNullException.ThrowIfNull(lookupService);
             _lookupService = lookupService;
             _technicalmoduleService = technicalmoduleService;
+            _currentUserService = currentUserService;
         }
         [BindProperty]
         public TechnicalModuleCreateDTO TechnicalModule { get; set; } = new();
@@ -24,6 +26,8 @@ namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
         public IReadOnlyList<LookupResponseDTO> Priorities { get; private set; } = [];
         public IReadOnlyList<LookupResponseDTO> Statuses { get; private set; } = [];
         public IReadOnlyList<LookupResponseDTO> TechnologyAreas { get; private set; } = [];
+        public IReadOnlyList<LookupResponseDTO> ApprovalStatus { get; private set; } = [];
+        public IReadOnlyList<ModulesLookupResponseDTO> Applications { get; private set; } = []; 
 
         public async Task OnGetAsync(CancellationToken cancellationToken)
         {
@@ -32,6 +36,7 @@ namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
 
         public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
         {
+            
             if (!ModelState.IsValid)
             {
                 await LoadLookupsAsync(cancellationToken);
@@ -40,9 +45,10 @@ namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
 
             try
             {
+                TechnicalModule.CreatedBy = _currentUserService.MSID;
                 await _technicalmoduleService.CreateTechnicalModuleAsync(TechnicalModule);
 
-                TempData["Success"] = "Application created successfully.";
+                TempData["Success"] = "Technical Module created successfully.";
 
                 return RedirectToPage("./Index");
             }
@@ -55,12 +61,15 @@ namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
                 return Page();
             }
         }
+                                                                                                                                                                                                                                                                                                                                                         
 
         private async Task LoadLookupsAsync(CancellationToken cancellationToken)
         {
             Priorities = await _lookupService.GetPrioritiesAsync(cancellationToken);
             Statuses = await _lookupService.GetStatusesAsync(cancellationToken);
             TechnologyAreas = await _lookupService.GetTechnologyAreasAsync(cancellationToken);
+            ApprovalStatus = await _lookupService.GetApprovalStatusAsync(cancellationToken);
+            Applications = await _lookupService.GetApplicationAsync(cancellationToken);
         }
     }
 }

@@ -6,7 +6,7 @@ namespace EPPMS.Application.DTOs.Dashboard
 {
     public sealed class DashboardProjectBreakdownDTO
     {
-        public Guid ProjectId { get; set; }
+        public int ProjectId { get; set; }
         public string ProjectName { get; set; } = string.Empty;
         public DashboardApplicationTotalDTO Applications { get; set; } = new();
         public DashboardStatusTotalDTO FeaturesEpics { get; set; } = new();

@@ -14,7 +14,7 @@ namespace EPPMS.Application.DTOs.Lookup
 
     public class ModulesLookupResponseDTO
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; } = string.Empty;  
     }
 }

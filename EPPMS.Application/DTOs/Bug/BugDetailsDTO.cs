@@ -1,45 +1,45 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.DTOs.Bug
 {
     public class BugDetailsDTO
     {
-        public Guid BugId { get; set; }
-        public Guid AppId { get; set; }
+        public string BugId { get; set; } = string.Empty;
+        public string AppId { get; set; } = string.Empty;
         public string ApplicationModule { get; set; } = string.Empty;
         public string BugTitle { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        public int? NumberOfUsersImpacted { get; set; }
+        public string Description { get; set; } = string.Empty;
+        public string NumberOfUsersImpacted { get; set; } = string.Empty;
         public string ReportedBy { get; set; } = string.Empty;
-        public DateTime ReportedDate { get; set; }
-        public int SeverityId { get; set; }
+        public string ReportedDate { get; set; } = string.Empty;
+        public string SeverityId { get; set; } = string.Empty;
         public string Severity { get; set; } = string.Empty;
-        public int PriorityId { get; set; }
+        public string PriorityId { get; set; } = string.Empty;
         public string Priority { get; set; } = string.Empty;
-        public string? UserBusinessImpact { get; set; }
-        public string? ReproductionSteps { get; set; }
-        public string? RootCause { get; set; }
-        public string? AssignedTo { get; set; }
-        public int StatusId { get; set; }
+        public string UserBusinessImpact { get; set; } = string.Empty;
+        public string ReproductionSteps { get; set; } = string.Empty;
+        public string RootCause { get; set; } = string.Empty;
+        public string AssignedTo { get; set; } = string.Empty;
+        public string StatusId { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
-        public bool WorkaroundAvailable { get; set; }
-        public DateTime? StartDate { get; set; }
-        public DateTime? EndDate { get; set; }
-        public DateTime? ReleaseDate { get; set; }
-        public int ReleaseStatusId { get; set; }
+        public string WorkaroundAvailable { get; set; } = string.Empty;
+        public string StartDate { get; set; } = string.Empty;
+        public string EndDate { get; set; } = string.Empty;
+        public string ReleaseDate { get; set; } = string.Empty;
+        public string ReleaseStatusId { get; set; } = string.Empty;
         public string ReleaseStatus { get; set; } = string.Empty;
-        public decimal? EstimatedEffort { get; set; }
-        public decimal? ActualEffort { get; set; }
-        public int TestingStatusId { get; set; }
+        public string EstimatedEffort { get; set; } = string.Empty;
+        public string ActualEffort { get; set; } = string.Empty;
+        public string TestingStatusId { get; set; } = string.Empty;
         public string TestingStatus { get; set; } = string.Empty;
-        public DateTime? ProductionDeploymentDate { get; set; }
-        public string? CommentsUpdates { get; set; }
+        //public string ProductionDeploymentDate { get; set; } = string.Empty;
+        public string CommentsUpdates { get; set; } = string.Empty;
         public string CreatedBy { get; set; } = string.Empty;
-        public DateTime CreatedDateTime { get; set; }
-        public string? UpdatedBy { get; set; }
-        public DateTime? UpdatedDateTime { get; set; }
-        public bool IsActive { get; set; }
+        public string CreatedDateTime { get; set; } = string.Empty;
+        public string UpdatedBy { get; set; } = string.Empty;
+        public string UpdatedDateTime { get; set; } = string.Empty;
+        public string IsActive { get; set; } = string.Empty;
+        public string BugTypeId { get; set; } = string.Empty;
+        public string BugType { get; set; }
     }
 }

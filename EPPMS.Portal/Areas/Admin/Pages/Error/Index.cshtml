@@ -3,11 +3,12 @@
 
 @{
     ViewData["Title"] = Model.Error.Title;
+    Layout = "/Areas/Admin/Shared/_ErrorLayout.cshtml";
 }
 
 @section Styles
 {
-    <link rel="stylesheet" href="~/css/error/error-index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/error/error-index.css" asp-append-version="true" />
 }
 
 <div class="error-page">
@@ -17,77 +18,10 @@
     <!-- ========================================================= -->
 
     <header class="error-header">
-
-        <div class="container-fluid">
-
-            <div class="row align-items-center">
-
-                <!-- Branding -->
-
-                <div class="col">
-
-                    <div class="error-brand">
-
-                        <img src="~/images/logo/optum-logo.svg" asp-append-version="true" alt="Optum" class="brand-logo" />
-
-                        <span class="brand-divider"></span>
-
-                        <div class="brand-text">
-
-                            Product Action Book
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- User Information -->
-
-                <div class="col-auto">
-
-                    <div class="error-user">
-
-                        <button type="button"
-                                class="btn btn-link notification-button">
-
-                            <i class="bi bi-bell"></i>
-
-                            <span class="notification-badge">
-
-                                12
-
-                            </span>
-
-                        </button>
-
-                        <img src="~/images/profile/default-profile.png"
-                             asp-append-version="true"
-                             alt="Profile"
-                             class="user-avatar" />
-
-                        <div class="user-details">
-
-                            <div class="user-name">
-
-                                Richard Pogi
-
-                            </div>
-
-                            <div class="user-role">
-
-                                Administrator
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <img src="~/images/missioncontrollogo.png" />
+        <div class="brand-text">
+            <h3>Voyager TracksApp Enterprise project portfolio management</h3>
+            
         </div>
 
     </header>
@@ -108,13 +42,8 @@
                     <!-- Illustration                              -->
                     <!-- ========================================= -->
 
-                    <div class="error-illustration text-center">
-
-                        <img src="~/images/errors/error-illustration.svg"
-                             asp-append-version="true"
-                             alt="System Error"
-                             class="img-fluid" />
-
+                    <div class="error-illustration">                      
+                        <i class="bi bi-shield-exclamation text-primary"></i>                     
                     </div>
                     <!-- ========================================= -->
                     <!-- Error Content                             -->
@@ -208,7 +137,7 @@
                             {
                                 <div class="col-md-5 d-grid">
 
-                                    <button type="button"
+                                    @* <button type="button"
                                             id="btnGoBack"
                                             class="btn btn-outline-primary btn-lg">
 
@@ -216,24 +145,19 @@
 
                                         Go Back
 
-                                    </button>
+                                    </button> *@
 
                                 </div>
                             }
 
                             @if (Model.Error.ShowDashboardButton)
                             {
-                                <div class="col-md-5 d-grid">
-
+                                <div class="col-12 text-center">
                                     <a href="@Model.Error.DashboardUrl"
-                                           class="btn btn-primary btn-lg">
-
+                                       class="btn btn-primary btn-lg">
                                         <i class="bi bi-house-door me-2"></i>
-
-                                        Return to Dashboard
-
+                                        Return to Application
                                     </a>
-
                                 </div>
                             }
 
@@ -245,13 +169,7 @@
                     <!-- Support                                   -->
                     <!-- ========================================= -->
 
-                    <section class="error-support text-center">
-
-                        <div class="support-icon">
-
-                            <i class="bi bi-headset"></i>
-
-                        </div>
+                    <section class="error-support text-center">                       
 
                         <p class="support-text">
 
@@ -286,16 +204,12 @@
         <div class="container">
 
             <p class="mb-1">
-
-                © @DateTime.UtcNow.Year Optum Product Action Book.
+                © @DateTime.UtcNow.Year Optum.
                 All rights reserved.
-
             </p>
 
             <p class="mb-0">
-
-                Enterprise Project &amp; Portfolio Management System (EPPMS)
-
+                Voyager TracksApp Enterprise project portfolio management
             </p>
 
         </div>

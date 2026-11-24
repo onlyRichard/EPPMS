@@ -1,206 +1,292 @@
 ﻿/* ==========================================================
-   1. Page Layout
+   1. Root
+========================================================== */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+body {
+    background: #f5f7fb;
+    font-family: "Segoe UI", sans-serif;
+    color: #071A38;
+    overflow: hidden;
+}
+
+/* ==========================================================
+   2. Page Layout
 ========================================================== */
 
 .error-page {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #F5F7FB;
-    color: #071A38;
-    overflow-x: hidden;
 }
-
-.error-main {
-    flex: 1;
-    position: relative;
-    padding: 3rem 0 4rem;
-}
-
-    .error-main::before,
-    .error-main::after {
-        content: "";
-        position: absolute;
-        border-radius: 50%;
-        pointer-events: none;
-        opacity: .35;
-    }
-
-    .error-main::before {
-        width: 420px;
-        height: 420px;
-        left: -210px;
-        top: 30px;
-        background: rgba(0, 163, 173, .05);
-    }
-
-    .error-main::after {
-        width: 520px;
-        height: 520px;
-        right: -260px;
-        bottom: -160px;
-        background: rgba(7, 26, 56, .04);
-    }
 
 /* ==========================================================
-   2. Header
+   3. Header
 ========================================================== */
 
 .error-header {
-    background: #FFFFFF;
-    border-bottom: 1px solid #E5E7EB;
-    padding: 1rem 2rem;
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #E4E7EC;
+    flex-shrink: 0;
 }
 
 .error-brand {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
 }
 
 .brand-logo {
-    height: 48px;
+    height: 34px;
     width: auto;
 }
 
 .brand-divider {
-    width: 1px;
-    height: 42px;
-    background: #D0D5DD;
+    display: none;
 }
 
 .brand-text {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: #071A38;
-}
-
-.error-user {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.notification-button {
-    position: relative;
-    color: #071A38;
-    font-size: 1.4rem;
-    text-decoration: none;
-}
-
-    .notification-button:hover {
-        color: #002677;
-    }
-
-.notification-badge {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #FF5A1F;
-    color: #FFFFFF;
-    font-size: .65rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.user-avatar {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
-}
-
-.user-details {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
-.user-name {
-    font-size: 1rem;
+    color: #002677;
+    font-size: .75rem;
     font-weight: 700;
-    color: #071A38;
-}
-
-.user-role {
-    font-size: .90rem;
-    color: #667085;
 }
 
 /* ==========================================================
-   3. Illustration
+   4. Main Content
+========================================================== */
+
+.error-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+    .error-main .container {
+        max-width: 900px;
+    }
+
+/* ==========================================================
+   5. Illustration
 ========================================================== */
 
 .error-illustration {
-    margin-bottom: 3rem;
+    margin-bottom: .75rem;
     text-align: center;
 }
 
     .error-illustration img {
-        display: inline-block;
-        max-width: 100%;
-        width: min(100%, 480px);
+        width: 80px;
         height: auto;
-        user-select: none;
-        pointer-events: none;
+        display: inline-block;
     }
 
 /* ==========================================================
-   4. Error Content
+   6. Content
 ========================================================== */
 
 .error-content {
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
     text-align: center;
 }
 
 .error-title {
-    margin: 0 0 1rem;
+    margin: 0 0 .5rem;
     color: #071A38;
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 4vw, 1.5rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -.02em;
+    line-height: 1.1;
 }
 
 .error-message {
-    max-width: 720px;
-    margin: 0 auto 1rem;
     color: #344054;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 500;
-    line-height: 1.7;
+    margin-bottom: .4rem;
 }
 
 .error-description {
-    max-width: 760px;
-    margin: 0 auto;
     color: #667085;
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: .95rem;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 700px;
 }
 
 /* ==========================================================
-   5. Content Animation
+   7. Reference Card
+========================================================== */
+
+.error-reference-section {
+    margin-bottom: 1rem;
+}
+
+.error-reference-card {
+    border: 1px solid #DCE6F0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, .04);
+}
+
+    .error-reference-card .card-body {
+        padding: 1rem 1.25rem;
+    }
+
+.reference-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(0,163,173,.10);
+    color: #00A3AD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.reference-label {
+    color: #002677;
+    font-size: .75rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.reference-code {
+    color: #071A38;
+    font-family: Consolas, monospace;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.reference-description {
+    margin-top: .25rem;
+    color: #667085;
+    font-size: .85rem;
+}
+
+/* ==========================================================
+   8. Buttons
+========================================================== */
+
+.error-actions {
+    margin-bottom: .75rem;
+}
+
+    .error-actions .btn {
+        min-height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+
+        .error-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+    .error-actions .btn-primary {
+        background: #002677;
+        border-color: #002677;
+    }
+
+        .error-actions .btn-primary:hover {
+            background: #001c58;
+            border-color: #001c58;
+        }
+
+    .error-actions .btn-outline-primary {
+        color: #002677;
+        border-color: #002677;
+    }
+
+        .error-actions .btn-outline-primary:hover {
+            color: #ffffff;
+            background: #002677;
+        }
+
+/* ==========================================================
+   9. Support
+========================================================== */
+
+.error-support {
+    text-align: center;
+}
+
+.support-icon {
+    font-size: 1.1rem;
+    color: #00A3AD;
+    margin-bottom: .2rem;
+}
+
+.support-text {
+    margin: 0;
+    color: #667085;
+    font-size: .90rem;
+    line-height: 1.4;
+}
+
+.support-contact {
+    color: #002677;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   10. Footer
+========================================================== */
+
+.error-footer {
+    height: 58px;
+    background: #ffffff;
+    border-top: 1px solid #E4E7EC;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+    .error-footer p {
+        margin: 0;
+        color: #667085;
+        font-size: .75rem;
+        line-height: 1.25;
+    }
+
+        .error-footer p:first-child {
+            color: #071A38;
+            font-weight: 600;
+        }
+
+/* ==========================================================
+   11. Animation
 ========================================================== */
 
 .error-illustration,
-.error-content {
-    animation: fadeInUp .45s ease-out;
+.error-content,
+.error-reference-card {
+    animation: fadeInUp .35s ease-out;
 }
 
 @keyframes fadeInUp {
 
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(12px);
     }
 
     to {
@@ -210,290 +296,49 @@
 }
 
 /* ==========================================================
-   6. Error Reference Card
+   12. Responsive
 ========================================================== */
 
-.error-reference-section {
-    margin-bottom: 3rem;
-}
+@media (max-width: 768px) {
 
-.error-reference-card {
-    border: 1px solid #E4E7EC;
-    border-radius: 1rem;
-    background: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(16, 24, 40, .05);
-    overflow: hidden;
-}
-
-    .error-reference-card .card-body {
-        padding: 1.75rem 2rem;
+    body {
+        overflow-y: auto;
     }
-
-.reference-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(0, 163, 173, .10);
-    color: #00A3AD;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-}
-
-.reference-label {
-    color: #667085;
-    font-size: .90rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-    margin-bottom: .35rem;
-}
-
-.reference-code {
-    color: #071A38;
-    font-size: 1.25rem;
-    font-weight: 700;
-    font-family: "Consolas", "Cascadia Code", monospace;
-    letter-spacing: .08em;
-    word-break: break-word;
-}
-
-.reference-description {
-    margin-top: .50rem;
-    color: #667085;
-    font-size: .95rem;
-    line-height: 1.6;
-}
-
-/* ==========================================================
-   7. Action Buttons
-========================================================== */
-
-.error-actions {
-    margin-bottom: 3rem;
-}
-
-    .error-actions .btn {
-        min-height: 54px;
-        border-radius: .75rem;
-        font-weight: 600;
-        transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .20s ease;
-    }
-
-        .error-actions .btn:hover {
-            transform: translateY(-2px);
-        }
-
-    .error-actions .btn-primary {
-        background: #071A38;
-        border-color: #071A38;
-    }
-
-        .error-actions .btn-primary:hover {
-            background: #0D2A57;
-            border-color: #0D2A57;
-        }
-
-    .error-actions .btn-outline-primary {
-        color: #071A38;
-        border-color: #071A38;
-    }
-
-        .error-actions .btn-outline-primary:hover {
-            background: #071A38;
-            border-color: #071A38;
-            color: #FFFFFF;
-        }
-
-/* ==========================================================
-   8. Support
-========================================================== */
-
-.error-support {
-    margin-bottom: 4rem;
-}
-
-.support-icon {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 1rem;
-    border-radius: 50%;
-    background: rgba(0, 163, 173, .10);
-    color: #00A3AD;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-}
-
-.support-text {
-    margin: 0;
-    color: #667085;
-    font-size: 1rem;
-    line-height: 1.8;
-}
-
-.support-contact {
-    color: #071A38;
-    font-weight: 600;
-}
-
-    .support-contact:hover {
-        color: #00A3AD;
-        cursor: pointer;
-    }
-
-/* ==========================================================
-   9. Footer
-========================================================== */
-
-.error-footer {
-    margin-top: auto;
-    padding: 2rem 0;
-    background: #FFFFFF;
-    border-top: 1px solid #E4E7EC;
-    text-align: center;
-}
-
-    .error-footer p {
-        margin: 0;
-        color: #667085;
-        font-size: .95rem;
-        line-height: 1.8;
-    }
-
-        .error-footer p:first-child {
-            color: #071A38;
-            font-weight: 600;
-        }
-
-/* ==========================================================
-   10. Responsive
-========================================================== */
-
-@media (max-width: 991.98px) {
 
     .error-header {
-        padding: 1rem;
-    }
-
-    .error-brand {
-        gap: .75rem;
-    }
-
-    .brand-text {
-        font-size: 1.15rem;
-    }
-
-    .error-user {
-        gap: .75rem;
-    }
-
-    .user-details {
-        display: none;
-    }
-
-    .error-main {
-        padding: 2.5rem 0;
-    }
-
-    .error-reference-card .card-body {
-        padding: 1.5rem;
-    }
-}
-
-@media (max-width: 767.98px) {
-
-    .error-main {
-        padding: 2rem 0;
-    }
-
-    .error-illustration {
-        margin-bottom: 2rem;
-    }
-
-    .error-content {
-        margin-bottom: 2rem;
-    }
-
-    .error-reference-section {
-        margin-bottom: 2rem;
-    }
-
-    .error-actions {
-        margin-bottom: 2rem;
-    }
-
-    .error-support {
-        margin-bottom: 3rem;
-    }
-
-    .reference-icon,
-    .support-icon {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .reference-label,
-    .reference-code,
-    .reference-description {
-        text-align: center;
-    }
-}
-
-@media (max-width: 575.98px) {
-
-    .error-header {
-        padding: .75rem;
+        height: 64px;
     }
 
     .brand-logo {
-        height: 40px;
-    }
-
-    .brand-divider {
-        display: none;
-    }
-
-    .brand-text {
-        font-size: 1rem;
-    }
-
-    .notification-button {
-        font-size: 1.15rem;
-    }
-
-    .user-avatar {
-        width: 44px;
-        height: 44px;
+        height: 30px;
     }
 
     .error-title {
         font-size: 2rem;
     }
 
-    .error-message {
-        font-size: 1.05rem;
-    }
-
-    .error-description {
-        font-size: .95rem;
-    }
-
-    .reference-code {
-        font-size: 1rem;
+    .error-illustration img {
+        width: 64px;
     }
 
     .error-actions .btn {
-        min-height: 50px;
-    }
-
-    .support-text {
-        font-size: .95rem;
+        width: 100%;
     }
 
     .error-footer {
-        padding: 1.5rem 1rem;
+        height: auto;
+        padding: .5rem;
     }
+}
+
+.error-illustration i {
+    font-size: 4.5rem;
+    color: #002677;
+    
+}
+
+img{
+    margin-top: 3%;
+    height: 150%;
+    width: 8%
 }

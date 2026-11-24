@@ -1,4 +1,6 @@
-﻿@using EPPMS.Portal.Configuration;
+﻿@using EPPMS.Application.Interfaces.Services
+@using EPPMS.Portal.Configuration;
+@inject ICurrentUserService CurrentUserService
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
     var currentArea = ViewContext.RouteData.Values["area"]?.ToString();
@@ -11,44 +13,57 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - EPPMS</title>
+    <title>@ViewData["Title"] - Operational Excellence Portfolio & Value Management Platform</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />   
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link href="~/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <!-- DataTables Bootstrap 5 -->
+    <link href="~/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+
+    <!-- DataTables Responsive Bootstrap 5 -->
+    <link href="~/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link href="~/css/admin/admin-layout.css" rel="stylesheet" />
     <link href="~/toastr.js/toastr.min.css" rel="stylesheet" />
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const layout = document.getElementById("adminLayout");
+
+                if (
+                    layout &&
+                    localStorage.getItem("sidebar-collapsed") === "true"
+                ) {
+                    layout.classList.add("collapsed");
+                }
+            });
+    </script>
+    <link href="~/css/admin/admin-layout.css" rel="stylesheet" />
+    <link href="~/toastr.js/toastr.min.css" rel="stylesheet" />
+   
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
     <div class="admin-layout" id="adminLayout">
         <!-- Global Toast Messages -->
-        <input type="hidden"
-               id="SuccessMessage"
-               value="@TempData["Success"]" />
-
-        <input type="hidden"
-               id="ErrorMessage"
-               value="@TempData["Error"]" />
-
-        <input type="hidden"
-               id="WarningMessage"
-               value="@TempData["Warning"]" />
-
-        <input type="hidden"
-               id="InfoMessage"
-               value="@TempData["Info"]" />
+        <input type="hidden" id="SuccessMessage" value="@TempData["Success"]" />
+        <input type="hidden" id="ErrorMessage"  value="@TempData["Error"]" />
+        <input type="hidden" id="WarningMessage" value="@TempData["Warning"]" />
+        <input type="hidden" id="InfoMessage"  value="@TempData["Info"]" />
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-logo">
-                <img src="~/images/optum logo.svg" class="ml-5" />
-                <div class="logo-title">
-                    EPPMS
+                <img src="~/images/missioncontrollogo.png" class="ml-5" id="sidebarLogo" />
+                @* <img src="~/images/optum logo.svg" class="ml-5" /> *@
+               @*  <div class="logo-title">
+                    OPX -  Mission Control 
                 </div>
                 <div class="logo-subtitle">
-                    Enterprise Project Portfolio Management
-                </div>
+                    Operational Excellence Portfolio & Value Management Platform
+                </div> *@
             </div>         
             <nav class="sidebar-nav">
                 @foreach (var item in AdminNavigation.Items)
@@ -71,16 +86,16 @@
                 }
             </nav>
 
-            @* <div class="sidebar-user">
+           @*  <div class="sidebar-user">
                 <img src="https://i.pravatar.cc/48"
                      class="rounded-circle"
-                     alt="User" />
+                     alt="User" /> 
                 <div class="user-details">
                     <div class="user-name">
-                        Richard Pogi
+                        
                     </div>
                     <div class="user-role">
-                        Administrator
+                        Administrator 
                     </div>
                 </div>
                 <i class="bi bi-chevron-down"></i>
@@ -91,30 +106,37 @@
         <div class="main-wrapper">
             <!-- Header -->
             <header class="top-header">
-                <button id="sidebarToggle" class="menu-button">
-                    <i class="bi bi-list"></i>
-                </button>
+                <div class="header-left">
+                    <button id="sidebarToggle" class="menu-button">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <img src="~/images/missioncontrollogo.png"
+                         id="headerlogo"
+                         class="header-logo"
+                         style="display:none;" />
+                </div>
                 <div class="header-actions">
                     <button class="header-icon position-relative">
-                        <i class="bi bi-bell"></i>
+                        @* <i class="bi bi-bell"></i>
                         <span class="notification-badge">
                             12
-                        </span>
+                        </span> *@
                     </button>
 
                     <div class="user-menu">
-                        <img src="https://i.pravatar.cc/48"
+                       @*  <img src="https://i.pravatar.cc/48"
                              class="user-avatar"
-                             alt="User" />
+                             alt="User" /> *@
                         <div class="user-info">
                             <div class="user-name">
-                                Richard Pogi
+                               Hi @CurrentUserService.DisplayName
                             </div>
                             <div class="user-role">
-                                Administrator
+                                @* Administrator *@
                             </div>
                         </div>
-                        <i class="bi bi-chevron-down"></i>
+                        @* <i class="bi bi-chevron-down"></i> *@
                     </div>
                 </div>
             </header>
@@ -124,15 +146,33 @@
         </div>
     </div>
 
+   
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Chart.js/chart.umd.min.js"></script>
+
+    <!-- DataTables Core -->
+    <script src="~/datatables.net/js/dataTables.min.js"></script>
+
+    <!-- DataTables Bootstrap 5 -->
+    <script src="~/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- DataTables Responsive -->
+    <script src="~/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <!-- Validation -->
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/toastr.js/toastr.min.js"></script>
-    <script src="~/js/admin/admin-layout.js"></script>   
-    @await RenderSectionAsync("Scripts", required: false)
 
+    <!-- Toastr -->
+    <script src="~/toastr.js/toastr.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/admin/admin-layout.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 
 </html>

@@ -19,6 +19,8 @@ namespace EPPMS.Portal.Areas.Admin.Pages.Dashboard
             return Page();
         }
 
+                                                                                             
+
         public async Task<JsonResult> OnGetDashboardDataAsync(CancellationToken cancellationToken)
         {
             DashboardDTO dashboard = await _dashboardService.GetDashboardAsync(cancellationToken);

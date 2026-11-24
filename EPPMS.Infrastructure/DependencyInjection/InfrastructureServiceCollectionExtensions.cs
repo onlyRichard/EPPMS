@@ -12,9 +12,7 @@ namespace EPPMS.Infrastructure.DependencyInjection
         {
             ArgumentNullException.ThrowIfNull(services);
             ArgumentNullException.ThrowIfNull(configuration);
-            services
-                .AddDatabase(configuration)
-                .AddRepositories();
+            services.AddDatabase(configuration).AddRepositories();
             return services;
         }
     }

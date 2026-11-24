@@ -7,14 +7,26 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Services\ApiClients\ApplicationApiClient.cs" />
-    <Compile Remove="Services\ApiClients\FeatureApiClient.cs" />
+    <Compile Remove="Services\ApiClients\**" />
+    <Compile Remove="Services\Interfaces\**" />
+    <Compile Remove="ViewModels\**" />
+    <Content Remove="Services\ApiClients\**" />
+    <Content Remove="Services\Interfaces\**" />
+    <Content Remove="ViewModels\**" />
+    <EmbeddedResource Remove="Services\ApiClients\**" />
+    <EmbeddedResource Remove="Services\Interfaces\**" />
+    <EmbeddedResource Remove="ViewModels\**" />
+    <None Remove="Services\ApiClients\**" />
+    <None Remove="Services\Interfaces\**" />
+    <None Remove="ViewModels\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Remove="Services\Application\ApplicationPortalService.cs" />
     <Compile Remove="Services\Application\IApplicationPortalService.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Admin\Pages\Dashboard\" />
     <Folder Include="Areas\Identity\" />
     <Folder Include="Areas\Configuration\" />
     <Folder Include="Areas\Dashboard\" />

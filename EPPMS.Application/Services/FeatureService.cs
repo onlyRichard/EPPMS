@@ -22,7 +22,7 @@ namespace EPPMS.Application.Services
         #region Queries
         public async Task<List<FeatureDetailsDTO>> GetFeaturesAsync(
             string? search = null,
-            Guid? appId = null,
+            int? appId = null,
             int? priorityId = null,
             int? statusId = null,
             int? requestTypeId = null,
@@ -37,7 +37,7 @@ namespace EPPMS.Application.Services
                 isActive);
         }
 
-        public async Task<FeatureDetailsDTO> GetFeatureDetailsAsync(Guid featureId)
+        public async Task<FeatureDetailsDTO> GetFeatureDetailsAsync(int featureId)
         {
             var feature = await _featureRepository.GetFeatureByIdAsync(featureId);
 
@@ -59,7 +59,7 @@ namespace EPPMS.Application.Services
         {
             return await _featureRepository.UpdateAsync(feature);
         }
-        public async Task<bool> DeleteFeatureAsync(Guid featureId, string updatedBy)
+        public async Task<bool> DeleteFeatureAsync(int featureId, string updatedBy)
         {
             return await _featureRepository.DeleteAsync(featureId, updatedBy);
         }
