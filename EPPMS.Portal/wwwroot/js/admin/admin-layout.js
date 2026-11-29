@@ -1,54 +1,26 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
-
+document.addEventListener("DOMContentLoaded", () => {
     const layout = document.getElementById("adminLayout");
     const toggle = document.getElementById("sidebarToggle");
-
+    const mobile = window.matchMedia("(max-width: 640px)");
+    const setCollapsed = (collapsed) => {
+        layout.classList.toggle("collapsed", collapsed);
+        toggle.setAttribute("aria-expanded", String(!collapsed));
+    };
     if (layout && toggle) {
-
-        // Default = Expanded
-        const isCollapsed = localStorage.getItem("sidebar-collapsed") === "true";
-
-        if (isCollapsed) {
-            layout.classList.add("collapsed");
-        }
-        else {
-            layout.classList.remove("collapsed");
-        }
-
+        let saved = false;
+        try { saved = localStorage.getItem("sidebar-collapsed") === "true"; } catch (_) {}
+        setCollapsed(mobile.matches || saved);
         toggle.addEventListener("click", () => {
-
-            layout.classList.toggle("collapsed");
-
-            localStorage.setItem(
-                "sidebar-collapsed",
-                layout.classList.contains("collapsed")
-            );
+            const collapsed = !layout.classList.contains("collapsed");
+            setCollapsed(collapsed);
+            if (!mobile.matches) { try { localStorage.setItem("sidebar-collapsed", String(collapsed)); } catch (_) {} }
         });
+        mobile.addEventListener("change", e => { if (e.matches) setCollapsed(true); });
     }
-
-    // ============================================
-    // Global Notifications
-    // ============================================
-
-    const success = document.getElementById("SuccessMessage")?.value;
-    const error = document.getElementById("ErrorMessage")?.value;
-    const warning = document.getElementById("WarningMessage")?.value;
-    const info = document.getElementById("InfoMessage")?.value;
-
-    if (success) {
-        toastr.success(success);
+    if (window.toastr) {
+        for (const [id, type] of [["SuccessMessage","success"],["ErrorMessage","error"],["WarningMessage","warning"],["InfoMessage","info"]]) {
+            const value = document.getElementById(id)?.value;
+            if (value) toastr[type](value);
+        }
     }
-
-    if (error) {
-        toastr.error(error);
-    }
-
-    if (warning) {
-        toastr.warning(warning);
-    }
-
-    if (info) {
-        toastr.info(info);
-    }
-
 });

@@ -3,14 +3,11 @@ using EPPMS.Application.Interfaces.Data;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Infrastructure.Data;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Text;
+using System.Globalization;
 
 namespace EPPMS.Infrastructure.Repositories
 {
-
     public sealed class FeatureRepository : BaseRepository, IFeatureRepository
     {
         public FeatureRepository(ISqlConnectionFactory connectionFactory) : base(connectionFactory)
@@ -18,8 +15,7 @@ namespace EPPMS.Infrastructure.Repositories
         }
 
         #region Queries
-
-        public async Task<List<FeatureDetailsDTO>> GetFeaturesAsync(string? search = null,int? appId = null,int? priorityId = null,int? statusId = null,int? requestTypeId = null,bool isActive = true)
+        public async Task<List<FeatureListResponseDTO>> GetFeaturesAsync(string? search = null, int? appId = null, int? priorityId = null, int? statusId = null, int? requestTypeId = null, bool isActive = true)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Feature.Get, connection);
@@ -31,53 +27,52 @@ namespace EPPMS.Infrastructure.Repositories
             command.Parameters.Add(DbParameterExtensions.Create("@RequestTypeId", requestTypeId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@IsActive", isActive, SqlDbType.Bit));
             await using SqlDataReader reader = await command.ExecuteReaderAsync();
-            List<FeatureDetailsDTO> features = [];
+            List<FeatureListResponseDTO> features = [];
             while (await reader.ReadAsync())
             {
-                features.Add(MapFeature(reader));
+                features.Add(MapFeatureList(reader));
             }
             return features;
         }
-
         public async Task<FeatureDetailsDTO?> GetFeatureByIdAsync(int featureId)
         {
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Feature.GetById, connection);
             command.CommandType = CommandType.StoredProcedure;
             command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", featureId, SqlDbType.Int));
-
             await using SqlDataReader reader = await command.ExecuteReaderAsync();
-
             if (await reader.ReadAsync())
             {
-                return MapFeature(reader);
+                return MapFeatureDetails(reader);
             }
 
             return null;
         }
+
         #endregion
 
         #region Commands
         public async Task<bool> CreateAsync(FeatureCreateDTO feature)
         {
-            //feature.FeatureId = int.Newint();
+            ArgumentNullException.ThrowIfNull(feature);
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Feature.Create, connection);
             command.CommandType = CommandType.StoredProcedure;
             AddCreateParameters(command, feature);
-            return await command.ExecuteNonQueryAsync() > 0;
+            object? result = await command.ExecuteScalarAsync();
+            return result is bool success && success;
         }
 
         public async Task<bool> UpdateAsync(FeatureUpdateDTO feature)
         {
+            ArgumentNullException.ThrowIfNull(feature);
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Feature.Update, connection);
             command.CommandType = CommandType.StoredProcedure;
             AddUpdateParameters(command, feature);
-            return await command.ExecuteNonQueryAsync() > 0;
+            object? result = await command.ExecuteScalarAsync();
+            return result is bool success && success;
         }
-
-
 
         public async Task<bool> DeleteAsync(int featureId, string updatedBy)
         {
@@ -85,90 +80,127 @@ namespace EPPMS.Infrastructure.Repositories
             await using SqlCommand command = new(StoredProcedureNames.Feature.Delete, connection);
             command.CommandType = CommandType.StoredProcedure;
             command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", featureId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", updatedBy, SqlDbType.NVarChar));
-            return await command.ExecuteNonQueryAsync() > 0;
+            AddStringParameter(command,"@UpdatedBy", updatedBy, 32);
+            object? result = await command.ExecuteScalarAsync();
+            return result is bool success && success;
         }
 
         #endregion
 
-        #region Private Methods
+        #region Create Parameters
         private static void AddCreateParameters(SqlCommand command, FeatureCreateDTO feature)
         {
-            //command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", feature.FeatureId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", feature.AppId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Title", feature.Title, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@RequestTypeId", feature.RequestTypeId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description", feature.Description, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@RequestedBy", feature.RequestedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@DateRaised", feature.DateRaised, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", feature.PriorityId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@UsersImpacted", feature.UsersImpacted, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@InitialTechAssessment", feature.InitialTechAssessment, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatusId", feature.ApprovalStatusId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApproveBy", String.IsNullOrEmpty(feature.ApprovedBy) ? "" : feature.ApprovedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId",  feature.StatusId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@TargetRelease", feature.TargetRelease, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@LinksNotes", feature.LinksNotes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@CreatedBy", feature.CreatedBy, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId",feature.AppId,SqlDbType.Int));
+            AddStringParameter(command,"@Title",feature.Title,250);
+            command.Parameters.Add(DbParameterExtensions.Create("@RequestTypeId",feature.RequestTypeId,SqlDbType.Int));
+            AddStringParameter(command,"@Description",feature.Description,-1);
+            AddStringParameter(command,"@RequestedBy",feature.RequestedBy,32);
+            AddStringParameter(command,"@CommunicatedBy",feature.CommunicatedBy,200);
+            AddDateParameter(command,"@DateRaised",feature.DateRaised);
+            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId",feature.PriorityId,SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatusId",feature.ApprovalStatusId,SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@StatusId",feature.StatusId, SqlDbType.Int));
+            AddDateParameter(command,"@StartDate",feature.StartDate);
+            AddDateParameter(command,"@EndDate",feature.EndDate);
+            AddDateParameter(command,"@TargetRelease",feature.TargetRelease);
+            AddStringParameter(command,"@LinksNotes",feature.LinksNotes,-1);
+            AddStringParameter(command,"@CreatedBy",feature.CreatedBy,32);
         }
 
+        #endregion
+
+        #region Update Parameters
         private static void AddUpdateParameters(SqlCommand command, FeatureUpdateDTO feature)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", int.Parse(feature.FeatureId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@AppId", int.Parse(feature.AppId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Title", feature.Title, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@RequestTypeId", Convert.ToInt32(feature.RequestTypeId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description", string.IsNullOrWhiteSpace(feature.Description) ? DBNull.Value : feature.Description, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@RequestedBy", feature.RequestedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@DateRaised", DateTime.Parse(feature.DateRaised), SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@BusinessNeed", string.IsNullOrWhiteSpace(feature.BusinessNeed) ? DBNull.Value : feature.BusinessNeed, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ExpectedValue", string.IsNullOrWhiteSpace(feature.ExpectedValue) ? DBNull.Value : feature.ExpectedValue, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", Convert.ToInt32(feature.PriorityId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@UsersImpacted", Convert.ToInt32(feature.UsersImpacted), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@InitialTechAssessment", string.IsNullOrWhiteSpace(feature.InitialTechAssessment) ? DBNull.Value : feature.InitialTechAssessment, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatusId", Convert.ToInt32(feature.ApprovalStatusId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId", Convert.ToInt32(feature.StatusId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@TargetRelease", string.IsNullOrWhiteSpace(feature.TargetRelease) ? DBNull.Value : DateTime.Parse(feature.TargetRelease), SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@LinksNotes", string.IsNullOrWhiteSpace(feature.LinksNotes) ? DBNull.Value : feature.LinksNotes,  SqlDbType.NVarChar)); command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", feature.UpdatedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApproveBy", String.IsNullOrEmpty(feature.ApproveBy) ? "" : feature.ApproveBy, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@FeatureId",ParseRequiredId(feature.FeatureId,nameof(feature.FeatureId)), SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId",ParseRequiredId(feature.AppId,nameof(feature.AppId)),SqlDbType.Int));
+            AddStringParameter(command,"@Title",feature.Title,250);
+            command.Parameters.Add(DbParameterExtensions.Create("@RequestTypeId",ParseRequiredId(feature.RequestTypeId,nameof(feature.RequestTypeId)),SqlDbType.Int));
+            AddStringParameter(command,"@Description",feature.Description,-1);
+            AddStringParameter(command,"@RequestedBy",feature.RequestedBy,32);
+            AddStringParameter(command, "@CommunicatedBy", feature.CommunicatedBy, 200);
+            AddDateParameter(command, "@DateRaised",feature.DateRaised);
+            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", ParseRequiredId( feature.PriorityId, nameof(feature.PriorityId)),SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatusId",ParseRequiredId(feature.ApprovalStatusId, nameof(feature.ApprovalStatusId)), SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@StatusId", ParseRequiredId(feature.StatusId, nameof(feature.StatusId)), SqlDbType.Int));
+            AddDateParameter(command, "@StartDate", feature.StartDate);
+            AddDateParameter(command, "@EndDate", feature.EndDate);
+            AddDateParameter(command, "@TargetRelease", feature.TargetRelease);
+            AddStringParameter(command, "@LinksNotes", feature.LinksNotes, -1);
+            AddStringParameter(command, "@UpdatedBy", feature.UpdatedBy, 32);
+        }
+        #endregion
+
+        #region Parameter Helpers
+        private static void AddStringParameter(SqlCommand command, string parameterName, string? value, int size)
+        {
+            SqlParameter parameter = command.Parameters.Add(parameterName, SqlDbType.NVarChar, size);
+            parameter.Value = string.IsNullOrWhiteSpace(value) ? DBNull.Value : value;
+        }
+
+        private static void AddDateParameter(SqlCommand command, string parameterName, DateTime? value)
+        {
+            SqlParameter parameter = command.Parameters.Add(parameterName, SqlDbType.Date);
+            parameter.Value = value.HasValue ? value.Value.Date : DBNull.Value;
+        }
+
+        private static int ParseRequiredId(string? value, string parameterName)
+        {
+            if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0)
+            {
+                throw new ArgumentException($"Invalid {parameterName}.", parameterName);
+            }
+            return id;
         }
         #endregion
 
         #region Mapping
-        private static FeatureDetailsDTO MapFeature(SqlDataReader reader)
+        private static FeatureListResponseDTO MapFeatureList(SqlDataReader reader)
         {
-                                                                                                                                                                              
-            return new FeatureDetailsDTO
+            return new FeatureListResponseDTO
             {
-                FeatureId = reader["FeatureId"]?.ToString() ?? string.Empty,
-                AppId = reader["AppId"]?.ToString() ?? string.Empty,
-                ApplicationModule = reader["ApplicationModule"]?.ToString() ?? string.Empty,
-                Title = reader["Title"]?.ToString() ?? string.Empty,
-                RequestTypeId = reader["RequestTypeId"]?.ToString() ?? string.Empty,
-                RequestType = reader["RequestType"]?.ToString() ?? string.Empty,
-                Description = reader["Description"]?.ToString() ?? string.Empty,
-                RequestedBy = reader["RequestedBy"]?.ToString() ?? string.Empty,
-                DateRaised = reader["DateRaised"]?.ToString() ?? string.Empty,
-                //BusinessNeed = reader["BusinessNeed"]?.ToString() ?? string.Empty,
-                //ExpectedValue = reader["ExpectedValue"]?.ToString() ?? string.Empty,
-                PriorityId = reader["PriorityId"]?.ToString() ?? string.Empty,
-                Priority = reader["Priority"]?.ToString() ?? string.Empty,
-                UsersImpacted = reader["UsersImpacted"]?.ToString() ?? string.Empty,
-                InitialTechAssessment = reader["InitialTechAssessment"]?.ToString() ?? string.Empty,
-                ApprovalStatusId = reader["ApprovalStatusId"]?.ToString() ?? string.Empty,
-                ApprovalStatus = reader["ApprovalStatus"]?.ToString() ?? string.Empty,
-                ApproveBy = reader["ApproveBy"]?.ToString() ?? string.Empty,
-                StatusId = reader["StatusId"]?.ToString() ?? string.Empty,
-                Status = reader["Status"]?.ToString() ?? string.Empty,
-                TargetRelease = reader["TargetRelease"]?.ToString() ?? string.Empty,
-                LinksNotes = reader["LinksNotes"]?.ToString() ?? string.Empty,
-                CreatedBy = reader["CreatedBy"]?.ToString() ?? string.Empty,
-                CreatedDateTime = reader["CreatedDateTime"]?.ToString() ?? string.Empty,
-                UpdatedBy = reader["UpdatedBy"]?.ToString() ?? string.Empty,
-                UpdatedDateTime = reader["UpdatedDateTime"]?.ToString() ?? string.Empty,
-                IsActive = reader["IsActive"]?.ToString() ?? string.Empty
+                FeatureId = ReadString(reader, "FeatureId"),
+                ApplicationModule = ReadString(reader, "ApplicationModule"),
+                RequestType = ReadString(reader, "RequestType"),
+                Description = ReadString(reader, "Description"),
+                Priority = ReadString(reader, "Priority"),
+                Status = ReadString(reader, "Status")
             };
         }
+
+        private static FeatureDetailsDTO MapFeatureDetails(SqlDataReader reader)
+        {
+            return new FeatureDetailsDTO
+            {
+                FeatureId = ReadString(reader, "FeatureId"),
+                AppId = ReadString(reader, "AppId"),
+                Title = ReadString(reader, "Title"),
+                RequestTypeId = ReadString(reader, "RequestTypeId"),
+                Description = ReadString(reader, "Description"),
+                RequestedBy = ReadString(reader, "RequestedBy"),
+                CommunicatedBy = ReadString(reader, "CommunicatedBy"),
+                DateRaised = ReadString(reader, "DateRaised"),
+                PriorityId = ReadString(reader, "PriorityId"),
+                ApprovalStatusId = ReadString(reader, "ApprovalStatusId"),
+                StatusId = ReadString(reader, "StatusId"),
+                StartDate = ReadString(reader, "StartDate"),
+                EndDate = ReadString(reader, "EndDate"),
+                TargetRelease = ReadString(reader, "TargetRelease"),
+                LinksNotes = ReadString(reader, "LinksNotes")
+            };
+        }
+
+        private static string ReadString(SqlDataReader reader, string columnName)
+        {
+            int ordinal = reader.GetOrdinal(columnName);
+            if (reader.IsDBNull(ordinal))
+            {
+                return string.Empty;
+            }
+
+            return Convert.ToString(reader.GetValue(ordinal), CultureInfo.InvariantCulture) ?? string.Empty;
+        }
+
         #endregion
     }
 }

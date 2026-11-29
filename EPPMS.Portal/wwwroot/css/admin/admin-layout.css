@@ -1,263 +1,512 @@
-﻿html,
+
+/* =========================================================
+   1. GLOBAL EPPMS DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --eppms-orange: #f65300;
+    --eppms-orange-hover: #d94700;
+    --eppms-cream: #fbf5ef;
+    --eppms-ink: #202124;
+    --eppms-page: #f5f7fa;
+    --eppms-border: #e3e6eb;
+    --eppms-header: 64px;
+    --eppms-sidebar: 232px;
+    --eppms-collapsed: 72px;
+}
+
+
+/* =========================================================
+   2. GLOBAL BASE STYLES
+   ========================================================= */
+
+html,
 body {
-    height: 100%;
     margin: 0;
+    min-height: 100%;
 }
 
 body {
-    background: #F5F7FB;
+    background: var(--eppms-page);
     font-family: "Segoe UI", sans-serif;
+    color: var(--eppms-ink);
 }
 
-/* ==========================================
-   LAYOUT
-========================================== */
+
+/* =========================================================
+   3. ADMIN LAYOUT
+   ========================================================= */
 
 .admin-layout {
-    display: flex;
+    --nav-width: var(--eppms-sidebar);
     min-height: 100vh;
+    padding-top: var(--eppms-header);
 }
 
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 205px;
-    height: 100vh;
-    overflow-y: auto;
-    background: #D9F6FA;
-    color: #000;
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    transition: width .25s ease;
-    z-index: 1001;
-}
-
-.main-wrapper {
-    margin-left: 205px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    transition: margin-left .25s ease;
-}
-
-/* ==========================================
-   COLLAPSED STATE
-========================================== */
-
-.admin-layout.collapsed .sidebar {
-    width: 80px;
-}
-
-.admin-layout.collapsed .main-wrapper {
-    margin-left: 80px;
-}
-
-.admin-layout.collapsed .sidebar span,
-.admin-layout.collapsed .logo-title,
-.admin-layout.collapsed .logo-subtitle,
-.admin-layout.collapsed .user-details,
-.admin-layout.collapsed .sidebar-user i {
-    display: none;
-}
-
-.admin-layout.collapsed .nav-item {
-    justify-content: center;
-    padding: 0;
-}
-
-.admin-layout.collapsed .sidebar-user {
-    justify-content: center;
-}
-
-/* ==========================================
-   SIDEBAR LOGO
-========================================== */
-
-.sidebar-logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 24px;
-}
-
-    .sidebar-logo img {
-        width: 160px;
-        height: auto;
-        transition: all .25s ease;
+    .admin-layout.collapsed {
+        --nav-width: var(--eppms-collapsed);
     }
 
-.admin-layout.collapsed .sidebar-logo img {
-    display: none;
+
+    /* =========================================================
+   4. TOP HEADER
+   ========================================================= */
+
+    /* =========================================
+   HEADER DESIGN
+========================================= */
+
+    .admin-layout .top-header {
+        background: var(--eppms-cream);
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+/* Header Decorative Wave */
+
+.header-wave {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* ==========================================
-   NAVIGATION
-========================================== */
+    .header-wave svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+/* Keep Header Content Above Decoration */
+
+.admin-layout .header-left,
+.admin-layout .header-actions {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive Header Wave */
+
+@media (max-width: 1100px) {
+
+    .header-wave {
+        width: 30%;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .header-wave {
+        width: 25%;
+    }
+}
+    .admin-layout .top-header {
+        position: fixed;
+        inset: 0 0 auto;
+        height: var(--eppms-header);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 20px;
+        background: white;
+        border-bottom: 1px solid var(--eppms-border);
+        z-index: 1030;
+    }
+
+.header-left,
+.header-actions,
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   5. SIDEBAR TOGGLE BUTTON
+   ========================================================= */
+
+.admin-layout .menu-button {
+    border: 0;
+    background: transparent;
+    color: var(--eppms-ink);
+    font-size: 28px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   6. HEADER BRANDING
+   ========================================================= */
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.voyager-icon {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.brand-title {
+    color: var(--eppms-ink);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    color: var(--eppms-orange);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 30px;
+    background: #aeb4bd;
+    flex: none;
+}
+
+.system-acronym {
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.system-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   7. USER PROFILE
+   ========================================================= */
+
+.admin-layout .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #d71940;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    flex: none;
+}
+
+.admin-layout .user-name {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+
+    .voyager-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-brand {
+        gap: 6px;
+    }
+
+    .brand-title {
+        font-size: 14px;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .brand-divider {
+        height: 24px;
+    }
+}
+
+/* =========================================================
+   8. SIDEBAR CONTAINER
+   ========================================================= */
+
+.admin-layout .sidebar {
+    position: fixed;
+    top: var(--eppms-header);
+    bottom: 0;
+    left: 0;
+    width: var(--nav-width);
+    height: auto;
+    background: var(--eppms-cream);
+    border-right: 1px solid var(--eppms-border);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 10px 0;
+    overflow: hidden;
+    z-index: 1020;
+    transition: width 0.2s ease;
+}
+
+
+/* =========================================================
+   9. SIDEBAR NAVIGATION
+   ========================================================= */
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
+    overflow: auto;
+    flex: 1;
 }
 
-.nav-item {
+.admin-layout .sidebar .nav-item {
     display: flex;
     align-items: center;
-    gap: 14px;
-    height: 48px;
-    border-radius: 12px;
-    padding: 0 16px;
-    color: #3D3C38;
+    gap: 13px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: var(--eppms-ink);
     text-decoration: none;
-    transition: .2s;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-    .nav-item:hover {
-        background: #F6F2E9;
-        color: #3D3C38;
+    .admin-layout .sidebar .nav-item i {
+        font-size: 21px;
+        flex: none;
     }
 
-    .nav-item.active,
-    .nav-item.active:link,
-    .nav-item.active:visited {
-        background: #F6F2E9;
-        color: #3D3C38;
-        font-weight: 600;
+
+    /* Navigation Hover */
+
+    .admin-layout .sidebar .nav-item:hover {
+        background: #ffeadb;
     }
 
-        .nav-item.active i,
-        .nav-item.active span {
-            color: #3D3C38;
-        }
 
-    .nav-item i {
-        width: 24px;
-        font-size: 20px;
+    /* Active Navigation */
+
+    .admin-layout .sidebar .nav-item.active {
+        background: var(--eppms-orange);
+        color: white;
     }
 
-.sidebar hr {
-    border-color: rgba(255,255,255,.15);
-    margin: 18px 0;
-}
 
-/* ==========================================
-   SIDEBAR USER
-========================================== */
+/* Navigation Divider */
 
-.sidebar-user {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-top: 20px;
-}
-
-/* ==========================================
-   HEADER
-========================================== */
-
-.top-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    height: 72px;
-    background: #fff;
-    border-bottom: 1px solid #E9ECEF;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 28px;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.menu-button {
-    border: none;
-    background: none;
-    font-size: 34px;
-    color: #071A38;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.header-logo {
-    height: 120px;
-    width: auto;
-    display: block;
+.sidebar-divider {
+    border: 0;
+    border-top: 1px solid #ded8d2;
+    margin: 8px 4px;
 }
 
 
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 24px;
+/* =========================================================
+   10. SIDEBAR DECORATIVE WAVE
+   ========================================================= */
+
+.sidebar-wave {
+    flex: none;
+    height: 90px;
+    margin: 0 -10px;
+    pointer-events: none;
 }
 
-/* ==========================================
-   USER MENU
-========================================== */
+    .sidebar-wave svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
 
-.user-menu {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-}
 
-.user-avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-}
+/* =========================================================
+   11. MAIN CONTENT WRAPPER
+   ========================================================= */
 
-.user-info {
+.admin-layout .main-wrapper {
+    margin-left: var(--nav-width);
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    transition: margin-left 0.2s ease;
 }
 
-/* ==========================================
-   NOTIFICATIONS
-========================================== */
-
-.header-icon {
-    position: relative;
-    border: none;
-    background: none;
-    font-size: 24px;
-    color: #071A38;
+.admin-layout .page-content {
+    padding: 24px;
+    min-width: 0;
 }
 
-.notification-badge {
-    position: absolute;
-    top: -4px;
-    right: -8px;
-    width: 20px;
-    height: 20px;
-    background: #FF5A00;
-    color: white;
-    border-radius: 50%;
+
+/* =========================================================
+   12. COLLAPSED SIDEBAR
+   ========================================================= */
+
+.admin-layout.collapsed .sidebar .nav-item span {
+    display: none;
+}
+
+.admin-layout.collapsed .sidebar .nav-item {
+    justify-content: center;
+    padding: 10px 0;
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+   ========================================================= */
+
+.admin-layout :focus-visible {
+    outline: 2px solid var(--eppms-orange);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE DESIGN - TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .system-name,
+    .system-divider {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN - MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .admin-layout {
+        --nav-width: var(--eppms-collapsed);
+    }
+
+        .admin-layout:not(.collapsed) .sidebar {
+            width: var(--eppms-sidebar);
+            box-shadow: 8px 0 20px #0002;
+        }
+
+        .admin-layout .page-content {
+            padding: 12px;
+        }
+
+        .admin-layout .top-header {
+            padding: 0 8px;
+            gap: 8px;
+        }
+
+    .header-left,
+    .user-menu {
+        gap: 8px;
+    }
+
+    .admin-layout .header-logo {
+        width: 120px;
+    }
+
+    .system-acronym {
+        font-size: 16px;
+    }
+
+    .admin-layout .user-name {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   16. REDUCED MOTION PREFERENCE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-layout .sidebar,
+    .admin-layout .main-wrapper {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   VOYAGER BRANDING
+   ===================================================== */
+
+.header-brand {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.voyager-icon {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.sidebar-logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    width: 100%;
+    padding: 4px 0 12px;
+    flex-shrink: 0;
 }
 
-/* ==========================================
-   CONTENT
-========================================== */
+    .sidebar-logo img {
+        display: block;
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        object-fit: contain;
+    }
 
-.page-content {
-    flex: 1;
-    overflow-y: auto;
-    height: calc(100vh - 72px);
-    padding: 20px;
-    background: #F5F7FB;
+
+/* =====================================================
+   COLLAPSED SIDEBAR BRANDING
+   ===================================================== */
+
+.admin-layout.collapsed .sidebar-logo {
+    display: none;
+}
+
+.admin-layout.collapsed .header-brand {
+    display: flex;
+}
+
+
+/* =====================================================
+   RESPONSIVE BRANDING
+   ===================================================== */
+
+@media (max-width: 640px) {
+
+    .voyager-icon {
+        width: 36px;
+        height: 36px;
+    }
 }

@@ -1,1078 +1,1179 @@
-﻿/* ===========================================================
-   Features Page
-=========================================================== */
-
-:root {
-    /* ===========================
-       Brand Colors
-    ============================ */
-
-    --brand-primary: #095F87;
-    --brand-primary-light: #DFF3F9;
-    --brand-success: #066605;
-    --brand-success-light: #E0F3DF;
-    --brand-warning: #FD602B;
-    --brand-warning-light: #FFE8CD;
-    --brand-accent: #D74120;
-    --brand-accent-hover: #C93919;
-    --brand-info: #095F87;
-    --brand-info-light: #DFF3F9;
-    --brand-danger: #D71515;
-    --brand-danger-light: #FCF0F0;
-    /* ===========================
-       Text
-    ============================ */
-
-    --text-primary: #3D3C38;
-    --text-secondary: #344054;
-    --text-muted: #98A2B3;
-    /* ===========================
-       Health / Status
-    ============================ */
-
-    --health-excellent: #16A34A;
-    /* Note:
-       Good uses brand-success
-       Warning uses brand-warning
-       Critical currently uses brand-warning
-       Retired uses brand-primary
-    */
-    /* ===========================
-       Validation
-    ============================ */
-
-    --color-danger: #DC2626;
-    /* ===========================
-       Borders
-    ============================ */
-
-    --border-default: #D0D5DD;
-    --border-light: #E4E7EC;
-    --border-card: #E6EBF2;
-    --border-divider: #EAECF0;
-    --border-hover: #98A2B3;
-    /* ===========================
-       Backgrounds
-    ============================ */
-
-    --bg-white: #FFFFFF;
-    --warm-white: #FAF8F2;
-    --bg-light: #F9FAFB;
-    /* ===========================
-       Typography Helpers
-    ============================ */
-
-    --title-color: #3D3C38;
-    --subtitle-color: #3D3C38;
-    /* ===========================
-       Focus States
-    ============================ */
-
-    --focus-border: #3D3C38;
-    --focus-shadow: rgba(11, 95, 255, 0.15);
-    /* ===========================
-       Shadows
-    ============================ */
-
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, .04);
-    --shadow-card-hover: 0 8px 18px rgba(15, 23, 42, .08);
-    /* ===========================
-       Border Radius
-    ============================ */
-
-    --radius-sm: 8px;
-    --radius-md: 10px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    /*Buttons*/
-    --button-dark-orange: #D74120;
-    --button-hover: #C93919;
-    --background-inprogress: #F9A667;
-    --background-danger: #DA1515;
-    --background-success: #066605;
-    --background-warning: #FD602B;
-    --background-low: #EDE8E0;
-    --background-medium: #FC6767;
-    --background-uat: #15A796;
-    --background-tbd: #3D3C38;
-}
-
+﻿
 /* ===========================================================
-   Technical Module Page
+   TECHNICAL MODULE
+   EPPMS UI Design Standard v1.1
+   Requires the approved company-colors.css
 =========================================================== */
 
 .technicalmodule-page {
+    --tm-drawer-width: 720px;
+    --tm-drawer-clearance: 740px;
+    --tm-border: var(--company-smoke);
+    --tm-text: var(--company-warm-gray);
+    --tm-white: var(--company-white);
     display: flex;
     flex-direction: column;
+    gap: 18px;
     width: 100%;
+    min-width: 0;
     max-width: 100%;
-    min-width: 0;
-    container-type: inline-size;
-    container-name: technicalmodules;
+    color: var(--tm-text);
+    container: technicalmodules / inline-size;
 }
 
-/* ===========================================================
-   Technical Module Header
+    /* ===========================================================
+   PAGE HEADER
 =========================================================== */
 
-.technicalmodule-header {
-    margin-bottom: 8px;
-}
-
-    .technicalmodule-header .row {
-        min-height: 72px;
-    }
-
-/* ===========================================================
-   Page Title
-=========================================================== */
-
-.page-title {
-    margin: 0;
-    color: #071A38;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.page-subtitle {
-    margin: 8px 0 0;
-    color: #667085;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* ===========================================================
-   Toolbar
-=========================================================== */
-
-.technicalmodule-toolbar-container {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-}
-
-.technicalmodule-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    width: 100%;
-    flex-wrap: wrap;
-}
-
-/* ===========================================================
-   Search
-=========================================================== */
-
-.technicalmodule-search {
-    position: relative;
-    width: 340px;
-    flex-shrink: 0;
-}
-
-.technicalmodule-search-input {
-    height: 40px;
-    border: 1px solid #D0D5DD;
-    border-radius: 10px;
-    padding-left: 14px;
-    padding-right: 42px;
-    font-size: 14px;
-    box-shadow: none;
-}
-
-    .technicalmodule-search-input:focus {
-        border-color: #0B5FFF;
-        box-shadow: 0 0 0 .15rem rgba(11,95,255,.15);
-    }
-
-.technicalmodule-search-button {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    color: #344054;
-    padding: 0;
-}
-
-/* ===========================================================
-   Toolbar Buttons
-=========================================================== */
-
-.technicalmodule-filter-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 40px;
-    padding: 0 18px;
-    background: #FFFFFF;
-    border: 1px solid #D0D5DD;
-    border-radius: 10px;
-    color: #101828;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: none;
-}
-
-    .technicalmodule-filter-button:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
-    }
-
-    .technicalmodule-filter-button:focus {
-        box-shadow: none;
-    }
-
-    .technicalmodule-filter-button i {
-        color: #344054;
-    }
-
-/* ===========================================================
-   Create Button
-=========================================================== */
-
-.technicalmodule-create-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 40px;
-    min-width: 210px;
-    padding: 0 22px;
-    background: #095F87;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-    .technicalmodule-create-button:hover {
-        background: #05344A;
-        color: #FFFFFF;
-    }
-
-    .technicalmodule-create-button:focus {
-        box-shadow: none;
-    }
-
-    .technicalmodule-create-button i {
-        font-size: 16px;
-    }
-
-/* ===========================================================
-   Statistics
-=========================================================== */
-
-.statistics-section {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 20px 0 28px;
-}
-
-.technicalmodule-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    width: 100%;
-    min-width: 0;
-}
-
-    .technicalmodule-stat-grid > .col {
-        min-width: 0;
-    }
-
-.stat-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-width: 0;
-    height: 85px;
-    padding: 14px;
-    background: #FFFFFF;
-    border: 1px solid #E4E7EC;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(15,23,42,.04);
-    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-}
-
-    .stat-card:hover {
-        transform: translateY(-2px);
-        border-color: #D0D5DD;
-        box-shadow: 0 10px 28px rgba(15,23,42,.08);
-    }
-
-.stat-icon {
-    width: 50px;
-    min-width: 50px;
-    height: 50px;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 22px;
-}
-
-.stat-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-}
-
-.stat-title {
-    margin: 0;
-    color: #667085;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.stat-value {
-    margin-top: 5px;
-    color: #071A38;
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-/* ===========================================================
-   Statistics Icon
-=========================================================== */
-
-.stat-icon {
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    align-self: center;
-}
-
-.stat-primary {
-    background: #1E82CB;
-    color: white;
-}
-
-.stat-success {
-    background: #066605;
-    color: #E0F3DF;
-}
-
-.stat-warning {
-    background: #FD602B;
-    color: #FFE8CD;
-}
-
-.stat-uat {
-    background: var(--background-uat);
-    color: white;
-}
-
-.stat-danger{
-    background: var(--brand-info);
-    color: white;
-}
-
-.stat-info  {
-    background: var(--background-inprogress);
-    color: #DFF3F9;
-}
-
-.stat-secondary {
-    background: #095F87;
-    color: #DFF3F9;
-}
-.stat-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-/* ===========================================================
-   Statistics Content
-=========================================================== */
-
-.stat-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-}
-
-.stat-title {
-    margin: 2px 0 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #102A56;
-}
-
-.stat-value {
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: #0F172A;
-    margin-bottom: 12px;
-}
-
-.stat-change {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: .82rem;
-    font-weight: 600;
-}
-
-    .stat-change small {
-        color: #98A2B3;
-        font-weight: 500;
-    }
-
-    .stat-change.positive {
-        color: #16A34A;
-    }
-
-    .stat-change.negative {
-        color: #DC2626;
-    }
-
-    .stat-change i {
-        font-size: .85rem;
-    }
-
-/* ===========================================================
-   Technical Module Statistics
-=========================================================== */
-
-.technicalmodule-stat-card {
-    height: 100%;
-}
-
-    .technicalmodule-stat-card .stat-title {
-        min-height: 42px;
-    }
-
-    .technicalmodule-stat-card .stat-value {
-        letter-spacing: -.5px;
-    }
-
-    .technicalmodule-stat-card .stat-icon {
-        flex-shrink: 0;
-    }
-
-    .technicalmodule-stat-card .stat-content {
-        justify-content: center;
-    }
-
-/* ===========================================================
-   Technical Module List
-=========================================================== */
-
-.technicalmodule-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.technicalmodule-list-card {
-    background: #FFFFFF;
-    border: 1px solid #E6EBF2;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15,23,42,.04);
-}
-
-/* ===========================================================
-   List Header
-=========================================================== */
-
-.technicalmodule-list-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px;
-    border-bottom: 1px solid #E6EBF2;
-}
-
-.technicalmodule-list-title {
-    margin: 0;
-    color: #071A38;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.technicalmodule-list-subtitle {
-    margin: 6px 0 0;
-    color: #667085;
-    font-size: 11px;
-}
-
-/* ===========================================================
-   Table
-=========================================================== */
-
-.technicalmodule-table* {
-    width: 100%;
-    min-width: 400px;
-    margin-bottom: 0;
-    vertical-align: middle;
-}
-
-    .technicalmodule-table thead th {
-        background: #F8FAFC;
-        color: #344054;
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0;
-        border-bottom: 1px solid #E6EBF2;
-        padding: 14px 16px;
-        white-space: nowrap;
-    }
-
-    .technicalmodule-table tbody td {
-        padding: 6px;
-        border-color: #EEF2F6;
-        color: #344054;
-        font-size: 13px;
-        vertical-align: middle;
-        font-weight: 600;
-        color: #071A38;
-    }
-
-    .technicalmodule-table tbody tr:hover {
-        background: #FAFBFC;
-    }
-
-/* ===========================================================
-   Technical Module Name
-=========================================================== */
-
-.technicalmodule-name {
-    font-weight: 600;
-    color: #071A38;
-}
-
-.technicalmodule-task-title {
-    color: #475467;
-    line-height: 1.4;
-}
-
-/* ===========================================================
-   Enterprise Badge System
-=========================================================== */
-
-.badge-pill,
-.priority-badge,
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 95px;
-    padding: 6px /*14px*/;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-/* ===========================================================
-   Priority
-=========================================================== */
-.priority-critical {
-    background: var(--brand-danger);
-    color: var(--brand-danger-light);
-}
-
-.priority-high {
-    background: var(--brand-warning);
-    color: var(--brand-warning-light);
-}
-
-.priority-medium {
-    background: var(--background-medium);
-    color: var(--brand-info-light);
-}
-
-.priority-low {
-    background: var(--background-low);
-    color: var(--brand-success-light);
-}
-
-/* ===========================================================
-   Status
-=========================================================== */
-
-/* Status */
-
-.status-open,
-.status-in-progress {
-    background: var(--background-inprogress);
-    color: var(--bg-white);
-}
-
-.status-on-hold {
-    background: var(--text-muted);
-    color: white
-}
-
-.status.not-started {
-    background: #989790;
-    color: #FFFFFF
-}
-
-.status-planned,
-.status-pending {
-    background: var(--brand-info);
-    color: var(--bg-white);
-}
-
-.status-testing,
-.status-ready-for-testing {
-    background: var(--brand-info);
-    color: var(--bg-white);
-}
-
-.status-resolved,
-.status-completed {
-    background: var(--brand-success);
-    color: var(--bg-white);
-}
-
-.status-rejected,
-.status-cancelled {
-    background: var(--brand-danger);
-    color: var(--bg-white);
-}
-
-.status-closed {
-    background: var(--brand-success);
-    color: var(--bg-white);
-}
-
-.status-pipeline{
-    background: var(--brand-info);
-    color: var(--bg-white)
-}
-.status-tbd{
-    background: var(--background-tbd);
-    color: var(--bg-white);
-}
-/* ===========================================================
-   Badge Hover
-=========================================================== */
-.badge-pill:hover,
-.priority-badge:hover,
-.status-badge:hover {
-    filter: brightness(.98);
-    transition: .15s ease;
-}
-
-/* ===========================================================
-   Current Health Badge
-=========================================================== */
-
-.technicalmodule-health-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-    .technicalmodule-health-badge .health-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-    }
-
-    .technicalmodule-health-badge.excellent {
-        background: #EAF7EC;
-        color: #15803D;
-    }
-
-        .technicalmodule-health-badge.excellent .health-dot {
-            background: #16A34A;
-        }
-
-    .technicalmodule-health-badge.good {
-        background: #EEF6FF;
-        color: #2563EB;
-    }
-
-        .technicalmodule-health-badge.good .health-dot {
-            background: #2563EB;
-        }
-
-    .technicalmodule-health-badge.warning {
-        background: #FFF7E6;
-        color: #D97706;
-    }
-
-        .technicalmodule-health-badge.warning .health-dot {
-            background: #F59E0B;
-        }
-
-    .technicalmodule-health-badge.critical {
-        background: #FDECEC;
-        color: #DC2626;
-    }
-
-        .technicalmodule-health-badge.critical .health-dot {
-            background: #EF4444;
-        }
-
-    .technicalmodule-health-badge.retired {
-        background: #F3F4F6;
-        color: #6B7280;
-    }
-
-        .technicalmodule-health-badge.retired .health-dot {
-            background: #9CA3AF;
-        }
-
-/* ===========================================================
-   Action Button
-=========================================================== */
-
-.technicalmodule-action-button {
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #344054;
-}
-
-    .technicalmodule-action-button:hover {
-        background: #F3F4F6;
-    }
-
-    .technicalmodule-action-button:focus {
-        box-shadow: none;
-    }
-
-    .technicalmodule-action-button i {
-        font-size: 18px;
-    }
-
-/* ===========================================================
-   Dropdown Menu
-=========================================================== */
-
-.dropdown-menu {
-    border-radius: 10px;
-    border: 1px solid #E6EBF2;
-    box-shadow: 0 10px 24px rgba(15,23,42,.10);
-}
-
-.dropdown-item {
-    font-size: 14px;
-    padding: 10px 16px;
-}
-
-    .dropdown-item i {
-        width: 18px;
-        text-align: center;
-    }
-
-.dropdown-divider {
-    margin: 6px 0;
-}
-
-/* ===========================================================
-   Empty State
-=========================================================== */
-
-.technicalmodule-empty-state {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 420px;
-    padding: 80px 24px;
-    text-align: center;
-}
-
-    .technicalmodule-empty-state h4 {
-        margin-top: 20px;
-    }
-
-    .technicalmodule-empty-state p {
-        margin-top: 8px;
-        max-width: 420px;
-    }
-    .technicalmodule-empty-state i {
-        font-size: 60px;
-        color: #98A2B3;
-    }
-
-
-
-/* ===========================================================
-   Technical Module List Footer
-=========================================================== */
-
-.technicalmodule-list-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 24px;
-    border-top: 1px solid #E6EBF2;
-    background: #FFFFFF;
-    color: #667085;
-    font-size: 14px;
-}
-
-    .technicalmodule-list-footer strong {
-        color: #071A38;
-        font-weight: 700;
-    }
-
-/* ===========================================================
-   Pagination
-=========================================================== */
-
-.technicalmodule-pagination {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-    .technicalmodule-pagination .page-link {
-        min-width: 36px;
-        height: 36px;
+    .technicalmodule-page .technicalmodule-header {
         display: flex;
         align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        border: 1px solid #D0D5DD;
-        color: #344054;
-        background: #FFFFFF;
-        box-shadow: none;
-    }
-
-        .technicalmodule-pagination .page-link:hover {
-            background: #F9FAFB;
-            border-color: #98A2B3;
-        }
-
-    .technicalmodule-pagination .page-item.active .page-link {
-        background: #071A38;
-        color: #FFFFFF;
-        border-color: #071A38;
-    }
-
-/* ===========================================================
-   Table Responsive
-=========================================================== */
-
-.table-responsive {
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-
-    .table-responsive::-webkit-scrollbar {
-        height: 8px;
-    }
-
-    .table-responsive::-webkit-scrollbar-track {
-        background: #F3F4F6;
-    }
-
-    .table-responsive::-webkit-scrollbar-thumb {
-        background: #CBD5E1;
-        border-radius: 999px;
-    }
-
-        .table-responsive::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-
-/* =======*==================================*================
-   Responsive
-===*==================================*==================== */
-
-@container technicalmodules (max-width: 1150px) {
-
-    .technicalmodule-stat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@container technicalmodules (max-width: 900px) {
-
-    .technicalmodule-toolbar-container {
-        margin-top: 20px;
-    }
-
-    .technicalmodule-toolbar {
-        justify-content: flex-start;
-    }
-
-    .technicalmodule-list-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-    }
-}
-
-@container technicalmodules (max-width: 750px) {
-
-    .technicalmodule-stat-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card {
-        min-height: 82px;
-        height: auto;
-        padding: 14px;
-    }
-
-    .stat-icon {
-        width: 46px;
-        min-width: 46px;
-        height: 46px;
-        font-size: 19px;
-    }
-
-    .technicalmodule-toolbar {
+        justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
     }
 
-    .technicalmodule-filter-button,
-    .technicalmodule-create-button {
-        width: 100%;
-        justify-content: center;
+    .technicalmodule-page .page-title {
+        margin: 0;
+        color: var(--company-warm-gray);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.2;
     }
 
-    .technicalmodule-list-footer {
+    .technicalmodule-page .page-subtitle {
+        margin: 5px 0 0;
+        color: var(--company-oracle);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .technicalmodule-page .technicalmodule-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    /* ===========================================================
+   BUTTONS
+=========================================================== */
+
+    .technicalmodule-page :is( .technicalmodule-create-button, .technicalmodule-save-button, .technicalmodule-cancel-button, .technicalmodule-delete-button ) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 18px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    /* Primary Buttons */
+    .technicalmodule-page :is(.technicalmodule-create-button, .technicalmodule-save-button) {
+        background: var(--company-primary);
+        border: 1px solid var(--company-primary);
+        color: var(--company-white);
+    }
+
+        .technicalmodule-page :is(.technicalmodule-create-button, .technicalmodule-save-button):hover {
+            background: var(--company-primary-hover);
+            border-color: var(--company-primary-hover);
+            color: var(--company-white);
+        }
+
+        .technicalmodule-page :is(.technicalmodule-create-button, .technicalmodule-save-button):active {
+            background: var(--company-primary-active);
+            border-color: var(--company-primary-active);
+            color: var(--company-white);
+        }
+
+    /* Cancel Button */
+    .technicalmodule-page .technicalmodule-cancel-button {
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        color: var(--company-danger);
+    }
+
+        .technicalmodule-page .technicalmodule-cancel-button:hover {
+            background: var(--company-dune);
+            border-color: var(--company-oracle);
+            color: var(--company-danger);
+        }
+
+        .technicalmodule-page .technicalmodule-cancel-button:active {
+            background: var(--company-horizon);
+            color: var(--company-danger);
+        }
+
+    /* Delete Button */
+    .technicalmodule-page .technicalmodule-delete-button {
+        background: var(--company-delete);
+        border: 1px solid var(--company-delete-active);
+        color: var(--company-warm-gray);
+    }
+
+        .technicalmodule-page .technicalmodule-delete-button:hover {
+            background: var(--company-delete-hover);
+            color: var(--company-charade);
+        }
+
+        .technicalmodule-page .technicalmodule-delete-button:active {
+            background: var(--company-delete-active);
+            color: var(--company-white);
+        }
+
+    /* Disabled Buttons */
+    .technicalmodule-page :is(.technicalmodule-create-button, .technicalmodule-save-button, .technicalmodule-delete-button):disabled {
+        background: var(--company-ash);
+        border-color: var(--company-iron);
+        color: var(--company-slate);
+        cursor: not-allowed;
+        opacity: 1;
+    }
+
+    /* ===========================================================
+   STATISTICS GRID
+=========================================================== */
+
+    .technicalmodule-page .statistics-section {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .technicalmodule-page .technicalmodule-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* ===========================================================
+   TECHNICAL MODULE LIST
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-list {
+        display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .technicalmodule-page .technicalmodule-list-card {
+        width: 100%;
+        min-width: 0;
+        background: var(--company-white);
+        border: 1px solid var(--company-smoke);
+        border-radius: 12px;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    /* List Header */
+    .technicalmodule-page .technicalmodule-list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 18px;
+        border-bottom: 1px solid var(--company-smoke);
+    }
+
+    .technicalmodule-page .technicalmodule-list-title {
+        margin: 0;
+        color: var(--company-warm-gray);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .technicalmodule-page .technicalmodule-list-subtitle {
+        margin: 5px 0 0;
+        color: var(--company-oracle);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* ===========================================================
+   DATATABLE
+=========================================================== */
+
+    .technicalmodule-page .table-responsive {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--company-iron) var(--company-ash);
+    }
+
+    .technicalmodule-page .technicalmodule-table {
+        --bs-table-color: var(--company-warm-gray);
+        --bs-table-bg: var(--company-white);
+        --bs-table-border-color: var(--company-iron);
+        --bs-table-hover-bg: var(--company-dune);
+        --bs-table-hover-color: var(--company-warm-gray);
+        width: 100%;
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        /* Table Header */
+        .technicalmodule-page .technicalmodule-table thead th {
+            padding: 12px 14px;
+            background: var(--company-dune);
+            border-bottom: 1px solid var(--company-iron);
+            color: var(--company-warm-gray);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        /* Table Body */
+        .technicalmodule-page .technicalmodule-table tbody td {
+            padding: 10px 14px;
+            background: var(--company-white);
+            border-color: var(--company-smoke);
+            color: var(--company-warm-gray);
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.5;
+            vertical-align: middle;
+        }
+
+        .technicalmodule-page .technicalmodule-table tbody tr:hover > td {
+            background: var(--company-dune);
+        }
+
+    /* ID Column */
+    .technicalmodule-page .technicalmodule-id-cell {
+        width: 70px;
+        min-width: 70px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Technical Module Title */
+    .technicalmodule-page .technicalmodule-title-cell {
+        min-width: 180px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    /* Application Column */
+    .technicalmodule-page .technicalmodule-application-cell {
+        min-width: 140px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Description Column */
+    .technicalmodule-page .technicalmodule-description-cell {
+        min-width: 220px;
+        max-width: 420px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Priority and Status Columns */
+    .technicalmodule-page :is(.technicalmodule-priority-cell, .technicalmodule-status-cell) {
+        width: 140px;
+        min-width: 140px;
+        text-align: center;
+    }
+
+    /* Actions Column */
+    .technicalmodule-page .technicalmodule-actions-cell {
+        width: 80px;
+        min-width: 80px;
+        text-align: center;
+    }
+
+    /* Uniform Column Alignment */
+    .technicalmodule-page .technicalmodule-table :is(th, td):is(:nth-child(5), :nth-child(6), :nth-child(7)) {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    /* Empty Values */
+    .technicalmodule-page .technicalmodule-empty-value {
+        color: var(--company-slate);
+        font-weight: 500;
+    }
+
+    /* Empty DataTable */
+    .technicalmodule-page .technicalmodule-table td.dt-empty {
+        padding: 48px 20px;
+        color: var(--company-oracle);
+        text-align: center;
+    }
+
+    /* ===========================================================
+   DATATABLE CONTROLS
+=========================================================== */
+
+    .technicalmodule-page .dt-container {
+        margin: 16px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+    }
+
+        .technicalmodule-page .dt-container .dt-layout-row {
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+            .technicalmodule-page .dt-container .dt-layout-row:first-child {
+                margin-top: 0;
+            }
+
+            .technicalmodule-page .dt-container .dt-layout-row:last-child {
+                margin-bottom: 0;
+            }
+
+        .technicalmodule-page .dt-container :is(.dt-length, .dt-search) {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .technicalmodule-page .dt-container :is(input, select) {
+            min-height: 36px;
+            padding: 6px 10px;
+            background-color: var(--company-white);
+            border: 1px solid var(--company-oracle);
+            border-radius: 7px;
+            color: var(--company-warm-gray);
+            font-size: 13px;
+            box-shadow: none;
+        }
+
+        .technicalmodule-page .dt-container .dt-length select {
+            width: auto;
+            min-width: 80px;
+            padding: 6px 30px 6px 12px;
+            background-position: right 10px center;
+            background-size: 12px;
+        }
+
+        .technicalmodule-page .dt-container :is(input, select):hover {
+            background-color: var(--company-dune);
+        }
+
+        .technicalmodule-page .dt-container .dt-info {
+            color: var(--company-oracle);
+            font-size: 12px;
+        }
+
+        .technicalmodule-page .dt-container .pagination {
+            gap: 4px;
+            margin: 0;
+        }
+
+        /* Pagination */
+        .technicalmodule-page .dt-container .page-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 5px 9px;
+            background: var(--company-white);
+            border: 1px solid var(--company-iron);
+            border-radius: 7px;
+            color: var(--company-warm-gray);
+            font-size: 13px;
+            box-shadow: none;
+        }
+
+            .technicalmodule-page .dt-container .page-link:hover {
+                background: var(--company-dune);
+                border-color: var(--company-oracle);
+            }
+
+        .technicalmodule-page .dt-container .active > .page-link {
+            background: var(--company-warm-gray);
+            border-color: var(--company-warm-gray);
+            color: var(--company-white);
+        }
+
+        .technicalmodule-page .dt-container .disabled > .page-link {
+            background: var(--company-ash);
+            border-color: var(--company-smoke);
+            color: var(--company-slate);
+        }
+
+    /* ===========================================================
+   SHARED BADGE SYSTEM
+=========================================================== */
+
+    .technicalmodule-page :is(.priority-badge, .status-badge) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 120px;
+        min-width: 120px;
+        height: 30px;
+        padding: 4px 8px;
+        background: var(--company-warm-white);
+        border: 1px solid var(--company-slate);
+        border-radius: 999px;
+        color: var(--company-warm-gray);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .technicalmodule-page .status-badge i {
+        flex-shrink: 0;
+        font-size: 13px;
+    }
+
+    /* ===========================================================
+   PRIORITY BADGES
+=========================================================== */
+
+    .technicalmodule-page .priority-critical {
+        background: var(--company-danger);
+        border-color: var(--company-danger);
+        color: var(--company-white);
+    }
+
+    .technicalmodule-page .priority-high {
+        background: var(--company-dawn-orange);
+        border-color: var(--company-chart-tangerine);
+        color: var(--company-warm-gray);
+    }
+
+    .technicalmodule-page .priority-medium {
+        background: var(--company-white);
+        border-color: var(--company-chart-purple);
+        color: var(--company-warm-gray);
+    }
+
+    .technicalmodule-page .priority-low {
+        background: var(--company-dune);
+        border-color: var(--company-slate);
+        color: var(--company-warm-gray);
+    }
+
+    /* ===========================================================
+   STATUS BADGES
+=========================================================== */
+
+    /* Completed */
+    .technicalmodule-page .status-completed {
+        background: var(--status-completed-bg);
+        border-color: var(--status-completed-icon);
+    }
+
+        .technicalmodule-page .status-completed i {
+            color: var(--status-completed-icon);
+        }
+
+    /* Pipeline */
+    .technicalmodule-page .status-pipeline {
+        background: var(--status-pipeline-bg);
+        border-color: var(--status-pipeline-icon);
+    }
+
+        .technicalmodule-page .status-pipeline i {
+            color: var(--status-pipeline-icon);
+        }
+
+    /* In Progress */
+    .technicalmodule-page .status-in-progress {
+        background: var(--status-in-progress-bg);
+        border-color: var(--status-in-progress-icon);
+    }
+
+        .technicalmodule-page .status-in-progress i {
+            color: var(--status-in-progress-icon);
+        }
+
+    /* UAT */
+    .technicalmodule-page .status-uat {
+        background: var(--status-uat-bg);
+        border-color: var(--status-uat-icon);
+    }
+
+        .technicalmodule-page .status-uat i {
+            color: var(--status-uat-icon);
+        }
+
+    /* Not Started */
+    .technicalmodule-page .status-not-started {
+        background: var(--status-not-started-bg);
+        border-color: var(--status-not-started-icon);
+    }
+
+        .technicalmodule-page .status-not-started i {
+            color: var(--status-not-started-icon);
+        }
+
+    /* Cancelled */
+    .technicalmodule-page .status-cancelled {
+        background: var(--status-cancelled-bg);
+        border-color: var(--status-cancelled-icon);
+    }
+
+        .technicalmodule-page .status-cancelled i {
+            color: var(--status-cancelled-icon);
+        }
+
+    /* TBD */
+    .technicalmodule-page .status-tbd {
+        background: var(--status-tbd-bg);
+        border-color: var(--status-tbd-icon);
+    }
+
+        .technicalmodule-page .status-tbd i {
+            color: var(--status-tbd-icon);
+        }
+
+    /* ===========================================================
+   ACTION BUTTON
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-action-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 8px;
+        color: var(--company-warm-gray);
+        box-shadow: none;
+        transition: background .2s ease, border-color .2s ease;
+    }
+
+        .technicalmodule-page .technicalmodule-action-button i {
+            font-size: 18px;
+        }
+
+        .technicalmodule-page .technicalmodule-action-button:hover {
+            background: var(--company-dune);
+            border-color: var(--company-oracle);
+        }
+
+        .technicalmodule-page .technicalmodule-action-button:active,
+        .technicalmodule-page .technicalmodule-action-button[aria-expanded="true"] {
+            background: var(--company-horizon);
+            border-color: var(--company-oracle);
+            color: var(--company-black);
+        }
+
+    /* ===========================================================
+   FLOATING ACTION MENU
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-action-menu {
+        position: fixed;
+        z-index: 1080;
+        min-width: 160px;
+        padding: 5px;
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 9px;
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--company-black) 12%, transparent);
+    }
+
+        .technicalmodule-page .technicalmodule-action-menu[hidden] {
+            display: none;
+        }
+
+    .technicalmodule-page .technicalmodule-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 36px;
+        padding: 8px 10px;
+        background: transparent;
+        border: none;
+        border-radius: 5px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .technicalmodule-page .technicalmodule-menu-item i {
+            width: 18px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .technicalmodule-page .technicalmodule-menu-item:hover {
+            background: var(--company-dune);
+        }
+
+        .technicalmodule-page .technicalmodule-menu-item:active {
+            background: var(--company-horizon);
+        }
+
+    .technicalmodule-page .technicalmodule-menu-divider {
+        height: 1px;
+        margin: 4px 0;
+        background: var(--company-smoke);
+    }
+
+    .technicalmodule-page .technicalmodule-menu-delete {
+        color: var(--company-danger);
+    }
+
+        .technicalmodule-page .technicalmodule-menu-delete:hover {
+            background: var(--company-danger-light);
+            color: var(--company-danger);
+        }
+
+    /* ===========================================================
+   ADD / UPDATE DRAWER
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer {
+        --bs-offcanvas-width: var(--tm-drawer-width);
+        --bs-offcanvas-bg: var(--company-white);
+        --bs-offcanvas-color: var(--company-warm-gray);
+        --bs-offcanvas-border-color: var(--company-iron);
+        display: flex;
+        flex-direction: column;
+        width: var(--tm-drawer-width);
+        max-width: 100vw;
+        height: 100%;
+        background: var(--company-white);
+        border-left: 1px solid var(--company-iron);
+        box-shadow: -4px 0 20px color-mix(in srgb, var(--company-black) 8%, transparent);
+    }
+
+    /* Drawer Header */
+    .technicalmodule-page .technicalmodule-drawer-header {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 12px;
+        padding: 18px;
+        background: var(--company-warm-white);
+        border-bottom: 1px solid var(--company-smoke);
+    }
+
+    /* Drawer Icon */
+    .technicalmodule-page .technicalmodule-drawer-icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        background: var(--company-horizon);
+        border-radius: 11px;
+        color: var(--company-warm-gray);
+        font-size: 24px;
+    }
+
+    .technicalmodule-page #drawerIcon {
+        color: inherit;
+        font-size: inherit;
+    }
+
+    /* Drawer Heading */
+    .technicalmodule-page .technicalmodule-drawer-heading {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .technicalmodule-page .offcanvas-title {
+        margin: 0;
+        color: var(--company-warm-gray);
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .technicalmodule-page #drawerSubtitle {
+        margin: 4px 0 0;
+        color: var(--company-oracle);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer-header .btn-close {
+        flex-shrink: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    /* ===========================================================
+   DRAWER FORM
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer-form {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    /* Independently Scrollable Body */
+    .technicalmodule-page .technicalmodule-drawer-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 20px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--company-iron) var(--company-ash);
+    }
+
+    /* ===========================================================
+   FORM SECTIONS
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-form-section {
+        margin: 0 0 20px;
+        padding: 0 0 20px;
+        border-bottom: 1px solid var(--company-smoke);
+    }
+
+    .technicalmodule-page .technicalmodule-section-title {
+        margin: 0 0 14px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+
+    /* ===========================================================
+   TWO-COLUMN FORM GRID
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .technicalmodule-page .technicalmodule-form-field {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    /* Full-Width Fields */
+    .technicalmodule-page .technicalmodule-field-full {
+        grid-column: 1 / -1;
+    }
+
+    /* Technical Module ID */
+    .technicalmodule-page .technicalmodule-id-group {
+        margin-bottom: 20px;
+    }
+
+    /* ===========================================================
+   FORM LABELS
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer .form-label {
+        display: block;
+        margin: 0 0 6px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .technicalmodule-page .required {
+        color: var(--company-primary);
+        font-weight: 700;
+    }
+
+    /* ===========================================================
+   FORM CONTROLS
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer :is(.form-control, .form-select) {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 10px;
+        background-color: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        line-height: 1.5;
+        box-shadow: none;
+        transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer .form-select {
+        padding-right: 32px;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer :is(.form-control, .form-select):not(:disabled):not([readonly]):hover {
+        background-color: var(--company-dune);
+    }
+
+    .technicalmodule-page .technicalmodule-drawer :is(.form-control, .form-select):focus {
+        background-color: var(--company-white);
+        border-color: var(--company-info);
+        outline: 2px solid var(--company-info);
+        outline-offset: 1px;
+        box-shadow: none;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer .form-control::placeholder {
+        color: var(--company-slate);
+        opacity: 1;
+    }
+
+    /* Textarea */
+    .technicalmodule-page .technicalmodule-drawer textarea.form-control {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    /* Date Inputs */
+    .technicalmodule-page .technicalmodule-drawer input[type="date"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Read-Only Fields */
+    .technicalmodule-page .technicalmodule-drawer .form-control[readonly] {
+        background: var(--company-ash);
+        border-color: var(--company-iron);
+        color: var(--company-oracle);
+    }
+
+    /* Disabled Fields */
+    .technicalmodule-page .technicalmodule-drawer :is(.form-control, .form-select):disabled {
+        background: var(--company-ash);
+        border-color: var(--company-iron);
+        color: var(--company-slate);
+        cursor: not-allowed;
+        opacity: 1;
+    }
+
+    /* ===========================================================
+   CUSTOM PRIORITY / STATUS DROPDOWNS
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-custom-dropdown {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .technicalmodule-page .technicalmodule-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 38px;
+        padding: 5px 10px;
+        background: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        text-align: left;
+        box-shadow: none;
+    }
+
+        .technicalmodule-page .technicalmodule-dropdown-toggle:hover {
+            background: var(--company-dune);
+        }
+
+    .technicalmodule-page .technicalmodule-custom-dropdown .dropdown-menu {
+        width: 100%;
+        max-height: 240px;
+        padding: 5px;
+        overflow-y: auto;
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 8px;
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--company-black) 12%, transparent);
+    }
+
+    .technicalmodule-page .technicalmodule-dropdown-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 9px;
+        border-radius: 5px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+        .technicalmodule-page .technicalmodule-dropdown-option:hover {
+            background: var(--company-dune);
+            color: var(--company-warm-gray);
+        }
+
+        .technicalmodule-page .technicalmodule-dropdown-option.active {
+            background: var(--company-horizon);
+            color: var(--company-warm-gray);
+        }
+
+    .technicalmodule-page .technicalmodule-option-check {
+        visibility: hidden;
+        color: var(--company-warm-gray);
+    }
+
+    .technicalmodule-page .technicalmodule-dropdown-option.active .technicalmodule-option-check {
+        visibility: visible;
+    }
+
+    /* ===========================================================
+   VALIDATION
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer :is( .form-control.is-invalid, .form-select.is-invalid, .input-validation-error, .technicalmodule-dropdown-toggle.is-invalid ) {
+        border-color: var(--company-danger);
+    }
+
+    .technicalmodule-page .technicalmodule-drawer :is(.text-danger, .field-validation-error) {
+        color: var(--company-danger) !important;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer [data-valmsg-for]:not(:empty) {
+        display: block;
+        margin-top: 5px;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer [data-valmsg-for]:empty {
+        display: none;
+    }
+
+    /* General Error */
+    .technicalmodule-page #drawerError {
+        margin-bottom: 16px;
+        padding: 12px;
+        background: var(--company-danger-light);
+        border: 1px solid var(--company-danger);
+        border-radius: 8px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* Required Fields Note */
+    .technicalmodule-page .technicalmodule-required-note {
+        margin-top: 4px;
+        color: var(--company-oracle);
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* ===========================================================
+   DRAWER FOOTER
+=========================================================== */
+
+    .technicalmodule-page .technicalmodule-drawer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 0 0 auto;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        background: var(--company-white);
+        border-top: 1px solid var(--company-smoke);
+    }
+
+        .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-cancel-button {
+            min-width: 90px;
+        }
+
+        .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-save-button {
+            min-width: 190px;
+        }
+
+    /* ===========================================================
+   DELETE CONFIRMATION MODAL
+=========================================================== */
+
+    .technicalmodule-page #deleteTechModuleModal .modal-content {
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 12px;
+        color: var(--company-warm-gray);
+    }
+
+    .technicalmodule-page #deleteTechModuleModal .modal-header {
+        padding: 18px;
+        background: var(--company-warm-white);
+        border-bottom: 1px solid var(--company-smoke);
+        border-radius: 12px 12px 0 0;
+    }
+
+    .technicalmodule-page #deleteTechModuleModal .modal-title {
+        color: var(--company-warm-gray);
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .technicalmodule-page #deleteTechModuleModal .modal-body {
+        padding: 20px;
+        color: var(--company-warm-gray);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .technicalmodule-page #deleteTechModuleModal .modal-footer {
+        gap: 8px;
+        padding: 14px 18px;
+        border-top: 1px solid var(--company-smoke);
+    }
+
+    /* ===========================================================
+   KEYBOARD FOCUS
+=========================================================== */
+
+    .technicalmodule-page :is(button, .btn, .page-link, input, select, textarea):focus-visible {
+        outline: 2px solid var(--company-info);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+/* ===========================================================
+   RESPONSIVE STATISTICS AND TABLE
+=========================================================== */
+
+@container technicalmodules (max-width: 1050px) {
+    .technicalmodule-page .technicalmodule-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@container technicalmodules (max-width: 520px) {
-
-    .page-title {
-        font-size: 19px;
+@container technicalmodules (max-width: 650px) {
+    .technicalmodule-page .technicalmodule-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .page-subtitle {
-        font-size: 12px;
+    .technicalmodule-page .technicalmodule-toolbar {
+        justify-content: flex-start;
+        width: 100%;
     }
 
-    .stat-card {
-        min-height: 72px;
-        padding: 12px;
+    .technicalmodule-page .technicalmodule-create-button {
+        width: 100%;
     }
 
-    .stat-icon {
-        width: 44px;
-        min-width: 44px;
-        height: 44px;
+    .technicalmodule-page .technicalmodule-list-header {
+        padding: 14px;
+    }
+
+    .technicalmodule-page .dt-container {
+        margin: 10px;
+    }
+
+        .technicalmodule-page .dt-container .dt-layout-row {
+            flex-wrap: wrap;
+        }
+}
+
+@container technicalmodules (max-width: 340px) {
+    .technicalmodule-page .technicalmodule-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================================================
+   DESKTOP PUSH DRAWER
+=========================================================== */
+
+@media (min-width: 1600px) {
+    .technicalmodule-page:has(.technicalmodule-drawer.show),
+    .technicalmodule-page:has(.technicalmodule-drawer.showing),
+    .technicalmodule-page:has(.technicalmodule-drawer.hiding) {
+        width: calc(100% - var(--tm-drawer-clearance));
+    }
+}
+
+/* ===========================================================
+   TABLET AND MOBILE DRAWER
+=========================================================== */
+
+@media (max-width: 767.98px) {
+    .technicalmodule-page .technicalmodule-drawer {
+        --bs-offcanvas-width: 100%;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+    .technicalmodule-page .technicalmodule-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .technicalmodule-page .technicalmodule-drawer-header,
+    .technicalmodule-page .technicalmodule-drawer-body,
+    .technicalmodule-page .technicalmodule-drawer-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .technicalmodule-page .offcanvas-title {
         font-size: 18px;
     }
 
-    .technicalmodule-list-header,
-    .technicalmodule-list-footer {
-        padding: 18px;
+    .technicalmodule-page .technicalmodule-drawer-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 21px;
     }
+
+    .technicalmodule-page .technicalmodule-drawer-footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+        .technicalmodule-page .technicalmodule-drawer-footer :is(.technicalmodule-cancel-button, .technicalmodule-save-button) {
+            width: 100%;
+            min-width: 0;
+            white-space: normal;
+        }
 }
 
 /* ===========================================================
-   Utilities
+   REDUCED MOTION
 =========================================================== */
 
-.text-nowrap {
-    white-space: nowrap;
-}
-
-.cursor-pointer {
-    cursor: pointer;
-}
-
-.shadow-none {
-    box-shadow: none !important;
-}
-
-.border-0 {
-    border: 0 !important;
-}
-
-/* ===========================================================
-   Table Stability
-=========================================================== */
-
-.technicalmodule-list-card {
-    background: #FFFFFF;
-    border: 1px solid #E6EBF2;
-    border-radius: 12px;
-    overflow: visible;
-    box-shadow: 0 2px 8px rgba(15,23,42,.04);
-}
-
-.technicalmodule-table {
-    width: 100%;
-    margin-bottom: 0;
-}
-
-    .technicalmodule-table th:last-child,
-    .technicalmodule-table td:last-child {
-        width: 80px;
-        min-width: 80px;
-        max-width: 80px;
+@media (prefers-reduced-motion: reduce) {
+    .technicalmodule-page :is(button, .btn, .form-control, .form-select) {
+        transition: none;
     }
-
-/* ===========================================================
-   Actions
-=========================================================== */
-
-.technicalmodule-action-button {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #D0D5DD;
-    border-radius: 10px;
-    background: #FFFFFF;
-    color: #667085;
-}
-
-    .technicalmodule-action-button:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
-    }
-
-    .technicalmodule-action-button:focus,
-    .technicalmodule-action-button:focus-visible,
-    .technicalmodule-action-button.show {
-        box-shadow: none !important;
-        outline: none;
-    }
-
-/* ===========================================================
-   Dropdown
-=========================================================== */
-
-.technicalmodule-table .dropdown {
-    position: static;
-}
-
-.technicalmodule-table .dropdown-menu {
-    z-index: 1080;
 }

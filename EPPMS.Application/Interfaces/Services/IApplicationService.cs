@@ -1,9 +1,5 @@
-﻿using EPPMS.Application.DTOs.Application;
-using EPPMS.Application.DTOs.Application.Requests;
+﻿using EPPMS.Application.DTOs.Application.Requests;
 using EPPMS.Application.DTOs.Application.Response;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.Interfaces.Services
 {
@@ -11,7 +7,7 @@ namespace EPPMS.Application.Interfaces.Services
     {
         #region Queries
         Task<List<ApplicationListResponseDTO>> GetApplicationsAsync(string? search = null, int? currentHealthId = null, bool isActive = true);
-        Task<ApplicationListResponseDTO> GetApplicationDetailsAsync(int appId);
+        Task<ApplicationDetailsResponseDTO> GetApplicationDetailsAsync(int appId);
         #endregion
 
         #region Commands

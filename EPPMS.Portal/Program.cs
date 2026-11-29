@@ -8,18 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Local development only.
 if (!builder.Environment.IsDevelopment())
 {
-    throw new InvalidOperationException(
-        "This local build has authentication disabled.");
+    throw new InvalidOperationException("This local build has authentication disabled.");
 }
 
 builder.Services
     .AddRazorPages()
     .AddRazorRuntimeCompilation();
 
-// Register HTTP Context Accessor
 builder.Services.AddHttpContextAccessor();
 
-// Application and Infrastructure services
 builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration);
@@ -27,21 +24,18 @@ builder.Services
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
-
 app.UseHttpsRedirection();
-
 app.UseRouting();
-
-app.UseStatusCodePagesWithReExecute(
-    "/Error",
-    "?statusCode={0}");
-
+app.UseStatusCodePagesWithReExecute("/Error", "?statusCode={0}");
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
+app.MapGet("/", () => Results.Redirect("/Admin/Dashboard"))
+    .AllowAnonymous();
+
 app.MapRazorPages()
-   .WithStaticAssets()
-   .AllowAnonymous();
+    .WithStaticAssets()
+    .AllowAnonymous();
 
 app.Run();

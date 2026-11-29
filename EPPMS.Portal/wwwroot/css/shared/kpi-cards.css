@@ -1,0 +1,157 @@
+﻿
+/* EPPMS Shared KPI Design System */
+
+.eppms-kpi .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 84px;
+    padding: 14px;
+    background: var(--company-white);
+    border: 1px solid var(--company-smoke);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.eppms-kpi .stat-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 11px;
+    color: var(--company-white);
+    font-size: 23px;
+}
+
+    .eppms-kpi .stat-icon i {
+        color: inherit;
+        font-size: inherit;
+        line-height: 1;
+    }
+
+.eppms-kpi .stat-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.eppms-kpi .stat-title {
+    margin: 0 0 5px;
+    color: var(--company-oracle);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.eppms-kpi .stat-value {
+    margin: 0;
+    color: var(--company-warm-gray);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Category Indicators */
+
+.eppms-kpi .stat-total {
+    background: var(--kpi-total);
+}
+
+.eppms-kpi .stat-features {
+    background: var(--kpi-features);
+}
+
+.eppms-kpi .stat-epics {
+    background: var(--kpi-epics);
+}
+
+/* Status Indicators */
+
+.eppms-kpi .stat-completed {
+    background: var(--status-completed-icon);
+}
+
+.eppms-kpi .stat-in-progress {
+    background: var(--status-in-progress-icon);
+}
+
+.eppms-kpi .stat-pipeline {
+    background: var(--status-pipeline-icon);
+}
+
+.eppms-kpi .stat-uat {
+    background: var(--status-uat-icon);
+}
+
+.eppms-kpi .stat-cancelled {
+    background: var(--status-cancelled-icon);
+}
+
+.eppms-kpi .stat-not-started {
+    background: var(--status-not-started-icon);
+}
+
+.eppms-kpi .stat-tbd {
+    background: var(--status-tbd-icon);
+}
+
+.eppms-kpi .stat-open {
+    background: var(--status-open-icon);
+}
+
+.eppms-kpi .stat-resolved {
+    background: var(--status-resolved-icon);
+}
+
+.eppms-kpi .stat-closed {
+    background: var(--status-closed-icon);
+}
+
+.eppms-kpi .stat-pending {
+    background: var(--status-pending-icon);
+}
+
+.eppms-kpi .stat-approved {
+    background: var(--status-approved-icon);
+}
+
+.eppms-kpi .stat-for-review {
+    background: var(--status-for-review-icon);
+}
+
+.eppms-kpi .stat-rejected {
+    background: var(--status-rejected-icon);
+}
+
+/* Application Health Indicators */
+
+.eppms-kpi .stat-excellent,
+.eppms-kpi .stat-healthy {
+    background: var(--company-success);
+}
+
+.eppms-kpi .stat-good,
+.eppms-kpi .stat-pending-provision {
+    background: var(--company-info);
+}
+
+.eppms-kpi .stat-warning {
+    background: var(--company-warning);
+}
+
+.eppms-kpi .stat-critical {
+    background: var(--company-danger);
+}
+
+.eppms-kpi .stat-retired {
+    background: var(--company-oracle);
+}
+
+.eppms-kpi .stat-decommissioned {
+    background: var(--company-warm-gray);
+}

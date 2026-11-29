@@ -1,12 +1,12 @@
-﻿using EPPMS.Application.DTOs.TechnicalModule;
+﻿
+using System.Data;
+using System.Globalization;
+using EPPMS.Application.DTOs.TechnicalModule;
+using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Data;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Infrastructure.Data;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
 
 namespace EPPMS.Infrastructure.Repositories
 {
@@ -17,186 +17,216 @@ namespace EPPMS.Infrastructure.Repositories
         }
 
         #region Queries
-
-        public async Task<List<TechnicalModuleDetailsDTO>> GetTechnicalModulesAsync(
-            int? techModuleId = null,
-            int? technologyAreaId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true)
+        public async Task<List<TechnicalModuleListResponseDTO>> GetTechnicalModulesAsync(int? techModuleId = null, int? technologyAreaId = null, int? priorityId = null, int? statusId = null, bool isActive = true, CancellationToken cancellationToken = default)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.TechnicalModule.Get, connection);
             command.CommandType = CommandType.StoredProcedure;
-
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", techModuleId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechnologyAreaId", technologyAreaId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", priorityId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId", statusId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@IsActive", isActive, SqlDbType.Bit));
-
-            await using SqlDataReader reader = await command.ExecuteReaderAsync();
-
-            List<TechnicalModuleDetailsDTO> technicalModules = [];
-
-            while (await reader.ReadAsync())
+            AddIntParameter(command, "@TechModuleId", techModuleId);
+            AddIntParameter(command, "@TechnologyAreaId", technologyAreaId);
+            AddIntParameter(command, "@PriorityId", priorityId);
+            AddIntParameter(command, "@StatusId", statusId);
+            command.Parameters.Add("@IsActive", SqlDbType.Bit).Value = isActive;
+            await using SqlDataReader reader = await command.ExecuteReaderAsync(cancellationToken);
+            List<TechnicalModuleListResponseDTO> technicalModules = [];
+            while (await reader.ReadAsync(cancellationToken))
             {
-                technicalModules.Add(MapTechnicalModule(reader));
+                technicalModules.Add(MapTechnicalModuleList(reader));
             }
-
             return technicalModules;
         }
 
-        public async Task<TechnicalModuleDetailsDTO?> GetTechnicalModuleByIdAsync(int techModuleId)
+        public async Task<TechnicalModuleDetailsDTO?> GetTechnicalModuleByIdAsync(int techModuleId, CancellationToken cancellationToken = default)
         {
+            ValidatePositiveId(techModuleId, nameof(techModuleId));
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.TechnicalModule.GetById, connection);
             command.CommandType = CommandType.StoredProcedure;
-
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", techModuleId, SqlDbType.Int));
-
-            await using SqlDataReader reader = await command.ExecuteReaderAsync();
-
-            if (await reader.ReadAsync())
-            {
-                return MapTechnicalModule(reader);
-            }
-
-            return null;
+            AddIntParameter(command, "@TechModuleId", techModuleId);
+            await using SqlDataReader reader = await command.ExecuteReaderAsync(CommandBehavior.SingleRow, cancellationToken);
+            return await reader.ReadAsync(cancellationToken) ? MapTechnicalModuleDetails(reader) : null;
         }
         #endregion
 
         #region Commands
-
-        public async Task<bool> CreateAsync(TechnicalModuleCreateDTO technicalModule)
+        public async Task<bool> CreateAsync(TechnicalModuleCreateDTO technicalModule, CancellationToken cancellationToken = default)
         {
-            //technicalModule.TechModuleId = int.Newint();
+            ArgumentNullException.ThrowIfNull(technicalModule);
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.TechnicalModule.Create, connection);
             command.CommandType = CommandType.StoredProcedure;
             AddCreateParameters(command, technicalModule);
-            return await command.ExecuteNonQueryAsync() > 0;
+            return await ExecuteSuccessAsync(command, cancellationToken);
         }
-                             
-        public async Task<bool> UpdateAsync(TechnicalModuleUpdateDTO technicalModule)
+
+        public async Task<bool> UpdateAsync(TechnicalModuleUpdateDTO technicalModule, CancellationToken cancellationToken = default)
         {
+            ArgumentNullException.ThrowIfNull(technicalModule);
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.TechnicalModule.Update, connection);
             command.CommandType = CommandType.StoredProcedure;
             AddUpdateParameters(command, technicalModule);
-            return await command.ExecuteNonQueryAsync() > 0;
+            try
+            {
+                return await ExecuteSuccessAsync(command, cancellationToken);
+            }
+            catch (SqlException ex) when (ex.Number == 50014)
+            {
+                throw new NotFoundException($"Technical Module '{technicalModule.TechModuleId}' was not found.");
+            }
         }
 
-        public async Task<bool> DeleteAsync(int techModuleId, string updatedBy)
+        public async Task<bool> DeleteAsync(int techModuleId, string updatedBy, CancellationToken cancellationToken = default)
         {
+            ValidatePositiveId(techModuleId, nameof(techModuleId));
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.TechnicalModule.Delete, connection);
             command.CommandType = CommandType.StoredProcedure;
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", techModuleId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", updatedBy, SqlDbType.NVarChar));
-            return await command.ExecuteNonQueryAsync() > 0;
+            AddIntParameter(command, "@TechModuleId", techModuleId);
+            AddStringParameter(command, "@UpdatedBy", updatedBy, 32);
+            try
+            {
+                return await ExecuteSuccessAsync(command, cancellationToken);
+            }
+            catch (SqlException ex) when (ex.Number == 50014)
+            {
+                throw new NotFoundException($"Technical Module '{techModuleId}' was not found.");
+            }
         }
-
         #endregion
 
         #region Parameter Configuration
-
         private static void AddCreateParameters(SqlCommand command, TechnicalModuleCreateDTO technicalModule)
         {
-            //command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", technicalModule.TechModuleId, SqlDbType.Int));
-            //command.Parameters.Add(DbParameterExtensions.Create("@ApplicationId", technicalModule.ApplicationId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModule", technicalModule.TechModule, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechnologyAreaId", technicalModule.TechnologyAreaId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatus", technicalModule.ApprovalStatusId, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description", technicalModule.Description, SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@Reason", technicalModule.Reason, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", technicalModule.PriorityId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId", technicalModule.StatusId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@PlannedStart", technicalModule.PlannedStart, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@TargetCompletion", technicalModule.TargetCompletion, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualStart", technicalModule.ActualStart, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualCompletion", technicalModule.ActualCompletion, SqlDbType.Date));
-            //command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEffort", technicalModule.EstimatedEffort, SqlDbType.Decimal));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualEffort", technicalModule.ActualEffort, SqlDbType.Decimal));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApproveBy", String.IsNullOrEmpty(technicalModule.ApproveBy) ? "" : technicalModule.ApproveBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@LatestUpdate", technicalModule.LatestUpdate, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Notes", technicalModule.Notes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@CreatedBy", technicalModule.CreatedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApplicationId", technicalModule.ApplicationId, SqlDbType.Int));
+            AddStringParameter(command, "@TechModule", technicalModule.TechModule, 200);
+            AddIntParameter(command, "@AppId", technicalModule.ApplicationId);
+            AddIntParameter(command, "@TechnologyAreaId", technicalModule.TechnologyAreaId);
+            AddStringParameter(command, "@Description", technicalModule.Description, -1);
+            AddIntParameter(command, "@PriorityId", technicalModule.PriorityId);
+            AddIntParameter(command, "@StatusId", technicalModule.StatusId);
+            AddStringParameter(command, "@ApproveBy", technicalModule.ApproveBy, -1);
+            AddDateParameter(command, "@TargetStartDate", technicalModule.TargetStartDate);
+            AddDateParameter(command, "@ActualStart", technicalModule.ActualStart);
+            AddDateParameter(command, "@TargetCompletion", technicalModule.TargetCompletion);
+            AddDateParameter(command, "@ActualCompletion", technicalModule.ActualCompletion);
+            AddStringParameter(command, "@Notes", technicalModule.Notes, -1);
+            AddStringParameter(command, "@CreatedBy", technicalModule.CreatedBy, 32);
         }
 
         private static void AddUpdateParameters(SqlCommand command, TechnicalModuleUpdateDTO technicalModule)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", int.Parse(technicalModule.TechModuleId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModule",technicalModule.TechModule,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechnologyAreaId",Convert.ToInt32(technicalModule.TechnologyAreaId), SqlDbType.Int));
-            //command.Parameters.Add(DbParameterExtensions.Create("@TaskTitle",technicalModule.TaskTitle,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description",string.IsNullOrWhiteSpace(technicalModule.Description) ? DBNull.Value : technicalModule.Description, SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@Reason", string.IsNullOrWhiteSpace(technicalModule.Reason) ? DBNull.Value : technicalModule.Reason,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId",Convert.ToInt32(technicalModule.PriorityId), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId",Convert.ToInt32(technicalModule.StatusId),SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@PlannedStart",string.IsNullOrWhiteSpace(technicalModule.PlannedStart) ? DBNull.Value : DateTime.Parse(technicalModule.PlannedStart), SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@TargetCompletion", string.IsNullOrWhiteSpace(technicalModule.TargetCompletion) ? DBNull.Value : DateTime.Parse(technicalModule.TargetCompletion), SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualStart",string.IsNullOrWhiteSpace(technicalModule.ActualStart) ? DBNull.Value : DateTime.Parse(technicalModule.ActualStart),SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualCompletion",string.IsNullOrWhiteSpace(technicalModule.ActualCompletion) ? DBNull.Value : DateTime.Parse(technicalModule.ActualCompletion), SqlDbType.Date));
-            //command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEffort",string.IsNullOrWhiteSpace(technicalModule.EstimatedEffort) ? DBNull.Value : Convert.ToDecimal(technicalModule.EstimatedEffort), SqlDbType.Decimal));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualEffort",string.IsNullOrWhiteSpace(technicalModule.ActualEffort) ? DBNull.Value : Convert.ToDecimal(technicalModule.ActualEffort), SqlDbType.Decimal));
-            //command.Parameters.Add(DbParameterExtensions.Create("@ReleaseImpact", technicalModule.ReleaseImpact, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@LatestUpdate",string.IsNullOrWhiteSpace(technicalModule.LatestUpdate) ? DBNull.Value : technicalModule.LatestUpdate,  SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Notes",string.IsNullOrWhiteSpace(technicalModule.Notes) ? DBNull.Value : technicalModule.Notes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", technicalModule.UpdatedBy,SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@IsActive", technicalModule.IsActive,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApprovalStatusId", Convert.ToInt32(technicalModule.ApprovalStatus), SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApproveBy", string.IsNullOrWhiteSpace(technicalModule.ApproveBy) ? DBNull.Value : technicalModule.ApproveBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@ApplicationId", technicalModule.ApplicationId, SqlDbType.Int));
+            AddIntParameter(command, "@TechModuleId", ParseRequiredId(technicalModule.TechModuleId, nameof(technicalModule.TechModuleId)));
+            AddStringParameter(command, "@TechModule", technicalModule.TechModule, 200);
+            AddIntParameter(command, "@AppId", ParseRequiredId(technicalModule.ApplicationId, nameof(technicalModule.ApplicationId)));
+            AddIntParameter(command, "@TechnologyAreaId", ParseOptionalId(technicalModule.TechnologyAreaId, nameof(technicalModule.TechnologyAreaId)));
+            AddStringParameter(command, "@Description", technicalModule.Description, -1);
+            AddIntParameter(command, "@PriorityId", ParseRequiredId(technicalModule.PriorityId, nameof(technicalModule.PriorityId)));
+            AddIntParameter(command, "@StatusId", ParseRequiredId(technicalModule.StatusId, nameof(technicalModule.StatusId)));
+            AddStringParameter(command, "@ApproveBy", technicalModule.ApproveBy, -1);
+            AddDateParameter(command, "@TargetStartDate", technicalModule.TargetStartDate);
+            AddDateParameter(command, "@ActualStart", technicalModule.ActualStart);
+            AddDateParameter(command, "@TargetCompletion", technicalModule.TargetCompletion);
+            AddDateParameter(command, "@ActualCompletion", technicalModule.ActualCompletion);
+            AddStringParameter(command, "@Notes", technicalModule.Notes, -1);
+            AddStringParameter(command, "@UpdatedBy", technicalModule.UpdatedBy, 32);
         }
         #endregion
 
         #region Mapping
-
-        private static TechnicalModuleDetailsDTO MapTechnicalModule(SqlDataReader reader)
+        private static TechnicalModuleListResponseDTO MapTechnicalModuleList(SqlDataReader reader)
         {
-            try
+            return new TechnicalModuleListResponseDTO
             {
-                return new TechnicalModuleDetailsDTO
-                {
-                    TechModuleId = reader["TechModuleId"]?.ToString() ?? string.Empty,
-                    TechModule = reader["TechModule"]?.ToString() ?? string.Empty,
-                    TechnologyAreaId = reader["TechnologyAreaId"]?.ToString() ?? string.Empty,
-                    TechnologyArea = reader["TechnologyArea"]?.ToString() ?? string.Empty,
-                    ApprovalStatus = reader["ApprovalStatus"]?.ToString() ?? string.Empty,
-                    Description = reader["Description"]?.ToString() ?? string.Empty,
-                    //Reason = reader["Reason"]?.ToString() ?? string.Empty,
-                    PriorityId = reader["PriorityId"]?.ToString() ?? string.Empty,
-                    Priority = reader["Priority"]?.ToString() ?? string.Empty,
-                    StatusId = reader["StatusId"]?.ToString() ?? string.Empty,
-                    Status = reader["Status"]?.ToString() ?? string.Empty,
-                    ApproveBy = reader["ApproveBy"]?.ToString() ?? string.Empty,
-                    PlannedStart = reader["PlannedStart"]?.ToString() ?? string.Empty,
-                    TargetCompletion = reader["TargetCompletion"]?.ToString() ?? string.Empty,
-                    ActualStart = reader["ActualStart"]?.ToString() ?? string.Empty,
-                    ActualCompletion = reader["ActualCompletion"]?.ToString() ?? string.Empty,
-                    //EstimatedEffort = reader["EstimatedEffort"]?.ToString() ?? string.Empty,
-                    ActualEffort = reader["ActualEffort"]?.ToString() ?? string.Empty,
-                    ApprovalStatusId = reader["ApprovalStatusId"]?.ToString() ?? string.Empty,
-                    LatestUpdate = reader["LatestUpdate"]?.ToString() ?? string.Empty,
-                    Notes = reader["Notes"]?.ToString() ?? string.Empty,
-                    CreatedBy = reader["CreatedBy"]?.ToString() ?? string.Empty,
-                    CreatedDateTime = reader["CreatedDateTime"]?.ToString() ?? string.Empty,
-                    UpdatedBy = reader["UpdatedBy"]?.ToString() ?? string.Empty,
-                    UpdatedDateTime = reader["UpdatedDateTime"]?.ToString() ?? string.Empty,
-                    IsActive = reader["IsActive"]?.ToString() ?? string.Empty,
-                    ApplicationId = reader["ApplicationId"]?.ToString() ?? string.Empty,
-                    Application = reader["Application"]?.ToString() ?? string.Empty
-                };
+                TechModuleId = ReadString(reader, "TechModuleId"),
+                TechModule = ReadString(reader, "TechModule"),
+                Application = ReadString(reader, "Application"),
+                Description = ReadString(reader, "Description"),
+                Priority = ReadString(reader, "Priority"),
+                Status = ReadString(reader, "Status")
+            };
+        }
+
+        private static TechnicalModuleDetailsDTO MapTechnicalModuleDetails(SqlDataReader reader)
+        {
+            return new TechnicalModuleDetailsDTO
+            {
+                TechModuleId = ReadString(reader, "TechModuleId"),
+                TechModule = ReadString(reader, "TechModule"),
+                ApplicationId = ReadString(reader, "ApplicationId"),
+                TechnologyAreaId = ReadString(reader, "TechnologyAreaId"),
+                Description = ReadString(reader, "Description"),
+                PriorityId = ReadString(reader, "PriorityId"),
+                CreatedBy = ReadString(reader, "CreatedBy"),
+                ApproveBy = ReadString(reader, "ApproveBy"),
+                StatusId = ReadString(reader, "StatusId"),
+                TargetStartDate = ReadString(reader, "TargetStartDate"),
+                ActualStart = ReadString(reader, "ActualStart"),
+                TargetCompletion = ReadString(reader, "TargetCompletion"),
+                ActualCompletion = ReadString(reader, "ActualCompletion"),
+                Notes = ReadString(reader, "Notes"),
+                UpdatedDateTime = ReadString(reader, "UpdatedDateTime")
+            };
+        }
+        #endregion
+
+        #region Helpers
+        private static void AddIntParameter(SqlCommand command, string name, int? value)
+        {
+            command.Parameters.Add(name, SqlDbType.Int).Value = value.HasValue ? (object)value.Value : DBNull.Value;
+        }
+
+        private static void AddStringParameter(SqlCommand command, string name, string? value, int size)
+        {
+            if (size > 0 && value is not null && value.Length > size)
+            {
+                throw new ArgumentException($"{name} must not exceed {size} characters.", name);
             }
-            catch(Exception ex)
+            command.Parameters.Add(name, SqlDbType.NVarChar, size).Value = string.IsNullOrWhiteSpace(value) ? DBNull.Value : (object)value.Trim();
+        }
+
+        private static void AddDateParameter(SqlCommand command, string name, DateTime? value)
+        {
+            command.Parameters.Add(name, SqlDbType.Date).Value = value.HasValue ? (object)value.Value.Date : DBNull.Value;
+        }
+
+        private static int ParseRequiredId(string? value, string fieldName)
+        {
+            if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) || id <= 0)
             {
-                return new TechnicalModuleDetailsDTO();
+                throw new ArgumentException($"{fieldName} must be a valid positive integer.", fieldName);
+            }
+            return id;
+        }
+
+        private static int? ParseOptionalId(string? value, string fieldName)
+        {
+            return string.IsNullOrWhiteSpace(value) ? null : ParseRequiredId(value, fieldName);
+        }
+
+        private static void ValidatePositiveId(int value, string fieldName)
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentOutOfRangeException(fieldName, "ID must be a positive integer.");
             }
         }
 
+        private static string ReadString(SqlDataReader reader, string columnName)
+        {
+            int ordinal = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(ordinal) ? string.Empty : Convert.ToString(reader.GetValue(ordinal), CultureInfo.InvariantCulture) ?? string.Empty;
+        }
+
+        private static async Task<bool> ExecuteSuccessAsync(SqlCommand command, CancellationToken cancellationToken)
+        {
+            object? result = await command.ExecuteScalarAsync(cancellationToken);
+            return result is bool success && success;
+        }
         #endregion
     }
 }
-  

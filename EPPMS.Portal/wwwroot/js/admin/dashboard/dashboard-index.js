@@ -41,11 +41,11 @@
     },
 
     colors: {
-        completed: "#009B65",
-        inProgress: "#FF6B21",
+        completed: "#066605",
+        inProgress: "#F9A667",
         pipeline: "#0089D6",
-        uat: "#8B22AE",
-        cancelled: "#8C8C92"
+        uat: "#15A796",
+        cancelled: "#DA1515"
     },
 
     initialize: function () {
@@ -157,6 +157,7 @@
 
             success: function (response) {
                 self.data = response;
+                self.filteredData = null;
                 self.render();
             },
 
@@ -305,9 +306,29 @@
                 return String(project.projectId) === String(this.filters.projectId);
             });
         }
+        const mapping = { features: "featuresEpics", modules: "technicalModules", tasks: "tasks", bugs: "bugsEnhancements" };
+        const selected = mapping[this.filters.workstream];
+        const status = this.filters.status;
+        const keys = Object.values(mapping);
+        projects = projects.map(project => {
+            const row = { ...project, totalItems: 0 };
+            keys.forEach(key => {
+                const source = project[key] || {};
+                const stream = { ...source };
+                if (selected && selected !== key) {
+                    Object.keys(stream).forEach(k => stream[k] = 0);
+                }
+                if (status) {
+                    const count = Number(stream[status]) || 0;
+                    Object.keys(stream).forEach(k => stream[k] = k === status || k === "total" ? count : 0);
+                    stream.total = count;
+                }
+                row[key] = stream;
+                row.totalItems += Number(stream.total) || 0;
+            });
+            return row;
+        });
         const filtered = this.buildFilteredDashboard(projects);
-        this.applyWorkstreamFilter(filtered);
-        this.applyStatusFilter(filtered);
         this.filteredData = filtered;
         this.renderFilteredDashboard(filtered);
     },
@@ -450,191 +471,6 @@
         target.total +=
             Number(source.total) || 0;
     },
-    applyWorkstreamFilter: function (data) {
-
-        const workstream =
-            this.filters.workstream;
-
-        if (!workstream) {
-            return;
-        }
-
-
-        const mappings = {
-
-            features: "featuresEpics",
-
-            modules: "technicalModules",
-
-            tasks: "tasks",
-
-            bugs: "bugsEnhancements"
-
-        };
-
-
-        const selected =
-            mappings[workstream];
-
-        if (!selected) {
-            return;
-        }
-
-
-        Object.keys(data.totals)
-            .forEach(key => {
-
-                if (key === selected) {
-                    return;
-                }
-
-                Object.keys(data.totals[key])
-                    .forEach(property => {
-
-                        data.totals[key][property] = 0;
-
-                    });
-
-            });
-
-
-        data.totalFeaturesEpics =
-            selected === "featuresEpics"
-                ? data.totals.featuresEpics.total
-                : 0;
-
-
-        data.totalTechnicalModules =
-            selected === "technicalModules"
-                ? data.totals.technicalModules.total
-                : 0;
-
-
-        data.totalTasks =
-            selected === "tasks"
-                ? data.totals.tasks.total
-                : 0;
-
-
-        data.totalBugsEnhancements =
-            selected === "bugsEnhancements"
-                ? data.totals.bugsEnhancements.total
-                : 0;
-
-
-        data.totalWorkItems =
-            data.totalFeaturesEpics +
-            data.totalTechnicalModules +
-            data.totalTasks +
-            data.totalBugsEnhancements;
-
-
-        this.recalculateOverallStatus(data);
-    },
-    applyStatusFilter: function (data) {
-
-        const status =
-            this.filters.status;
-
-        if (!status) {
-            return;
-        }
-
-
-        const allowedStatuses = [
-            "pipeline",
-            "inProgress",
-            "completed",
-            "cancelled",
-            "uat"
-        ];
-
-
-        if (!allowedStatuses.includes(status)) {
-            return;
-        }
-
-
-        Object.keys(data.totals)
-            .forEach(workstreamKey => {
-
-                const workstream =
-                    data.totals[workstreamKey];
-
-                Object.keys(workstream)
-                    .forEach(property => {
-
-                        if (
-                            property !== status &&
-                            property !== "total"
-                        ) {
-
-                            workstream[property] = 0;
-
-                        }
-
-                    });
-
-
-                workstream.total =
-                    Number(workstream[status]) || 0;
-
-            });
-
-
-        data.totalFeaturesEpics =
-            data.totals.featuresEpics.total;
-
-        data.totalTechnicalModules =
-            data.totals.technicalModules.total;
-
-        data.totalTasks =
-            data.totals.tasks.total;
-
-        data.totalBugsEnhancements =
-            data.totals.bugsEnhancements.total;
-
-
-        data.totalWorkItems =
-            data.totalFeaturesEpics +
-            data.totalTechnicalModules +
-            data.totalTasks +
-            data.totalBugsEnhancements;
-
-
-        this.recalculateOverallStatus(data);
-    },
-    recalculateOverallStatus: function (data) {
-
-        data.overallStatus = {
-            pipeline: 0,
-            inProgress: 0,
-            completed: 0,
-            cancelled: 0,
-            uat: 0
-        };
-
-
-        Object.values(data.totals)
-            .forEach(workstream => {
-
-                data.overallStatus.pipeline +=
-                    Number(workstream.pipeline) || 0;
-
-                data.overallStatus.inProgress +=
-                    Number(workstream.inProgress) || 0;
-
-                data.overallStatus.completed +=
-                    Number(workstream.completed) || 0;
-
-                data.overallStatus.cancelled +=
-                    Number(workstream.cancelled) || 0;
-
-                data.overallStatus.uat +=
-                    Number(workstream.uat) || 0;
-
-            });
-    },
     renderFilteredDashboard: function (filtered) {
 
         const originalData =
@@ -658,6 +494,7 @@
 
         this.data =
             originalData;
+        this.filterProjectTable($(this.selectors.projectSearch).val());
     },
     resetFilters: function () {
 
@@ -687,6 +524,7 @@
 
 
         this.filteredData = null;
+        $(this.selectors.projectSearch).val("");
 
 
         /*
@@ -894,7 +732,7 @@
                 <div class="workstream-status-row">
                     <span class="status-dot uat"></span>
                     <strong>${data.uat || 0}</strong>
-                    <span style="margin-left: 10%">UAT</span>
+                    <span>UAT</span>
                 </div>
               `
             : "";
@@ -917,7 +755,7 @@
 
                     <div class="workstream-progress-inner">
                         <strong>${percentage}%</strong>
-                        <span style="margin-left: 10%">Completed</span>
+                        <span>Completed</span>
                     </div>
 
                 </div>
@@ -927,19 +765,19 @@
                     <div class="workstream-status-row">
                         <span class="status-dot completed"></span>
                         <strong>${completed}</strong>
-                        <span style="margin-left: 10%">Completed</span>
+                        <span>Completed</span>
                     </div>
 
                     <div class="workstream-status-row">
                         <span class="status-dot progress"></span>
                         <strong>${data.inProgress || 0}</strong>
-                        <span style="margin-left: 10%">In Progress</span>
+                        <span>In Progress</span>
                     </div>
 
                     <div class="workstream-status-row">
                         <span class="status-dot pipeline"></span>
                         <strong>${data.pipeline || 0}</strong>
-                        <span style="margin-left: 10%">Pipeline</span>
+                        <span>Pipeline</span>
                     </div>
 
                     ${uatRow}
@@ -947,7 +785,7 @@
                     <div class="workstream-status-row">
                         <span class="status-dot cancelled"></span>
                         <strong>${data.cancelled || 0}</strong>
-                        <span style="margin-left: 10%">Cancelled</span>
+                        <span>Cancelled</span>
                     </div>
 
                 </div>
@@ -996,7 +834,7 @@
                 value: bugs.pipeline || 0,
                 title: "Bugs & Enhancements in Pipeline",
                 description:
-                    "Largest pending workstream queue"
+                    "Pending workstream items"
             },
             {
                 color: "warning",
@@ -1012,7 +850,7 @@
                 value: features.pipeline || 0,
                 title: "Features / Epics in Pipeline",
                 description:
-                    "For upcoming sprints"
+                    "Pending feature items"
             },
             {
                 color: "purple",
@@ -1024,7 +862,7 @@
             }
         ];
 
-        if (largestProject) {
+        if (largestProject && Number(largestProject.totalItems) > 0) {
             attentionItems.push({
                 color: "orange",
                 icon: "bi-exclamation-circle-fill",
@@ -1105,6 +943,7 @@
             this.data.totalWorkItems || 0;
 
         tableBody.empty();
+        this.renderProjectTotals();
 
         if (!projects.length) {
             tableBody.html(`
@@ -1196,9 +1035,10 @@
     },
 
     renderProjectTotals: function () {
-        const totals =
-            this.data.totals || {};
-
+        const totals = this.data.totals || {};
+        const percent = Number(this.data.totalWorkItems) > 0 ? 100 : 0;
+        $("#portfolioFooterPercentage").text(percent + "%");
+        $("#portfolioFooterBar").css("width", percent + "%");
         $(this.selectors.totalFeatures)
             .text(
                 (totals.featuresEpics || {}).total || 0
@@ -1251,8 +1091,10 @@
        ========================================================= */
 
     exportProjects: function () {
-        const projects =
-            this.data.projectBreakdown || [];
+        const active = this.filteredData || this.data;
+        if (!active) return;
+        const term = String($(this.selectors.projectSearch).val() || "").trim().toLowerCase();
+        const projects = (active.projectBreakdown || []).filter(p => String(p.projectName || "").toLowerCase().includes(term));
 
         if (!projects.length) {
             toastr.info(
@@ -1276,7 +1118,7 @@
         projects.forEach(project => {
 
             rows.push([
-                project.projectName || "",
+                String(project.projectName || "").replace(/^[\s]*[=+@-]/, m => "'" + m),
                 (project.featuresEpics || {}).total || 0,
                 (project.technicalModules || {}).total || 0,
                 (project.tasks || {}).total || 0,
@@ -1284,7 +1126,7 @@
                 project.totalItems || 0,
                 this.getPercentage(
                     project.totalItems,
-                    this.data.totalWorkItems
+                    active.totalWorkItems
                 ) + "%"
             ]);
         });

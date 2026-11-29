@@ -1,195 +1,112 @@
-﻿/* ===========================================================
-   APPLICATIONS PAGE
-=========================================================== */
-
-:root {
-    --brand-primary: #095F87;
-    --brand-primary-light: #DFF3F9;
-    --brand-success: #066605;
-    --brand-success-light: #E0F3DF;
-    --brand-warning: #FD602B;
-    --brand-warning-light: #FFE8CD;
-    --brand-info: #095F87;
-    --brand-info-light: #DFF3F9;
-    --brand-danger: #D71515;
-    --brand-danger-light: #FCF0F0;
-    --text-primary: #3D3C38;
-    --text-secondary: #344054;
-    --text-muted: #98A2B3;
-    --bg-white: #FFFFFF;
-    --bg-light: #F9FAFB;
-    --border-default: #D0D5DD;
-    --border-light: #E4E7EC;
-    --border-divider: #EAECF0;
-}
-
-
 /* ===========================================================
-   PAGE
+   APPLICATION MODULE
+   EPPMS UI Design Standard v1.1
+   Requires the unchanged approved company-colors.css
 =========================================================== */
+
+.applications-page, .application-drawer, .application-menu, #deleteApplicationModal {
+    --app-orange: var(--company-primary);
+    --app-orange-hover: var(--company-primary-hover);
+    --app-border: var(--company-smoke);
+    --app-cream: var(--company-warm-white);
+    --app-ink: var(--company-warm-gray);
+    --app-danger: var(--company-danger);
+    --app-white: var(--company-white);
+}
 
 .applications-page {
     display: flex;
     flex-direction: column;
+    gap: 18px;
     width: 100%;
-    max-width: 100%;
     min-width: 0;
-    container-type: inline-size;
-    container-name: applications;
-    box-sizing: border-box;
-}
-
-
-/* Prevent children from expanding the layout */
-
-.application-header,
-.statistics-section,
-.application-table-section,
-.application-table-card {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    container: applications / inline-size;
+    color: var(--app-ink);
 }
 
 
 /* ===========================================================
-   APPLICATION HEADER
+   PAGE HEADER
 =========================================================== */
 
 .application-header {
-    margin-bottom: 8px;
-}
-
-    .application-header .row {
-        min-height: 72px;
-    }
-
-
-/* ===========================================================
-   PAGE TITLE
-=========================================================== */
-
-.page-title {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.page-subtitle {
-    margin: 8px 0 0;
-    color: var(--text-primary);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-
-/* ===========================================================
-   TOOLBAR
-=========================================================== */
-
-.application-toolbar-container {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: 100%;
-    min-width: 0;
-}
-
-.application-toolbar {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    width: auto;
+    justify-content: space-between;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
+    .application-header h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .application-header p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: var(--company-oracle);
+    }
+
 
 /* ===========================================================
-   FILTER BUTTON
+   BUTTONS
 =========================================================== */
 
-.application-filter-button {
-    height: 40px;
+.application-primary,
+.application-cancel {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 0 18px;
-    background: var(--bg-white);
-    border: 1px solid var(--border-default);
-    border-radius: 10px;
-    color: var(--text-primary);
-    font-size: 14px;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 9px;
     font-weight: 600;
-    white-space: nowrap;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
-    .application-filter-button:hover {
-        background: var(--bg-light);
-        border-color: var(--text-muted);
+
+/* Primary Button */
+
+.application-primary {
+    background: var(--app-orange);
+    color: var(--app-white);
+    border: 1px solid var(--app-orange);
+}
+
+    .application-primary:hover {
+        background: var(--app-orange-hover);
+        border-color: var(--app-orange-hover);
+        color: var(--app-white);
     }
 
-    .application-filter-button:focus {
-        box-shadow: none;
+    .application-primary:disabled {
+        opacity: .6;
+        cursor: not-allowed;
     }
 
-    .application-filter-button i {
-        color: var(--text-secondary);
+
+/* Cancel Button */
+
+.application-cancel {
+    background: var(--app-white);
+    border: 1px solid var(--company-iron);
+    color: var(--company-danger);
+}
+
+    .application-cancel:hover {
+        background: var(--company-dune);
+        border-color: var(--company-oracle);
     }
 
 
 /* ===========================================================
-   CREATE BUTTON
+   STATISTICS GRID
 =========================================================== */
-
-.application-create-button {
-    height: 40px;
-    min-width: 165px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 0 22px;
-    background: var(--brand-primary);
-    border: 0;
-    border-radius: 10px;
-    color: var(--bg-white);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-    .application-create-button:hover {
-        background: #05344A;
-        color: var(--bg-white);
-    }
-
-    .application-create-button:focus {
-        box-shadow: none;
-    }
-
-
-/* ===========================================================
-   STATISTICS
-=========================================================== */
-
-.statistics-section {
-    margin: 20px 0 28px;
-}
-
-
-/*
-   IMPORTANT:
-   CSHTML must use:
-
-   <div class="application-stat-grid">
-
-   instead of Bootstrap row-cols-*.
-*/
 
 .application-stat-grid {
     display: grid;
@@ -199,410 +116,539 @@
     min-width: 0;
 }
 
-    .application-stat-grid > .col {
-        width: auto;
-        max-width: none;
-        min-width: 0;
-        padding: 0;
-    }
-
 
 /* ===========================================================
-   STAT CARD
+   APPLICATION LIST
 =========================================================== */
 
-.stat-card {
-    width: 100%;
-    max-width: 100%;
+.application-list {
     min-width: 0;
-    height: 85px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    box-sizing: border-box;
-    overflow: hidden;
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    background: var(--app-white);
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: none;
 }
 
-    .stat-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--border-default);
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+/* ===========================================================
+   APPLICATION LIST HEADER
+=========================================================== */
+
+.application-list-header {
+    border-left: 4px solid var(--app-orange);
+    padding-left: 10px;
+    margin-bottom: 14px;
+}
+
+    .application-list-header h2 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .application-list-header span {
+        font-size: 12px;
+        color: var(--company-oracle);
     }
 
 
 /* ===========================================================
-   STAT ICON
+   APPLICATION TABLE
 =========================================================== */
 
-.stat-icon {
-    width: 50px;
-    min-width: 50px;
-    height: 50px;
-    display: flex;
+.application-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+    .application-table thead th {
+        background: var(--app-cream);
+        color: var(--app-ink);
+        font-weight: 700;
+        padding: 10px;
+        vertical-align: middle;
+    }
+
+    .application-table tbody td {
+        padding: 7px 10px;
+        vertical-align: middle;
+        border-color: var(--company-iron);
+        overflow-wrap: anywhere;
+    }
+
+.application-name {
+    font-weight: 700;
+}
+
+
+/* ===========================================================
+   APPLICATION HEALTH BADGES
+=========================================================== */
+
+.application-health {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    border-radius: 13px;
-    font-size: 22px;
+    gap: 7px;
+    min-width: 120px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--company-smoke);
+    color: var(--company-oracle);
 }
 
-.stat-primary {
-    background: #1E82CB;
-    color: white;
+
+    .application-health.excellent {
+        background: var(--company-success);
+        color: var(--company-white);
+        border-color: var(--company-success);
+    }
+
+        .application-health.excellent i {
+            color: var(--company-white);
+        }
+
+    .application-health.healthy {
+        background: var(--company-success-light);
+        color: var(--company-success);
+        border-color: var(--company-success);
+    }
+
+        .application-health.healthy i {
+            color: var(--company-success);
+        }
+
+    .application-health.good {
+        background: var(--company-sky-blue);
+        color: var(--company-info);
+        border-color: var(--company-info);
+    }
+
+        .application-health.good i {
+            color: var(--company-info);
+        }
+
+    .application-health.warning {
+        background: var(--company-warning-light);
+        color: var(--company-warm-gray);
+        border-color: var(--company-warning);
+    }
+
+        .application-health.warning i {
+            color: var(--company-warning);
+        }
+
+    .application-health.critical {
+        background: var(--company-danger-light);
+        color: var(--company-danger);
+        border-color: var(--company-danger);
+    }
+
+        .application-health.critical i {
+            color: var(--company-danger);
+        }
+
+    .application-health.pending-provision {
+        background: var(--company-info-light);
+        color: var(--company-info);
+        border-color: var(--company-info);
+    }
+
+        .application-health.pending-provision i {
+            color: var(--company-info);
+        }
+
+    .application-health.retired {
+        background: var(--company-horizon);
+        color: var(--company-oracle);
+        border-color: var(--company-oracle);
+    }
+
+        .application-health.retired i {
+            color: var(--company-oracle);
+        }
+
+    .application-health.decommissioned {
+        background: var(--company-smoke);
+        color: var(--company-warm-gray);
+        border-color: var(--company-warm-gray);
+    }
+
+        .application-health.decommissioned i {
+            color: var(--company-warm-gray);
+        }
+
+/* ===========================================================
+   APPLICATION ACTION BUTTON
+=========================================================== */
+
+.application-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--company-iron);
+    border-radius: 8px;
+    background: var(--company-white);
+    color: var(--company-oracle);
+    font-size: 17px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
-.stat-success {
-    background: var(--brand-success);
-    color: var(--brand-success-light);
+    .application-action:hover {
+        background: var(--company-dune);
+        border-color: var(--company-primary);
+        color: var(--company-primary);
+    }
+
+    .application-action[aria-expanded="true"] {
+        background: var(--company-dune);
+        border-color: var(--company-primary);
+        color: var(--company-primary);
+    }
+
+    .application-action:focus-visible {
+        outline: 2px solid var(--company-info);
+        outline-offset: 2px;
+    }
+
+    .application-action i {
+        pointer-events: none;
+    }
+
+
+/* ===========================================================
+   APPLICATION ACTION DROPDOWN
+=========================================================== */
+
+.application-menu {
+    position: fixed;
+    z-index: 1040;
+    min-width: 190px;
+    padding: 5px;
+    margin: 0;
+    background: var(--company-white);
+    border: 1px solid var(--company-smoke);
+    border-radius: 10px;
+    box-shadow: none;
 }
 
-.stat-warning {
-    background: var(--brand-warning);
-    color: var(--brand-warning-light);
+
+    /* Hidden State */
+
+    .application-menu[hidden] {
+        display: none !important;
+    }
+
+
+    /* Visible State */
+
+    .application-menu:not([hidden]) {
+        display: block;
+    }
+
+
+    /* ===========================================================
+   APPLICATION ACTION MENU ITEMS
+=========================================================== */
+
+    .application-menu button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 36px;
+        padding: 9px 12px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--company-oracle);
+        font-size: 13px;
+        font-weight: 500;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease;
+    }
+
+        .application-menu button i {
+            width: 18px;
+            font-size: 15px;
+            text-align: center;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .application-menu button:hover {
+            background: var(--company-dune);
+            color: var(--company-primary);
+        }
+
+        .application-menu button:focus-visible {
+            outline: 2px solid var(--company-info);
+            outline-offset: -2px;
+        }
+
+
+    /* ===========================================================
+   UPDATE APPLICATION ACTION
+=========================================================== */
+
+    .application-menu #btnEditApplication {
+        color: var(--company-oracle);
+    }
+
+        .application-menu #btnEditApplication:hover {
+            background: var(--company-dune);
+            color: var(--company-primary);
+        }
+
+
+    /* ===========================================================
+   DELETE APPLICATION ACTION
+=========================================================== */
+
+    .application-menu #btnDeleteApplication {
+        color: var(--company-danger);
+    }
+
+        .application-menu #btnDeleteApplication:hover {
+            background: var(--company-danger-light);
+            color: var(--company-danger);
+        }
+
+
+/* ===========================================================
+   DATATABLES PAGINATION
+=========================================================== */
+
+.applications-page .pagination .active > .page-link {
+    background: var(--app-orange);
+    border-color: var(--app-orange);
+    color: var(--app-white);
 }
 
-.stat-danger {
-    background: var(--brand-danger);
-    color: var(--brand-danger-light);
-}
-
-.stat-info,
-.stat-secondary {
-    background: var(--brand-info);
-    color: var(--brand-info-light);
+.applications-page .page-link {
+    color: var(--company-oracle);
 }
 
 
 /* ===========================================================
-   STAT CONTENT
+   APPLICATION DRAWER
 =========================================================== */
 
-.stat-content {
-    flex: 1;
-    min-width: 0;
+.application-drawer {
+    --bs-offcanvas-width: 520px;
+    top: calc(var(--eppms-header, 64px) + 10px) !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    max-width: calc(100vw - 20px);
+    border: 1px solid var(--app-border) !important;
+    border-radius: 16px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+
+/* ===========================================================
+   APPLICATION DRAWER HEADER
+=========================================================== */
+
+.application-drawer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: var(--company-warm-white);
+    border-bottom: 1px solid var(--app-border);
+}
+
+
+/* Drawer Icon */
+
+.drawer-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background: var(--app-orange);
+    color: var(--app-white);
+    font-size: 24px;
+    flex: none;
+}
+
+
+/* Drawer Title */
+
+.application-drawer-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+/* Drawer Subtitle */
+
+.application-drawer-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--company-oracle);
+}
+
+
+/* Close Button */
+
+.application-drawer-header .btn-close {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+
+/* ===========================================================
+   APPLICATION DRAWER FORM
+=========================================================== */
+
+.application-drawer form {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.stat-title {
-    margin: 0;
-    overflow: hidden;
-    color: #667085;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.35;
-    text-overflow: ellipsis;
-}
-
-.stat-value {
-    margin-top: 5px;
-    color: var(--text-primary);
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1;
+    flex: 1;
+    min-height: 0;
 }
 
 
 /* ===========================================================
-   TABLE CARD
+   APPLICATION DRAWER BODY
 =========================================================== */
 
-.application-table-card {
-    overflow: hidden;
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    transition: box-shadow 0.25s ease;
-}
-
-    .application-table-card:hover {
-        box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
-    }
-
-    .application-table-card .card-body {
-        min-width: 0;
-    }
-
-
-/* ===========================================================
-   TABLE HEADER
-=========================================================== */
-
-.application-table-header {
+.application-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 28px;
-    background: var(--bg-white);
-    border-bottom: 1px solid var(--border-divider);
+    flex-direction: column;
+    gap: 12px;
 }
 
-.table-title {
-    margin: 0;
-    color: #071A38;
-    font-size: 16px;
-    font-weight: 700;
-}
 
-.table-subtitle {
+/* ===========================================================
+   FORM LABELS
+=========================================================== */
+
+.application-drawer label {
     display: block;
-    margin-top: 6px;
-    color: #667085;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+
+/* Required Field Indicator */
+
+.application-drawer .required-field::after {
+    content: " *";
+    color: var(--app-danger);
+}
+
+
+/* ===========================================================
+   FORM CONTROLS
+=========================================================== */
+
+.application-drawer .form-control,
+.application-drawer .form-select {
+    font-size: 13px;
+    border: 1px solid var(--company-oracle);
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+
+/* Textarea */
+
+.application-drawer textarea {
+    resize: vertical;
+    min-height: 54px;
+}
+
+
+/* Focus State */
+
+.application-drawer .form-control:focus,
+.application-drawer .form-select:focus {
+    border-color: var(--app-orange);
+    box-shadow: none;
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
+}
+
+
+/* Read-only Input */
+
+.application-drawer input[readonly] {
+    background: var(--company-iron);
+}
+
+
+/* ===========================================================
+   CHARACTER COUNTERS
+=========================================================== */
+
+.application-counter {
+    display: block;
+    text-align: right;
+    color: var(--company-oracle);
     font-size: 11px;
 }
 
 
 /* ===========================================================
-   TABLE RESPONSIVE WRAPPER
+   APPLICATION DRAWER FOOTER
 =========================================================== */
 
-.application-table-card .table-responsive {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: visible;
-    -webkit-overflow-scrolling: touch;
-}
-
-
-/* ===========================================================
-   TABLE
-=========================================================== */
-
-.application-table {
-    width: 99%;
-    min-width: 1050px;
-    margin-bottom: 0;
-    table-layout: fixed;
-}
-
-    .application-table thead th {
-        padding: 14px 12px;
-        background: #F8FAFC;
-        border-bottom: 1px solid #E6EBF2;
-        color: var(--text-secondary);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        white-space: nowrap;
-    }
-
-    .application-table tbody td {
-        padding: 3px;
-        vertical-align: middle;
-        border-color: #EEF2F6;
-        color: var(--text-primary);
-        font-size: 13px;
-        overflow-wrap: anywhere;
-    }
-
-    .application-table tbody tr:hover td {
-        background: #FAFBFC;
-    }
-
-.application-name {
-    color: #101828;
-    font-size: 13px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-
-/* ===========================================================
-   HEALTH BADGE
-=========================================================== */
-
-.application-health-badge {
-    min-width: 95px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-    .application-health-badge.healthy,
-    .application-health-badge.good {
-        background: var(--brand-success);
-        color: var(--bg-white);
-    }
-
-    .application-health-badge.pending-provision {
-        background: var(--brand-info);
-        color: var(--bg-white);
-    }
-
-    .application-health-badge.warning {
-        background: var(--brand-warning);
-        color: var(--bg-white);
-    }
-
-    .application-health-badge.critical {
-        background: var(--brand-danger);
-        color: var(--bg-white);
-    }
-
-    .application-health-badge.retired {
-        background: var(--brand-primary);
-        color: var(--bg-white);
-    }
-
-
-/* ===========================================================
-   ACTION BUTTON
-=========================================================== */
-
-.application-action-button {
-    width: 40px;
-    height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid var(--border-default);
-    border-radius: 10px;
-    background: var(--bg-white);
-    color: #667085;
-}
-
-    .application-action-button:hover {
-        background: var(--bg-light);
-        border-color: var(--text-muted);
-    }
-
-
-/* ===========================================================
-   DROPDOWN
-=========================================================== */
-
-.dropdown-menu {
-    padding: 8px;
-    border: none;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(16, 24, 40, 0.14);
-}
-
-.dropdown-item {
+.application-drawer-footer {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--text-secondary);
-    font-size: 14px;
+    gap: 12px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--app-border);
+    background: var(--app-white);
+    flex-shrink: 0;
 }
 
-    .dropdown-item:hover {
-        background: var(--bg-light);
+    .application-drawer-footer .application-cancel {
+        flex: 1;
     }
 
-.dropdown-divider {
-    margin: 8px 0;
-}
-
-
-/* ===========================================================
-   EMPTY STATE
-=========================================================== */
-
-.empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 90px 30px;
-    text-align: center;
-}
-
-    .empty-state i {
-        color: var(--border-default);
-        font-size: 64px;
-    }
-
-    .empty-state h4 {
-        margin-top: 20px;
-        color: #071A38;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .empty-state p {
-        max-width: 520px;
-        margin-top: 10px;
-        color: #667085;
-        font-size: 15px;
-        line-height: 1.6;
+    .application-drawer-footer .application-primary {
+        flex: 2;
     }
 
 
 /* ===========================================================
-   TABLE FOOTER
+   RESPONSIVE DRAWER LAYOUT
 =========================================================== */
 
-.application-table-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 20px 28px;
-    border-top: 1px solid var(--border-divider);
-    background: var(--bg-white);
-}
+@media (min-width: 1250px) {
 
-.footer-summary {
-    color: #667085;
-    font-size: 14px;
-}
-
-    .footer-summary strong {
-        color: #101828;
-        font-weight: 700;
+    .applications-page:has(.application-drawer.show),
+    .applications-page:has(.application-drawer.showing) {
+        width: calc(100% - 540px);
     }
-
-
-/* ===========================================================
-   FOCUS
-=========================================================== */
-
-button:focus,
-.btn:focus,
-.dropdown-item:focus,
-.form-control:focus,
-.form-select:focus {
-    box-shadow: 0 0 0 0.15rem rgba(9, 95, 135, 0.15);
 }
 
 
 /* ===========================================================
-   CONTAINER RESPONSIVENESS
-
-   These respond to the actual available width of
-   .applications-page after your sidebar.
+   RESPONSIVE STATISTICS
+   Five Columns to Three Columns
 =========================================================== */
 
-
-/* ===========================================================
-   BELOW 1150px CONTENT WIDTH
-   Stats: 5 -> 3
-=========================================================== */
-
-@container applications (max-width: 1150px) {
+@container applications (max-width: 1000px) {
 
     .application-stat-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -611,252 +657,396 @@ button:focus,
 
 
 /* ===========================================================
-   BELOW 900px CONTENT WIDTH
-
-   Header stacks and toolbar moves below heading.
+   Three Columns to Two Columns
 =========================================================== */
 
-@container applications (max-width: 900px) {
-
-    .application-header .row {
-        min-height: auto;
-    }
-
-    .application-toolbar-container {
-        margin-top: 12px;
-        justify-content: flex-start;
-    }
-
-    .application-toolbar {
-        width: auto;
-        justify-content: flex-start;
-    }
-
-    .statistics-section {
-        margin: 16px 0 20px;
-    }
-
-    .application-table-header {
-        padding: 18px 20px;
-    }
-
-    .application-table-footer {
-        padding: 16px 20px;
-    }
-}
-
-
-/* ===========================================================
-   BELOW 750px CONTENT WIDTH
-   Stats: 3 -> 2
-=========================================================== */
-
-@container applications (max-width: 750px) {
-
-    .page-title {
-        font-size: 21px;
-    }
-
-    .page-subtitle {
-        font-size: 12px;
-    }
-    /* Statistics */
+@container applications (max-width: 620px) {
 
     .application-stat-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .stat-card {
-        min-height: 82px;
-        height: 100%;
-        gap: 11px;
-        padding: 13px;
-        border-radius: 12px;
-    }
-
-    .stat-icon {
-        width: 45px;
-        min-width: 45px;
-        height: 45px;
-        border-radius: 11px;
-        font-size: 19px;
-    }
-
-    .stat-title {
-        font-size: 11px;
-    }
-
-    .stat-value {
-        font-size: 21px;
-    }
-    /* Table */
-
-    .application-table-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
-        padding: 15px 16px;
-    }
-
-    .table-title {
-        font-size: 15px;
-    }
-
-    .application-table-footer {
-        padding: 14px 16px;
     }
 }
 
 
 /* ===========================================================
-   BELOW 520px CONTENT WIDTH
-   Stats: 2 -> 1
+   Two Columns to One Column
 =========================================================== */
 
-@container applications (max-width: 520px) {
-    /* Header */
-
-    .page-title {
-        font-size: 19px;
-    }
-
-    .application-toolbar-container,
-    .application-toolbar {
-        width: 100%;
-    }
-
-    .application-filter-button,
-    .application-create-button {
-        width: 100%;
-        min-width: 0;
-    }
-    /* Statistics */
-
-    .statistics-section {
-        margin: 14px 0 18px;
-    }
+@container applications (max-width: 340px) {
 
     .application-stat-grid {
         grid-template-columns: 1fr;
-        gap: 9px;
+    }
+}
+
+/* ===========================================================
+   CURRENT HEALTH CUSTOM DROPDOWN
+=========================================================== */
+
+.application-health-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+
+/* Original Select */
+
+.application-health-native.health-enhanced {
+    display: none;
+}
+
+
+/* Dropdown Toggle */
+
+.application-health-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 12px;
+    background: var(--company-white);
+    border: 1px solid var(--company-oracle);
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .application-health-toggle:hover {
+        border-color: var(--company-primary);
     }
 
-    .stat-card {
-        min-height: 72px;
-        padding: 12px 14px;
+    .application-health-toggle:focus,
+    .application-health-toggle.show {
+        border-color: var(--company-primary);
+        box-shadow: none;
+        outline: 2px solid var(--company-info);
+        outline-offset: 2px;
     }
 
-    .stat-icon {
-        width: 44px;
-        min-width: 44px;
-        height: 44px;
-        font-size: 18px;
+
+/* Placeholder */
+
+.application-health-placeholder {
+    color: var(--company-oracle);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* Chevron */
+
+.health-chevron {
+    color: var(--company-oracle);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform .2s ease;
+}
+
+.application-health-toggle.show .health-chevron {
+    transform: rotate(180deg);
+}
+
+
+/* ===========================================================
+   HEALTH DROPDOWN OPTIONS
+=========================================================== */
+
+.application-health-options {
+    width: 100%;
+    max-height: 310px;
+    overflow-y: auto;
+    padding: 6px;
+    margin-top: 5px !important;
+    background: var(--company-white);
+    border: 1px solid var(--company-smoke);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+
+/* Individual Dropdown Option */
+
+.application-health-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+    .application-health-option:hover,
+    .application-health-option:focus {
+        background: var(--company-dune);
     }
 
-    .stat-value {
-        font-size: 20px;
-    }
-    /* Table */
-
-    .application-table-header {
-        padding: 14px;
+    .application-health-option.active {
+        background: var(--company-horizon);
+        color: var(--company-warm-gray);
     }
 
-    .application-table-footer {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 14px;
-        text-align: center;
-    }
 
-    .footer-summary {
+    /* Health Badge Inside Dropdown */
+
+    .application-health-option .application-health {
+        justify-content: flex-start;
+        min-width: 170px;
+        padding: 6px 12px;
         font-size: 12px;
-    }
-    /* Empty state */
-
-    .empty-state {
-        padding: 48px 18px;
+        font-weight: 600;
     }
 
-        .empty-state i {
-            font-size: 44px;
-        }
 
-        .empty-state h4 {
-            margin-top: 14px;
-            font-size: 18px;
-        }
+/* Selected Health Badge */
 
-        .empty-state p {
-            margin-top: 8px;
-            font-size: 12px;
-        }
+.application-health-toggle .application-health {
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+
+/* Selected Check Icon */
+
+.health-selected-check {
+    visibility: hidden;
+    color: var(--company-primary);
+    font-size: 15px;
+}
+
+.application-health-option.active .health-selected-check {
+    visibility: visible;
 }
 
 
 /* ===========================================================
-   VIEWPORT FALLBACK
-
-   Used for older environments where container queries
-   are unavailable.
+   HEALTH DROPDOWN VALIDATION
 =========================================================== */
 
-@media (max-width: 767.98px) {
-
-    @supports not (container-type: inline-size) {
-
-        .application-stat-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .application-toolbar-container {
-            margin-top: 12px;
-            justify-content: flex-start;
-        }
-    }
+.application-health-toggle.is-invalid {
+    border-color: var(--company-danger);
 }
 
-@media (max-width: 575.98px) {
-
-    @supports not (container-type: inline-size) {
-
-        .application-stat-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .application-toolbar,
-        .application-create-button {
-            width: 100%;
-        }
+    .application-health-toggle.is-invalid:focus {
+        box-shadow: none;
+        outline: 2px solid var(--company-info);
+        outline-offset: 2px;
     }
+
+.health-validation-message {
+    display: block;
+    margin-top: 5px;
+    color: var(--company-danger);
+    font-size: 12px;
 }
 
-
-/* ===========================================================
-   PRINT
-=========================================================== */
-
-@media print {
-
-    .application-toolbar,
-    .dropdown,
-    .application-table-footer {
+    .health-validation-message[hidden],
+    .application-health-dropdown[hidden] {
         display: none !important;
     }
 
-    .application-table-card {
-        border: 0;
-        box-shadow: none;
+/* ===========================================================
+   DATATABLE SPACING
+=========================================================== */
+
+.applications-page .dt-container {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+/* Table spacing */
+
+.applications-page .application-table {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+}
+
+/* DataTable controls spacing */
+
+.applications-page .dt-length,
+.applications-page .dt-search {
+    margin-bottom: 12px;
+}
+
+/* Pagination spacing */
+
+.applications-page .dt-paging {
+    margin-top: 12px;
+}
+
+.applications-page .dt-container {
+    margin: 16px;
+}
+
+.applications-page .application-table {
+    margin: 16px 0 !important;
+}
+/* Approved interaction and badge refinements. */
+.application-primary:active {
+    background: var(--company-primary-active);
+    border-color: var(--company-primary-active);
+    color: var(--company-white);
+}
+
+.application-primary:disabled {
+    opacity: 1;
+    background: var(--company-ash);
+    border-color: var(--company-smoke);
+    color: var(--company-slate);
+}
+
+.application-cancel, #deleteApplicationModal .btn-outline-secondary {
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+    border-color: var(--company-iron);
+}
+
+    .application-cancel:hover, #deleteApplicationModal .btn-outline-secondary:hover {
+        background: var(--company-dune);
+        color: var(--company-charade);
+        border-color: var(--company-iron);
     }
 
-    .table-responsive {
-        overflow: visible !important;
+    .application-cancel:active, #deleteApplicationModal .btn-outline-secondary:active {
+        background: var(--company-horizon);
+        color: var(--company-black);
     }
 
-    .application-table {
-        width: 100%;
-        min-width: 0;
+.application-health, .application-health-option .application-health, .application-health-toggle .application-health {
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
+    height: 30px;
+    box-sizing: border-box;
+    border: 1px solid var(--company-iron);
+    border-radius: 999px;
+    justify-content: center;
+    padding: 4px 8px;
+    white-space: nowrap;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+    .application-health.excellent {
+        border-color: var(--company-success);
     }
+
+    .application-health.healthy {
+        border-color: var(--company-success);
+    }
+
+    .application-health.good {
+        border-color: var(--company-info);
+    }
+
+    .application-health.warning {
+        border-color: var(--company-warning);
+    }
+
+    .application-health.critical {
+        border-color: var(--company-danger);
+    }
+
+    .application-health.pending-provision {
+        border-color: var(--company-info);
+    }
+
+    .application-health.retired {
+        border-color: var(--company-oracle);
+    }
+
+    .application-health.decommissioned {
+        border-color: var(--company-warm-gray);
+    }
+
+.application-action:hover, .application-action[aria-expanded="true"] {
+    background: var(--company-dune);
+    border-color: var(--company-oracle);
+    color: var(--company-charade);
+}
+
+.application-menu button:hover, .application-menu #btnEditApplication:hover {
+    background: var(--company-dune);
+    color: var(--company-charade);
+}
+
+.application-list-header {
+    border-left-color: var(--company-brand-orange);
+}
+
+.application-drawer .drawer-icon {
+    background: var(--company-horizon);
+    color: var(--company-warm-gray);
+}
+
+.application-drawer input[readonly] {
+    background: var(--company-ash);
+}
+
+.application-drawer, #deleteApplicationModal .modal-content {
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+}
+
+    .application-drawer .form-control, .application-drawer .form-select {
+        background-color: var(--company-white);
+        color: var(--company-warm-gray);
+    }
+
+        .application-drawer .form-control:hover, .application-drawer .form-select:hover, .application-health-toggle:hover {
+            background-color: var(--company-dune);
+            border-color: var(--company-oracle);
+        }
+
+        .application-drawer .form-control:focus, .application-drawer .form-select:focus, .application-health-toggle:focus, .application-health-toggle.show {
+            border-color: var(--company-info);
+        }
+
+.application-health-toggle.is-invalid, .application-health-toggle.is-invalid:focus {
+    border-color: var(--company-danger);
+}
+
+.health-selected-check {
+    color: var(--company-warm-gray);
+}
+
+#deleteApplicationModal .btn-danger {
+    background: var(--company-delete);
+    border-color: var(--company-delete-active);
+    color: var(--company-warm-gray);
+}
+
+    #deleteApplicationModal .btn-danger:hover {
+        background: var(--company-delete-hover);
+        border-color: var(--company-delete-active);
+        color: var(--company-charade);
+    }
+
+    #deleteApplicationModal .btn-danger:active {
+        background: var(--company-delete-active);
+        border-color: var(--company-delete-active);
+        color: var(--company-white);
+    }
+
+.applications-page .application-table tbody tr:hover > td {
+    background-color: var(--company-dune);
+}
+
+.applications-page .page-link:focus-visible, .application-primary:focus-visible, .application-cancel:focus-visible, #deleteApplicationModal button:focus-visible {
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
+}
+
+/* Preserve read-only surface during hover. */
+.application-drawer input[readonly]:hover {
+    background-color: var(--company-ash);
 }

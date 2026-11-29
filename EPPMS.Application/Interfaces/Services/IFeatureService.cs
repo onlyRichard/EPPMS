@@ -5,7 +5,7 @@ namespace EPPMS.Application.Interfaces.Services
     public interface IFeatureService
     {
         #region Queries
-        Task<List<FeatureDetailsDTO>> GetFeaturesAsync(string? search = null,  int? appId = null, int? priorityId = null, int? statusId = null, int? requestTypeId = null,  bool isActive = true);
+        Task<List<FeatureListResponseDTO>> GetFeaturesAsync(string? search = null, int? appId = null, int? priorityId = null, int? statusId = null, int? requestTypeId = null, bool isActive = true);
         Task<FeatureDetailsDTO> GetFeatureDetailsAsync(int featureId);
         #endregion
 
