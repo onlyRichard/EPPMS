@@ -1,20 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EPPMS.Application.DTOs.Task
+﻿namespace EPPMS.Application.DTOs.Task
 {
     public class TaskListItemDTO
     {
-        public string Title { get; set; } = string.Empty;
+        public string TaskId { get; set; } = string.Empty;
         public string FeatureId { get; set; } = string.Empty;
-        public string TechnicalId { get; set; } = string.Empty;
+        public string FeatureTitle { get; set; } = string.Empty;
+        public string TechModuleId { get; set; } = string.Empty;
+        public string TechModule { get; set; } = string.Empty;
+        public string AppId { get; set; } = string.Empty;
+        public string Application { get; set; } = string.Empty;
+        public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string Source { get; set; } = string.Empty;
+        public int PriorityId { get; set; }
         public string Priority { get; set; } = string.Empty;
+        public int StatusId { get; set; }
         public string Status { get; set; } = string.Empty;
-        public string TaskId { get; set; } = string.Empty;
-        public string AppId { get; set; }
-        public string Application { get; set; }
+        public string ActualStartDate { get; set; } = string.Empty;
+        public string ActualEndDate { get; set; } = string.Empty;
     }
 }

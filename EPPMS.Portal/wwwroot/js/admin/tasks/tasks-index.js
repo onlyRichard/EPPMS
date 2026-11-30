@@ -1,298 +1,145 @@
-﻿const TaskIndex = {
-
-    selectors: {
-
-        board: ".task-board",
-        taskList: ".task-list",
-        boardTab: "#boardTab",
-        taskListTab: "#taskListTab",
-        boardFooter: ".task-board-footer",
-        search: "#taskSearch",
-        taskCards: ".task-card",
-        columnBodies: ".task-column-body",
-        filterButton: ".task-filter-button",
-        moreActionsButton: ".task-more-actions-button",
-        deleteButton: ".btn-delete",
-        confirmDeleteButton: "#btnConfirmDelete",
-        deleteForm: "#deleteForm",
-        deleteTaskId: "#deleteTaskId",
-        taskTable: ".task-table",
-    },
-
-    initialize: function () {
-        this.initializeView();
-        this.registerEvents();
-        this.initializeDragAndDrop();
-        this.initializeDataTable();
-    },
-
-    initializeDataTable: function () {
-
-        $(this.selectors.taskTable).DataTable({
-            pageLength: 10,
-            lengthChange: true,
-            ordering: true,
-            searching: true,
-            info: false,
-            lengthMenu: [10, 20, 30, 50, 100],
-            responsive: true
+﻿$(function () {
+    const $form = $("#taskForm"), drawer = bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("taskDrawer"));
+    let mode = "create", pending = false, lookupVersion = 0, openVersion = 0;
+    const token = $("#taskToken input[name='__RequestVerificationToken']").val();
+    toastr.options = { closeButton: true, progressBar: true, newestOnTop: true, positionClass: "toast-top-right", preventDuplicates: true, timeOut: 3000 };
+    const notificationKey = "eppms.tasks.notification";
+    const notification = sessionStorage.getItem(notificationKey);
+    if (notification) {
+        sessionStorage.removeItem(notificationKey);
+        toastr.success(notification);
+    }
+    function reloadWithSuccess(message) {
+        sessionStorage.setItem(notificationKey, message);
+        location.reload();
+    }
+    const get = (handler, data) => $.getJSON(window.location.pathname, { handler, ...data });
+    const post = (handler, data) => $.ajax({ url: window.location.pathname + "?handler=" + handler, method: "POST", data: { ...data, __RequestVerificationToken: token } });
+    const error = message => $("#taskError").text(message).prop("hidden", false);
+    const message = xhr => xhr.responseJSON?.message || "The operation failed. Please try again.";
+    const date = value => String(value || "").slice(0, 10);
+    function filter() {
+        const search = $("#taskSearch").val().trim().toLowerCase();
+        const filters = { app: $("#filterApp").val(), source: $("#filterSource").val(), priority: $("#filterPriority").val(), status: $("#filterStatus").val() };
+        $(".task-card").each(function () {
+            const matches = Object.entries(filters).every(([key, value]) => !value || this.dataset[key] === value);
+            this.hidden = !matches || !this.textContent.toLowerCase().includes(search);
         });
-    },
-
-    initializeView: function () {
-        $(this.selectors.board).removeClass("d-none").show();
-        $(this.selectors.taskList).addClass("d-none").hide();
-        $(this.selectors.boardFooter).show();
-    },
-    showBoardView: function () {
-        $(this.selectors.board).removeClass("d-none").show();
-        $(this.selectors.taskList).addClass("d-none").hide();
-        $(this.selectors.boardFooter).show();
-        $(this.selectors.taskListTab).removeClass("active");
-        $(this.selectors.boardTab).addClass("active");
-    },
-    showTaskListView: function () {
-        $(this.selectors.board).addClass("d-none").hide();
-        $(this.selectors.taskList).removeClass("d-none").show();
-        $(this.selectors.boardFooter).hide();
-        $(this.selectors.boardTab).removeClass("active");
-        $(this.selectors.taskListTab).addClass("active");
-    },
-
-    registerEvents: function () {
-        const self = this;
-        $(this.selectors.boardTab).on("click", function (e) { e.preventDefault(); self.showBoardView(); });
-        $(this.selectors.taskListTab).on("click", function (e) {
-            e.preventDefault();
-            self.showTaskListView();
+        $(".task-column").each(function () {
+            this.hidden = !!filters.status && this.dataset.column !== filters.status;
+            const count = $(this).find(".task-card:not([hidden])").length;
+            $(this).find(".task-count").text(count);
+            $(this).find(".task-empty").prop("hidden", count !== 0);
         });
-        $(this.selectors.search).on("keyup", function () {
-            self.searchTasks($(this).val());
-        });
-        $(this.selectors.filterButton).on("click", function () {
-            self.openFilters();
-        });
-
-        $(this.selectors.moreActionsButton).on("click", function () {
-            self.openMoreActions();
-        });
-
-        $(this.selectors.deleteButton).on("click", function () {
-            const taskid = $(this).data("id");
-            self.onDeleteClicked(taskid);
-        });
-
-        $(this.selectors.confirmDeleteButton).on("click", function () {
-            self.onConfirmDeleteClicked();
-        });
-    },
-
-    initializeDragAndDrop: function () {
-
-        const self = this;
-        document.querySelectorAll(
-            this.selectors.taskCards)
-            .forEach(function (card) {
-
-                card.addEventListener(
-                    "dragstart",
-                    function (e) {
-
-                        self.onDragStart(e);
-
-                    });
-
-                card.addEventListener(
-                    "dragend",
-                    function (e) {
-
-                        self.onDragEnd(e);
-
-                    });
-
-            });
-
-        document.querySelectorAll(
-            this.selectors.columnBodies)
-            .forEach(function (column) {
-
-                column.addEventListener(
-                    "dragover",
-                    function (e) {
-
-                        self.onDragOver(e);
-
-                    });
-
-                column.addEventListener(
-                    "dragleave",
-                    function (e) {
-
-                        self.onDragLeave(e);
-
-                    });
-
-                column.addEventListener(
-                    "drop",
-                    function (e) {
-
-                        self.onDrop(e);
-
-                    });
-
-            });
-
-    },
-
-    searchTasks: function (searchText) {
-
-        searchText =
-            searchText.toLowerCase();
-
-        $(this.selectors.taskCards)
-            .each(function () {
-
-                const card =
-                    $(this);
-
-                const value =
-                    card.text().toLowerCase();
-
-                card.toggle(
-                    value.indexOf(searchText) > -1);
-
-            });
-
-    },
-
-    onDragStart: function (e) {
-
-        e.dataTransfer.setData(
-            "taskId",
-            e.target.dataset.taskId);
-
-        e.target.classList.add(
-            "dragging");
-
-    },
-
-    onDragEnd: function (e) {
-
-        e.target.classList.remove(
-            "dragging");
-
-        document
-            .querySelectorAll(
-                this.selectors.columnBodies)
-            .forEach(function (column) {
-
-                column.classList.remove(
-                    "drag-over");
-
-            });
-
-    },
-
-    onDragOver: function (e) {
-
-        e.preventDefault();
-
-        e.currentTarget.classList.add(
-            "drag-over");
-
-    },
-
-    onDragLeave: function (e) {
-
-        e.currentTarget.classList.remove(
-            "drag-over");
-
-    },
-
-    onDrop: function (e) {
-
-        e.preventDefault();
-
-        const taskId =
-            e.dataTransfer.getData(
-                "taskId");
-
-        const status =
-            e.currentTarget.dataset.status;
-
-        const card =
-            document.querySelector(
-                `[data-task-id="${taskId}"]`);
-
-        if (!card) {
-
-            return;
-
+    }
+    function dates() {
+        const status = Number($("#StatusId").val());
+        const startRequired = status === 2 || status === 5 || !!$("#ActualEndDate").val();
+        $("#ActualStartDate").prop("required", startRequired);
+        $("#ActualEndDate").prop("required", status === 5);
+        $("[data-required-for='ActualStartDate']").prop("hidden", !startRequired);
+        $("[data-required-for='ActualEndDate']").prop("hidden", status !== 5);
+        for (const prefix of ["Estimated", "Actual"]) {
+            const start = $("#" + prefix + "StartDate").val(), end = $("#" + prefix + "EndDate")[0];
+            end.setCustomValidity(start && end.value && end.value < start ? "End date cannot precede start date." : "");
         }
-
-        e.currentTarget.appendChild(
-            card);
-
-        e.currentTarget.classList.remove(
-            "drag-over");
-
-        this.updateTaskStatus(
-            taskId,
-            status);
-
-    },
-
-    getStatusId: function (status) {
-        switch (status) {
-            case "Not Started":
-                return 1;
-            case "In Progress":
-                return 2;
-            case "Completed":
-                return 5;
-            default:
-                return 1;
-
-        }
-
-    },
-
-    updateTaskStatus: function (taskId, status) {
-        const statusId = this.getStatusId(status);
-        $("#TaskId").val(taskId);
-        $("#StatusId").val(statusId);
-        $("#updateTaskStatusForm").trigger("submit");
-    },
-
-    openFilters: function () {
-        toastr.info("Filter panel will be available soon.");
-    },
-
-    openMoreActions: function () {
-        toastr.info("More actions will be available soon.");
-    },
-
-    onConfirmDeleteClicked: function () {
-        $(this.selectors.deleteForm).trigger("submit");
-    },
-
-    onDeleteClicked: function (taskid) {
-        this.selectedTechModuleId = taskid;
-        $(this.selectors.deleteTaskId).val(taskid);
-        $("#deleteTaskModal").modal("show");
-    },
-};
-
-$(function () {
-    toastr.options = {
-        closeButton: true,
-        progressBar: true,
-        newestOnTop: true,
-        positionClass: "toast-top-right",
-        preventDuplicates: true,
-        timeOut: 3000
-    };
-
-    TaskIndex.initialize();
-
+    }
+    async function relationship(selected = "", fallback = "") {
+        const version = ++lookupVersion, appId = $("#AppId").val(), source = $("#Source").val();
+        $("#featureField,#techField").prop("hidden", true);
+        $("#FeatureId,#TechModuleId").empty().prop({ disabled: true, required: false });
+        if (!appId || !source) { $("#saveTask").prop("disabled", false); return; }
+        const feature = source === "Feature", $select = $(feature ? "#FeatureId" : "#TechModuleId");
+        $(feature ? "#featureField" : "#techField").prop("hidden", false);
+        $select.append(new Option("Select " + (feature ? "Feature" : "Technical Module"), ""));
+        $("#saveTask").prop("disabled", true);
+        try {
+            const items = await get(feature ? "Features" : "TechnicalModules", { appId });
+            if (version !== lookupVersion) return;
+            items.forEach(item => $select.append(new Option(item.name, item.id)));
+            if (selected && mode === "view" && !$select.find("option").toArray().some(o => o.value === String(selected))) $select.append(new Option(fallback || selected, selected));
+            $select.val(String(selected || "")).prop({ disabled: mode === "view", required: mode !== "view" });
+            if (selected && !$select.val() && mode !== "view") error("Select a valid relationship for this application.");
+        } catch (xhr) { if (version === lookupVersion) { error(message(xhr)); toastr.error(message(xhr)); } }
+        finally { if (version === lookupVersion) $("#saveTask").prop("disabled", false); }
+    }
+    function reset(nextMode) {
+        ++lookupVersion; mode = nextMode; $form[0].reset();
+        $form.find("input,select,textarea").prop("disabled", false);
+        $("#TaskId").prop("disabled", nextMode === "create");
+        $("#taskIdField").prop("hidden", nextMode === "create");
+        $("#taskError").prop("hidden", true);
+        $("#saveTask").prop({ hidden: nextMode === "view", disabled: false }).text(nextMode === "create" ? "Save" : "Update");
+        $("#drawerTitle").text(nextMode === "create" ? "Add Task" : nextMode === "view" ? "View Task" : "Update Task");
+        relationship(); dates();
+    }
+    function add(status) { if (pending) return; ++openVersion; reset("create"); $("#StatusId").val(status === "0" ? "" : status); dates(); drawer.show(); }
+    async function openTask(id, nextMode, targetStatus) {
+        if (pending) return;
+        const version = ++openVersion;
+        try {
+            const task = await get("Details", { taskId: id });
+            if (version !== openVersion) return;
+            reset(nextMode);
+            for (const key of ["TaskId", "AppId", "Title", "Description", "PriorityId", "StatusId", "Notes"]) $("#" + key).val(task[key[0].toLowerCase() + key.slice(1)] ?? "");
+            for (const key of ["EstimatedStartDate", "EstimatedEndDate", "ActualStartDate", "ActualEndDate"]) $("#" + key).val(date(task[key[0].toLowerCase() + key.slice(1)]));
+            const hasBoth = !!task.featureId && !!task.techModuleId;
+            $("#Source").val(hasBoth ? "" : task.featureId ? "Feature" : task.techModuleId ? "TechnicalModule" : "");
+            if (targetStatus) $("#StatusId").val(targetStatus);
+            if (hasBoth) error("This task has two existing relationships. Select the correct source before updating.");
+            if (nextMode === "view") $form.find("input,select,textarea").prop("disabled", true);
+            drawer.show();
+            await relationship(hasBoth ? "" : task.featureId || task.techModuleId, task.featureTitle || task.techModule);
+            dates();
+        } catch (xhr) { toastr.error(message(xhr)); }
+    }
+    $("#taskSearch").on("input", filter);
+    $(".task-filters select").on("change", filter);
+    $("#clearFilters").on("click", function () { $(".task-filters input,.task-filters select").val(""); filter(); });
+    $("[data-add]").on("click", function () { add(this.dataset.add); });
+    $("#AppId").on("change", function () { $("#Source").val(""); relationship(); });
+    $("#Source").on("change", () => relationship());
+    $("#StatusId,#ActualStartDate,#ActualEndDate,#EstimatedStartDate,#EstimatedEndDate").on("change", dates);
+    $(".task-card").on("click keydown", function (e) {
+        if ($(e.target).closest("button,.dropdown-menu").length || (e.type === "keydown" && e.key !== "Enter")) return;
+        openTask(this.dataset.taskId, "edit");
+    });
+    $("[data-action]").on("click", async function (e) {
+        e.stopPropagation(); const id = $(this).closest(".task-card").data("task-id"), action = this.dataset.action;
+        if (action !== "delete") { openTask(id, action); return; }
+        if (pending || !window.confirm("Delete task #" + id + "?")) return;
+        pending = true;
+        try { const response = await post("Delete", { taskId: id }); reloadWithSuccess(response.message || "Task deleted successfully."); }
+        catch (xhr) { toastr.error(message(xhr)); pending = false; }
+    });
+    $form.on("submit", async function (e) {
+        e.preventDefault(); dates();
+        if (pending || mode === "view" || !this.reportValidity()) return;
+        if (!$("#FeatureId").val() && !$("#TechModuleId").val()) { error("Select a Feature or Technical Module."); toastr.warning("Select a Feature or Technical Module."); return; }
+        pending = true; $("#saveTask").prop("disabled", true); $("#taskError").prop("hidden", true);
+        const data = Object.fromEntries($form.serializeArray().map(item => [item.name, item.value]));
+        try { const response = await post(mode === "create" ? "Create" : "Update", data); reloadWithSuccess(response.message || (mode === "create" ? "Task created successfully." : "Task updated successfully.")); }
+        catch (xhr) { error(message(xhr)); toastr.error(message(xhr)); pending = false; $("#saveTask").prop("disabled", false); }
+    });
+    $(".task-card").on("dragstart", function (e) { if (pending) { e.preventDefault(); return; } e.originalEvent.dataTransfer.setData("text/plain", this.dataset.taskId); $(this).addClass("dragging"); });
+    $(".task-card").on("dragend", function () { $(this).removeClass("dragging"); $(".task-column-body").removeClass("drag-over"); });
+    $(".task-column-body").on("dragover", function (e) { e.preventDefault(); $(this).addClass("drag-over"); }).on("dragleave dragend", function () { $(this).removeClass("drag-over"); }).on("drop", async function (e) {
+        e.preventDefault(); $(".task-column-body").removeClass("drag-over");
+        const id = e.originalEvent.dataTransfer.getData("text/plain"), status = Number(this.dataset.status);
+        const card = $(".task-card").filter(function () { return this.dataset.taskId === id; })[0];
+        if (!card || pending || Number(card.dataset.status) === status) return;
+        if (((status === 2 || status === 5) && !card.dataset.start) || (status === 5 && !card.dataset.end)) { toastr.warning(status === 5 ? "Actual Start Date and Actual End Date are required." : "Actual Start Date is required."); openTask(id, "edit", String(status)); return; }
+        pending = true;
+        try { const response = await post("UpdateStatus", { taskId: id, statusId: status }); reloadWithSuccess(response.message || "Task status updated successfully."); }
+        catch (xhr) { toastr.error(message(xhr)); pending = false; }
+    });
+    $("#taskDrawer").on("hide.bs.offcanvas", function (e) {
+        if (pending) { e.preventDefault(); return; }
+        ++openVersion; ++lookupVersion;
+    }).on("hidden.bs.offcanvas", function () {
+        reset("create");
+    }).on("shown.bs.offcanvas", function () {
+        $(this).find(".offcanvas-body").scrollTop(0);
+    });
+    filter();
 });

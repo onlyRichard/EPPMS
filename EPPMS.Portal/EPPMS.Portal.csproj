@@ -24,6 +24,8 @@
   <ItemGroup>
     <Compile Remove="Areas\Admin\Pages\Features\Create.cshtml.cs" />
     <Compile Remove="Areas\Admin\Pages\Features\Edit.cshtml.cs" />
+    <Compile Remove="Areas\Admin\Pages\Tasks\Create.cshtml.cs" />
+    <Compile Remove="Areas\Admin\Pages\Tasks\Edit.cshtml.cs" />
     <Compile Remove="Areas\Admin\Pages\TechnicalModule\Create.cshtml.cs" />
     <Compile Remove="Areas\Admin\Pages\TechnicalModule\Edit.cshtml.cs" />
     <Compile Remove="Services\Application\ApplicationPortalService.cs" />
@@ -33,6 +35,8 @@
   <ItemGroup>
     <Content Remove="Areas\Admin\Pages\Features\Create.cshtml" />
     <Content Remove="Areas\Admin\Pages\Features\Edit.cshtml" />
+    <Content Remove="Areas\Admin\Pages\Tasks\Create.cshtml" />
+    <Content Remove="Areas\Admin\Pages\Tasks\Edit.cshtml" />
     <Content Remove="Areas\Admin\Pages\TechnicalModule\Create.cshtml" />
     <Content Remove="Areas\Admin\Pages\TechnicalModule\Edit.cshtml" />
   </ItemGroup>

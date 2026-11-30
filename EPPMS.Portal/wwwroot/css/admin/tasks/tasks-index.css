@@ -1,1403 +1,464 @@
-﻿:root {
-    /* ===========================
-       Brand Colors
-    ============================ */
-
-    --brand-primary: #095F87;
-    --brand-primary-light: #DFF3F9;
-    --brand-success: #066605;
-    --brand-success-light: #E0F3DF;
-    --brand-warning: #FD602B;
-    --brand-warning-light: #FFE8CD;
-    --brand-accent: #D74120;
-    --brand-accent-hover: #C93919;
-    --brand-info: #095F87;
-    --brand-info-light: #DFF3F9;
-    --brand-danger: #D71515;
-    --brand-danger-light: #FCF0F0;
-    /* ===========================
-       Text
-    ============================ */
-
-    --text-primary: #3D3C38;
-    --text-secondary: #344054;
-    --text-muted: #98A2B3;
-    /* ===========================
-       Health / Status
-    ============================ */
-
-    --health-excellent: #16A34A;
-    /* Note:
-       Good uses brand-success
-       Warning uses brand-warning
-       Critical currently uses brand-warning
-       Retired uses brand-primary
-    */
-    /* ===========================
-       Validation
-    ============================ */
-
-    --color-danger: #DC2626;
-    /* ===========================
-       Borders
-    ============================ */
-
-    --border-default: #D0D5DD;
-    --border-light: #E4E7EC;
-    --border-card: #E6EBF2;
-    --border-divider: #EAECF0;
-    --border-hover: #98A2B3;
-    /* ===========================
-       Backgrounds
-    ============================ */
-
-    --bg-white: #FFFFFF;
-    --warm-white: #FAF8F2;
-    --bg-light: #F9FAFB;
-    /* ===========================
-       Typography Helpers
-    ============================ */
-
-    --title-color: #3D3C38;
-    --subtitle-color: #3D3C38;
-    /* ===========================
-       Focus States
-    ============================ */
-
-    --focus-border: #3D3C38;
-    --focus-shadow: rgba(11, 95, 255, 0.15);
-    /* ===========================
-       Shadows
-    ============================ */
-
-    --shadow-card: 0 2px 8px rgba(15, 23, 42, .04);
-    --shadow-card-hover: 0 8px 18px rgba(15, 23, 42, .08);
-    /* ===========================
-       Border Radius
-    ============================ */
-
-    --radius-sm: 8px;
-    --radius-md: 10px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    /*Buttons*/
-    --button-dark-orange: #D74120;
-    --button-hover: #C93919;
-    --background-inprogress: #F9A667;
-    --background-danger: #DA1515;
-    --background-success: #066605;
-    --background-warning: #FD602B;
-    --background-low: #EDE8E0;
-    --background-medium: #FC6767;
-    --background-uat: #15A796;
-    --background-tbd: #3D3C38;
+﻿/* Tasks module: shared company palette only. */
+.task-index-page {
+    --task-drawer-width: 720px;
+    --task-drawer-clearance: 740px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--surface-text);
 }
 
-.tasks-page {
-    display: flex;
-    flex-direction: column;
-}
-
-
-
-/* ===========================================================
-   Header
-=========================================================== */
-
-.tasks-index-header {
+.task-heading {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
+    align-items: center;
+    gap: 16px;
     margin-bottom: 20px;
 }
 
-/* ===========================================================
-   Page Title
-=========================================================== */
-
-.page-title {
-    margin: 0;
-    color: #071A38;
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.page-subtitle {
-    margin-top: .35rem;
-    margin-bottom: 0;
-    color: #667085;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-/* ===========================================================
-   Toolbar
-=========================================================== */
-
-.task-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: .75rem;
-}
-
-/* ===========================================================
-   Search
-=========================================================== */
-
-.task-search {
-    position: relative;
-}
-
-.task-search-input {
-    width: 320px;
-    height: 44px;
-    padding-left: 2.75rem;
-    padding-right: 1rem;
-    border: 1px solid #D0D5DD;
-    border-radius: .625rem;
-    background: #FFFFFF;
-    color: #344054;
-    font-size: .875rem;
-    transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-    .task-search-input::placeholder {
-        color: #98A2B3;
+    .task-heading h1 {
+        font-size: 23px;
+        font-weight: 700;
+        margin: 0 0 6px;
     }
 
-    .task-search-input:focus {
-        border-color: #F58220;
-        box-shadow: 0 0 0 .2rem rgba(245,130,32,.15);
-        outline: none;
+    .task-heading p {
+        font-size: 13px;
+        margin: 0;
     }
 
-.task-search-icon {
-    position: absolute;
-    top: 50%;
-    left: 1rem;
-    transform: translateY(-50%);
-    color: #98A2B3;
-    pointer-events: none;
-}
-
-/* ===========================================================
-   Buttons
-=========================================================== */
-
-.task-filter-button,
-.task-create-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    height: 44px;
-    padding: 0 1rem;
-    border-radius: .625rem;
-    font-size: .875rem;
+.task-index-page .task-primary {
+    background: var(--company-primary);
+    border: 1px solid var(--company-primary);
+    color: var(--company-white);
     font-weight: 600;
-    transition: all .2s ease;
 }
 
-.task-filter-button {
-    border: 1px solid #D0D5DD;
-    background: #FFFFFF;
-    color: #344054;
+    .task-index-page .task-primary:hover {
+        background: var(--company-primary-hover);
+        color: var(--company-white);
+    }
+
+    .task-index-page .task-primary:active {
+        background: var(--company-primary-active);
+        color: var(--company-white);
+    }
+
+.task-index-page .task-secondary {
+    background: var(--surface-card);
+    border: 1px solid var(--surface-card-border);
+    color: var(--surface-text);
 }
 
-    .task-filter-button:hover {
-        border-color: #98A2B3;
-        background: #F9FAFB;
+    .task-index-page .task-secondary:hover {
+        background: var(--surface-hover);
     }
 
-    .task-filter-button:focus {
-        box-shadow: none;
-    }
-
-.task-create-button {
-    background: #095F87;
-    color: var(--bg-white);
-    text-decoration: none;
+.task-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-    .task-create-button:hover {
-        background: #05344A;
-        border-color: #E46F09;
-        color: var(--bg-white);
+    .task-kpis .stat-icon {
+        background: var(--task-accent);
     }
 
-    .task-create-button:focus {
-        box-shadow: none;
+    .task-kpis .task-total {
+        background: var(--kpi-total);
     }
 
-/* ===========================================================
-   Navigation
-=========================================================== */
-
-.task-navigation {
-    border-bottom: 1px solid #E4E7EC;
+.task-state-pipeline {
+    --task-accent: var(--status-pipeline-icon);
+    --task-tint: var(--status-pipeline-bg);
 }
 
-    .task-navigation .nav-tabs {
-        border-bottom: none;
-    }
-
-    .task-navigation .nav-link {
-        position: relative;
-        padding: .9rem 1.4rem;
-        border: none;
-        border-radius: 0;
-        background: transparent;
-        color: #667085;
-        font-size: .9rem;
-        font-weight: 600;
-        transition: color .2s ease;
-    }
-
-        .task-navigation .nav-link:hover {
-            color: #071A38;
-        }
-
-        .task-navigation .nav-link.active {
-            background: transparent;
-            color: #F58220;
-        }
-
-            .task-navigation .nav-link.active::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: -1px;
-                height: 3px;
-                background: #F58220;
-                border-radius: 3px 3px 0 0;
-            }
-
-/* ===========================================================
-   Utilities
-=========================================================== */
-
-.required {
-    color: #D92D20;
+.task-state-not-started {
+    --task-accent: var(--status-not-started-icon);
+    --task-tint: var(--status-not-started-bg);
 }
 
-.text-muted-small {
-    color: #98A2B3;
-    font-size: .8125rem;
+.task-state-in-progress {
+    --task-accent: var(--status-in-progress-icon);
+    --task-tint: var(--status-in-progress-bg);
 }
-/* ===========================================================
-   Board
-=========================================================== */
+
+.task-state-on-hold {
+    --task-accent: var(--company-oracle);
+    --task-tint: var(--company-horizon);
+}
+
+.task-state-uat {
+    --task-accent: var(--status-uat-icon);
+    --task-tint: var(--status-uat-bg);
+}
+
+.task-state-completed {
+    --task-accent: var(--status-completed-icon);
+    --task-tint: var(--status-completed-bg);
+}
+
+.task-state-cancelled {
+    --task-accent: var(--status-cancelled-icon);
+    --task-tint: var(--status-cancelled-bg);
+}
+
+.task-state-tbd {
+    --task-accent: var(--status-tbd-icon);
+    --task-tint: var(--status-tbd-bg);
+}
+
+.task-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.task-index-page .form-control, .task-index-page .form-select {
+    border-color: var(--surface-input-border);
+    color: var(--surface-text);
+    font-size: 14px;
+}
 
 .task-board {
-    width: 100%;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    max-width: 100%;
 }
-
-/* ===========================================================
-   Task Column
-=========================================================== */
 
 .task-column {
+    flex: 0 0 300px;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 300px);
-    min-height: 560px;
-    background: #F8FAFC;
-    border: 1px solid #E4E7EC;
-    border-radius: 14px;
-    overflow: hidden;
+    height: clamp(420px,58vh,760px);
+    border: 1px solid var(--surface-card-border);
+    border-top: 3px solid var(--task-accent);
+    border-radius: 12px;
+    background: var(--surface-secondary-card);
+    min-width: 0;
 }
-
-    /* ===========================================================
-   Column Colors
-=========================================================== */
-
-    .task-column.not-started {
-        border-top: 4px solid #98A2B3;
-    }
-
-    .task-column.in-progress {
-        border-top: 4px solid #2E90FA;
-    }
-
-    .task-column.completed {
-        border-top: 4px solid #12B76A;
-    }
-
-    .task-column.overdue {
-        border-top: 4px solid #F04438;
-    }
-
-/* ===========================================================
-   Column Header
-=========================================================== */
 
 .task-column-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
-    padding: 1rem 1.125rem;
-    background: #FFFFFF;
-    border-bottom: 1px solid #EAECF0;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid var(--surface-table-divider);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.task-column-title {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    margin: 0;
-    color: #071A38;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-/* ===========================================================
-   Task Counter
-=========================================================== */
+    .task-column-header i {
+        color: var(--task-accent);
+    }
 
 .task-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    height: 28px;
-    padding: 0 .5rem;
-    border-radius: 999px;
-    background: #EEF2F6;
-    color: #344054;
-    font-size: 13px;
-    font-weight: 700;
+    background: var(--task-tint);
+    border-radius: 20px;
+    padding: 3px 8px;
+    margin-left: 4px;
 }
-
-/* ===========================================================
-   Add Button
-=========================================================== */
-
-.task-column-add {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border: 1px solid #D0D5DD;
-    border-radius: .5rem;
-    background: #FFFFFF;
-    color: #667085;
-    transition: all .2s ease;
-}
-
-    .task-column-add:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
-        color: #071A38;
-    }
-
-    .task-column-add:focus {
-        box-shadow: none;
-    }
-
-/* ===========================================================
-   Column Body
-=========================================================== */
 
 .task-column-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
     display: flex;
     flex-direction: column;
-    flex: 1;
-    gap: 1rem;
-    padding: 1rem;
-    overflow-y: auto;
-    overflow-x: hidden;
+    gap: 10px;
 }
-
-    /* ===========================================================
-   Empty Column
-=========================================================== */
-
-    .task-column-body:empty::before {
-        content: "No tasks available";
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 120px;
-        border: 2px dashed #D0D5DD;
-        border-radius: .75rem;
-        color: #98A2B3;
-        font-size: 13px;
-        font-weight: 500;
-    }
-
-    /* ===========================================================
-   Scrollbar
-=========================================================== */
-
-    .task-column-body::-webkit-scrollbar {
-        width: 8px;
-    }
-
-    .task-column-body::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .task-column-body::-webkit-scrollbar-thumb {
-        background: #D0D5DD;
-        border-radius: 999px;
-    }
-
-        .task-column-body::-webkit-scrollbar-thumb:hover {
-            background: #98A2B3;
-        }
-
-    /* ===========================================================
-   Drag & Drop
-=========================================================== */
 
     .task-column-body.drag-over {
-        background: rgba(245,130,32,.05);
+        background: var(--task-tint);
+        outline: 2px dashed var(--task-accent);
+        outline-offset: -3px;
     }
-
-    .task-column-body.drag-active {
-        background: rgba(46,144,250,.05);
-    }
-
-/* ===========================================================
-   Footer
-=========================================================== */
-
-.task-board-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    padding: 1rem;
-    margin-top: 1rem;
-    border: 1px dashed #D0D5DD;
-    border-radius: .75rem;
-    background: #FCFCFD;
-    color: #667085;
-    font-size: .875rem;
-    font-weight: 500;
-    text-align: center;
-}
-
-    .task-board-footer i {
-        color: #F58220;
-    }
-/* ===========================================================
-   Task Card
-=========================================================== */
 
 .task-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1rem;
-    background: #FFFFFF;
-    border: 1px solid #E4E7EC;
-    border-radius: .75rem;
-    box-shadow: 0 2px 8px rgba(16,24,40,.04);
-    cursor: grab;
-    transition: all .2s ease;
+    flex-shrink: 0;
+    background: var(--surface-card);
+    border: 1px solid var(--surface-card-border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
 }
 
     .task-card:hover {
-        border-color: #D0D5DD;
-        box-shadow: 0 10px 24px rgba(16,24,40,.10);
-        transform: translateY(-2px);
+        border-color: var(--task-accent);
     }
 
-    .task-card:active {
-        cursor: grabbing;
-    }
-
-    .task-card.dragging {
-        opacity: .7;
-        transform: rotate(2deg);
-        box-shadow: 0 16px 32px rgba(16,24,40,.18);
-    }
-
-/* ===========================================================
-   Card Header
-=========================================================== */
-
-.task-card-header {
+.task-card-header, .task-card-footer {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: .50rem;
+    gap: 8px;
 }
 
-.task-code {
-    color: #2E90FA;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    word-break: break-word;
-}
-
-    .task-code:hover {
-        color: #1570EF;
-        text-decoration: underline;
+    .task-card-header strong {
+        color: var(--company-info);
+        font-size: 13px;
     }
-
-.task-card-menu {
+/* Task actions: match Technical Modules menu styling. */
+.task-index-page .task-menu {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    border: none;
-    border-radius: .5rem;
-    background: transparent;
-    color: #667085;
-    transition: all .2s ease;
+    background: var(--company-white);
+    border: 1px solid var(--company-iron);
+    border-radius: 8px;
+    color: var(--company-warm-gray);
+    box-shadow: none;
+    transition: background .2s ease,border-color .2s ease;
 }
 
-    .task-card-menu:hover {
-        background: #F2F4F7;
-        color: #344054;
+    .task-index-page .task-menu i {
+        font-size: 18px;
     }
 
-    .task-card-menu:focus {
-        box-shadow: none;
+    .task-index-page .task-menu:hover {
+        background: var(--company-dune);
+        border-color: var(--company-oracle);
     }
 
-/* ===========================================================
-   Title
-=========================================================== */
+    .task-index-page .task-menu:active, .task-index-page .task-menu[aria-expanded="true"] {
+        background: var(--company-horizon);
+        border-color: var(--company-oracle);
+        color: var(--company-black);
+    }
 
-.task-title {
-    color: #071A38;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.5;
-    word-break: break-word;
+.task-index-page .task-action-menu {
+    min-width: 160px;
+    padding: 5px;
+    background: var(--company-white);
+    border: 1px solid var(--company-iron);
+    border-radius: 9px;
+    box-shadow: 0 6px 18px color-mix(in srgb,var(--company-black) 12%,transparent);
 }
 
-/* ===========================================================
-   Reference
-=========================================================== */
-
-.task-reference {
-    color: #667085;
-    font-size: .8125rem;
-    line-height: 1.5;
-    word-break: break-word;
-}
-
-/* ===========================================================
-   Due Date
-=========================================================== */
-
-.task-due-date {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    color: #667085;
-    font-size: .8125rem;
-    font-weight: 500;
-}
-
-    .task-due-date i {
-        color: #98A2B3;
+    .task-index-page .task-action-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 36px;
+        padding: 8px 10px;
+        background: transparent;
+        border: 0;
+        border-radius: 5px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
     }
 
-    .task-due-date.overdue {
-        color: #D92D20;
-        font-weight: 700;
-    }
-
-        .task-due-date.overdue i {
-            color: #D92D20;
+        .task-index-page .task-action-menu .dropdown-item i {
+            width: 18px;
+            font-size: 15px;
+            text-align: center;
         }
 
-/* ===========================================================
-   Progress
-=========================================================== */
+        .task-index-page .task-action-menu .dropdown-item:hover, .task-index-page .task-action-menu .dropdown-item:focus {
+            background: var(--company-dune);
+        }
 
-.task-progress {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-}
+        .task-index-page .task-action-menu .dropdown-item:active {
+            background: var(--company-horizon);
+        }
 
-    .task-progress .progress {
-        flex: 1;
-        height: 8px;
-        background: #E4E7EC;
-        border-radius: 999px;
-        overflow: hidden;
+    .task-index-page .task-action-menu .dropdown-divider {
+        height: 1px;
+        margin: 4px 0;
+        border: 0;
+        background: var(--company-smoke);
     }
 
-    .task-progress .progress-bar {
-        background: #2E90FA;
-        transition: width .3s ease;
+    .task-index-page .task-action-menu .task-menu-delete {
+        color: var(--company-danger);
     }
 
-.progress-value {
-    color: #344054;
-    font-size: .75rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
+        .task-index-page .task-action-menu .task-menu-delete:hover, .task-index-page .task-action-menu .task-menu-delete:focus {
+            background: var(--company-danger-light);
+            color: var(--company-danger);
+        }
 
-/* ===========================================================
-   Footer
-=========================================================== */
-
-.task-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .75rem;
-    margin-top: auto;
-}
-
-/* ===========================================================
-   Assignee
-=========================================================== */
-
-.task-assignee {
-    display: flex;
-    align-items: center;
-    gap: .625rem;
-    min-width: 0;
-}
-
-    .task-assignee span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: #344054;
-        font-size: .8125rem;
-        font-weight: 600;
-    }
-
-/* ===========================================================
-   Avatar
-=========================================================== */
-
-.task-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #F58220;
-    color: #FFFFFF;
-    font-size: .75rem;
-    font-weight: 700;
-}
-
-/* ===========================================================
-   Priority Badge
-=========================================================== */
-
-.priority-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px /*14px*/ !important;
-    border-radius: 999px;
-    font-size: 13px !important;
+.task-app {
     font-weight: 600;
-    white-space: nowrap;
-    padding: 6px 14px;
     font-size: 13px;
+    margin: 6px 0;
 }
 
-    .priority-badge.low {
-        background-color: var(--background-low);
-        color: #3D3C38;
-        width: 95px;
-    }
-
-    .priority-badge.cancelled{
-        background: var(--brand-danger);
-        color: white;
-    }
-
-    .priority-badge.in-progress {
-        background: var(--background-inprogress);
-        color: var(--bg-white);
-        width: 95px;
-    }
-
-    .priority-badge.medium {
-        background: var(--background-medium);
-        color: var(--bg-white);
-        width: 95px;
-    }
-
-    .priority-badge.high {
-        background: var(--brand-warning);
-        color: var(--bg-white);
-        width: 95px
-    }
-
-    .priority-badge.critical {
-        background: var(--brand-danger);
-        color: var(--bg-white);
-        width: 95px;
-    }
-
-/* ===========================================================
-   Status Badge
-=========================================================== */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: .35rem .75rem;
-    border-radius: 999px;
-    font-size: .75rem;
-    font-weight: 700;
-    white-space: nowrap;
-    padding: 6px 14px;
-    font-size: 13px;
-}
-
-    .status-badge.completed {
-        background: var(--brand-success);
-        color: var(--bg-white);
-    }
-
-
-
-    .status-badge.notstarted {
-        background: #989790;
-        color: #FFFFFF
-    }
-
-.status-on-hold {
-    background: var(--text-muted);
-    color: white
-}
-
-
-.status-badge.inprogress {
-    background: var(--background-inprogress);
-    color: var(--bg-white);
-}
-
-.status-badge.pipeline {
-    background: var(--brand-info);
-    color: var(--bg-white);
-}
-
-.status-badge.uat{
-    background: var(--background-uat);
-    color: white;
-}
-
-    .status-badge.tbd{
-        background: var(--background-tbd);
-        color: white;
-    }
-    .status-badge.cancelled {
-        background: var(--brand-danger);
-        color: white
-    }
-/* ===========================================================
-   Placeholder
-=========================================================== */
-.task-card-placeholder {
-    height: 120px;
-    border: 2px dashed #F58220;
-    border-radius: .75rem;
-    background: rgba(245,130,32,.08);
-}
-
-/* ===========================================================
-   Responsive
-=========================================================== */
-
-/* -----------------------------------------------------------
-   Large Desktop
------------------------------------------------------------ */
-
-@media (max-width:1400px) {
-
-    .page-title {
-        font-size: 1.85rem;
-    }
-
-    .page-subtitle {
-        font-size: .9rem;
-    }
-
-    .task-column {
-        min-height: 540px;
-    }
-}
-
-/* -----------------------------------------------------------
-   Laptop
------------------------------------------------------------ */
-
-@media (max-width:1200px) {
-
-    .tasks-page {
-        gap: 1.25rem;
-    }
-
-    .page-title {
-        font-size: 1.75rem;
-    }
-
-    .page-subtitle {
-        font-size: .875rem;
-    }
-
-    .task-search-input {
-        width: 100%;
-    }
-
-    .task-column {
-        min-height: 520px;
-    }
-}
-
-/* -----------------------------------------------------------
-   Tablet
------------------------------------------------------------ */
-
-@media (max-width:992px) {
-
-    .task-toolbar {
-        justify-content: flex-start;
-    }
-
-    .task-search {
-        width: 100%;
-    }
-
-    .task-search-input {
-        width: 100%;
-    }
-
-    .task-filter-button,
-    .task-create-button {
-        flex: 1;
-    }
-
-    .page-title {
-        font-size: 1.6rem;
-    }
-
-    .task-column {
-        min-height: 500px;
-    }
-}
-
-/* -----------------------------------------------------------
-   Mobile Landscape
------------------------------------------------------------ */
-
-@media (max-width:768px) {
-
-    .tasks-page {
-        gap: 1rem;
-    }
-
-    .task-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .task-search {
-        width: 100%;
-    }
-
-    .task-search-input {
-        width: 100%;
-    }
-
-    .task-filter-button,
-    .task-create-button {
-        width: 100%;
-    }
-
-    .page-title {
-        font-size: 1.45rem;
-    }
-
-    .page-subtitle {
-        font-size: .8125rem;
-    }
-
-    .task-card {
-        padding: .875rem;
-    }
-
-    .task-column {
-        min-height: 480px;
-    }
-}
-
-/* -----------------------------------------------------------
-   Mobile Portrait
------------------------------------------------------------ */
-
-@media (max-width:576px) {
-
-    .page-title {
-        font-size: 1.3rem;
-    }
-
-    .page-subtitle {
-        font-size: .8rem;
-    }
-
-    .task-column-header {
-        padding: .875rem;
-    }
-
-    .task-column-body {
-        padding: .875rem;
-    }
-
-    .task-card {
-        padding: .75rem;
-        gap: .75rem;
-    }
-
-    .task-title {
-        font-size: .875rem;
-    }
-
-    .task-reference,
-    .task-due-date,
-    .task-assignee span {
-        font-size: .75rem;
-    }
-
-    .task-avatar {
-        width: 30px;
-        height: 30px;
-        font-size: .6875rem;
-    }
-
-    .priority-badge,
-    .status-badge {
-        font-size: .6875rem;
-        padding: .3rem .6rem;
-    }
-
-    .task-column {
-        min-height: 450px;
-    }
-}
-
-/* -----------------------------------------------------------
-   Very Small Devices
------------------------------------------------------------ */
-
-@media (max-width:360px) {
-
-    .page-title {
-        font-size: 1.15rem;
-    }
-
-    .page-subtitle {
-        display: none;
-    }
-
-    .task-column-header {
-        flex-wrap: wrap;
-        gap: .5rem;
-    }
-
-    .task-footer {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-/* =========================================================
-   Task List
-========================================================= */
-
-.task-list-card {
-    background: #FFFFFF;
-    border: 1px solid #EAECF0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
-}
-
-.task-list-header {
-    padding: 24px 28px;
-    border-bottom: 1px solid #EAECF0;
-    background: #FFFFFF;
-}
-
-.task-list-title {
-    margin: 0;
-    color: #101828;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.task-list-subtitle {
-    margin-top: 4px;
-    margin-bottom: 0;
-    color: #667085;
-    font-size: 14px;
-}
-
-/* =========================================================
-   Table
-========================================================= */
-
-.task-table {
-    margin-bottom: 0;
-}
-
-    .task-table thead th {
-        padding: 14px 16px;
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .03em;
-        color: #475467;
-        background: #F9FAFB;
-        border-bottom: 1px solid #EAECF0;
-        white-space: nowrap;
-    }
-
-    .task-table tbody td {
-        padding: 6px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #101828;
-        vertical-align: middle;
-        border-bottom: 1px solid #EAECF0;
-    }
-
-    .task-table tbody tr:hover {
-        background: #FAFBFC;
-    }
-
-.task-table-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #101828;
-}
-
-/* =========================================================
-   Status Badge
-========================================================= */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 95px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #F2F4F7;
-    color: #344054;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* =========================================================
-   Table Actions
-========================================================= */
-
-.task-action-button {
-    width: 36px;
-    height: 36px;
-    border: 1px solid #D0D5DD;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #344054;
-}
-
-    .task-action-button:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
-    }
-
-/* =========================================================
-   Task Table Footer
-========================================================= */
-
-.task-table-footer {
-    padding: 20px 28px;
-    border-top: 1px solid #EAECF0;
-    background: #FFFFFF;
-    color: #475467;
-    font-size: 14px;
-}
-
-    .task-table-footer strong {
-        color: #101828;
-    }
-
-/* =========================================================
-   Responsive
-========================================================= */
-
-@media (max-width: 991px) {
-
-    .task-list-header {
-        padding: 20px;
-    }
-
-    .task-table-footer {
-        padding: 20px;
-    }
-}
-
-
-/* =========================================================
-   Task List Wrapper
-========================================================= */
-
-.task-list {
-    width: 100%;
-}
-
-/* =========================================================
-   Task List Card
-========================================================= */
-
-.task-list-card {
-    background: #FFFFFF;
-    border: 1px solid #EAECF0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
-}
-
-/* =========================================================
-   Task List Header
-========================================================= */
-
-.task-list-header {
-    padding: 24px 28px;
-    border-bottom: 1px solid #EAECF0;
-    background: #FFFFFF;
-}
-
-.task-list-title {
-    margin: 0;
-    color: #101828;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.task-list-subtitle {
-    margin-top: 4px;
-    margin-bottom: 0;
-    color: #667085;
-    font-size: 14px;
-}
-
-/* =========================================================
-   Task Table
-========================================================= */
-
-.task-table {
-    margin-bottom: 0;
-}
-
-    .task-table thead th {
-        padding: 14px 16px;
-        color: #475467;
-        background: #F9FAFB;
-        border-bottom: 1px solid #EAECF0;
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .03em;
-        white-space: nowrap;
-    }
-
-    .task-table tbody td {
-        padding: 6px;
-        border-bottom: 1px solid #EAECF0;
-        color: #101828;
-        font-size: 14px;
-        font-weight: 600;
-        vertical-align: middle;
-    }
-
-    .task-table tbody tr:hover {
-        background: #FAFBFC;
-    }
-
-.task-table-title {
-    color: #101828;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* =========================================================
-   Status Badge
-========================================================= */
-
-
-/* =========================================================
-   Task Actions
-========================================================= */
-
-.task-action-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #D0D5DD;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #344054;
-}
-
-    .task-action-button:hover {
-        background: #F9FAFB;
-        border-color: #98A2B3;
-    }
-
-/* =========================================================
-   Task Table Footer
-========================================================= */
-
-.task-table-footer {
-    padding: 20px 28px;
-    border-top: 1px solid #EAECF0;
-    background: #FFFFFF;
-    color: #475467;
-    font-size: 14px;
-}
-
-    .task-table-footer strong {
-        color: #101828;
-        font-weight: 700;
-    }
-
-/* =========================================================
-   Task List Responsive
-========================================================= */
-
-@media (max-width: 991px) {
-
-    .task-list-header {
-        padding: 20px;
-    }
-
-    .task-table-footer {
-        padding: 20px;
-    }
-}
-
-.task-index-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 20px;
-}
-
-.task-index-title {
-    flex: 1;
-}
-
-
-.statistics-section {
-    margin: 20px 0 28px;
-}
-
-.stat-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    height: 85px;
-    padding: 22px;
-    background: #FFFFFF;
-    border: 1px solid #E4E7EC;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(15,23,42,.04);
-    transition: all .2s ease;
-}
-
-    .stat-card:hover {
-        transform: translateY(-2px);
-        border-color: #D0D5DD;
-        box-shadow: 0 10px 28px rgba(15,23,42,.08);
-    }
-
-.stat-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 24px;
-}
-
-.stat-primary {
-    background: #1E82CB;
-    color: white;
-}
-
-.stat-success {
-    background: #066605;
-    color: #E0F3DF;
-}
-
-.stat-warning {
-    background: var(--brand-info);
-    color: white;
-}
-
-.stat-danger {
-    background: var(--background-uat);
-    color: white;
-}
-
-.stat-info,
-.stat-secondary {
-    background: var(--background-inprogress);
-    color: white;
-}
-
-.stat-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-}
-
-.stat-title {
-    margin: 0;
-    color: #667085;
+.task-reference {
     font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
+    margin: 3px 0;
 }
 
-.stat-value {
-    margin-top: 8px;
-    color: #3D3C38;
-    font-size: 23px;
-    font-weight: 700;
-    line-height: 1;
+.task-description {
+    font-size: 13px;
+    margin: 10px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.task-priority, .task-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 3px 9px;
+    border: 1px solid;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.task-status {
+    background: var(--task-tint);
+    border-color: var(--task-accent);
+}
+
+.task-index-page .task-priority {
+    width: 120px;
+    height: 30px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    color: var(--company-warm-gray);
+}
+
+    .task-index-page .task-priority.priority-1 {
+        background: var(--company-danger);
+        border-color: var(--company-danger);
+        color: var(--company-white);
+    }
+
+    .task-index-page .task-priority.priority-2 {
+        background: var(--company-dawn-orange);
+        border-color: var(--company-chart-tangerine);
+    }
+
+    .task-index-page .task-priority.priority-3 {
+        background: var(--company-white);
+        border: 2px solid var(--company-chart-purple);
+        color: var(--company-warm-gray);
+    }
+
+    .task-index-page .task-priority.priority-4 {
+        background: var(--company-dune);
+        border-color: var(--company-slate);
+    }
+
+.task-empty {
+    text-align: center;
+    border: 1px dashed var(--surface-input-border);
+    border-radius: 8px;
+    padding: 20px 8px;
+    font-size: 13px;
+}
+
+.task-index-page [hidden] {
+    display: none !important;
+}
+
+.task-drawer {
+    --bs-offcanvas-width: min(var(--task-drawer-width),100vw);
+    background: var(--surface-drawer);
+    color: var(--surface-text);
+}
+
+    .task-drawer .offcanvas-header, .task-drawer-footer {
+        border-bottom: 1px solid var(--surface-table-divider);
+        padding: 20px 24px;
+    }
+
+    .task-drawer .offcanvas-title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .task-drawer .offcanvas-body {
+        padding: 24px;
+    }
+
+.task-drawer-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--surface-table-divider);
+    border-bottom: 0;
+}
+
+.task-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.task-full {
+    grid-column: 1/-1;
+}
+
+.task-form-grid label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+    .task-form-grid label span, .task-error {
+        color: var(--company-danger);
+    }
+
+.task-error {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--company-danger-light);
+    border-radius: 8px;
+}
+
+@media(max-width:600px) {
+    .task-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-column {
+        flex-basis: 280px;
+    }
+}
+
+/* Desktop push drawer: same breakpoint and clearance as Technical Modules. */
+@media (min-width:1600px) {
+    .task-index-page:has(.task-drawer:is(.show,.showing,.hiding)) {
+        width: calc(100% - var(--task-drawer-clearance));
+    }
+}
+
+@media (max-width:767.98px) {
+    .task-index-page .task-drawer {
+        --bs-offcanvas-width: 100vw;
+    }
+
+    .task-form-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+.task-card.dragging {
+    opacity: .65;
 }

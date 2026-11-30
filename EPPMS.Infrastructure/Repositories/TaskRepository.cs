@@ -6,7 +6,8 @@ using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace EPPMS.Infrastructure.Repositories
 {
@@ -18,14 +19,9 @@ namespace EPPMS.Infrastructure.Repositories
 
         #region Queries
 
-        public async Task<List<TaskDetailsDTO>> GetTasksAsync(
-            int? taskId = null,
-            int? featureId = null,
-            int? techModuleId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true)
+        public async Task<List<TaskListItemDTO>> GetTasksAsync(int? taskId = null, int? featureId = null, int? techModuleId = null, int? priorityId = null, int? statusId = null, bool isActive = true, int? appId = null, CancellationToken cancellationToken = default)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Task.Get, connection);
             command.CommandType = CommandType.StoredProcedure;
@@ -36,206 +32,218 @@ namespace EPPMS.Infrastructure.Repositories
             command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", priorityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@StatusId", statusId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@IsActive", isActive, SqlDbType.Bit));
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", appId, SqlDbType.Int));
 
-            await using SqlDataReader reader = await command.ExecuteReaderAsync();
+            await using SqlDataReader reader = await command.ExecuteReaderAsync(cancellationToken);
+            List<TaskListItemDTO> tasks = [];
 
-            List<TaskDetailsDTO> tasks = [];
-
-            while (await reader.ReadAsync())
+            while (await reader.ReadAsync(cancellationToken))
             {
-                tasks.Add(MapTask(reader));
+                tasks.Add(MapTaskListItem(reader));
             }
 
             return tasks;
         }
 
-        public async Task<TaskDetailsDTO?> GetTaskByIdAsync(int taskId)
+        public async Task<TaskDetailsDTO?> GetTaskByIdAsync(int taskId, CancellationToken cancellationToken = default)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Task.GetById, connection);
             command.CommandType = CommandType.StoredProcedure;
 
             command.Parameters.Add(DbParameterExtensions.Create("@TaskId", taskId, SqlDbType.Int));
 
-            await using SqlDataReader reader = await command.ExecuteReaderAsync();
+            await using SqlDataReader reader = await command.ExecuteReaderAsync(CommandBehavior.SingleRow, cancellationToken);
 
-            if (await reader.ReadAsync())
-            {
-                return MapTask(reader);
-            }
-
-            return null;
+            return await reader.ReadAsync(cancellationToken) ? MapTaskDetails(reader) : null;
         }
 
         #endregion
 
         #region Commands
 
-        public async Task<bool> CreateAsync(TaskCreateDTO task)
+        public async Task<bool> CreateAsync(TaskCreateDTO task, CancellationToken cancellationToken = default)
         {
-            //task.TaskId = int.Newint();
+            ArgumentNullException.ThrowIfNull(task);
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Task.Create, connection);
             command.CommandType = CommandType.StoredProcedure;
+
             AddCreateParameters(command, task);
-            return await command.ExecuteNonQueryAsync() > 0;
+
+            return await ExecuteSuccessAsync(command, cancellationToken);
         }
 
-        public async Task<bool> UpdateAsync(TaskUpdateDTO task)
+        public async Task<bool> UpdateAsync(TaskUpdateDTO task, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                await using SqlConnection connection = await CreateConnectionAsync();
-                await using SqlCommand command = new(StoredProcedureNames.Task.Update, connection);
-                command.CommandType = CommandType.StoredProcedure;
-                AddUpdateParameters(command, task);
-                return await command.ExecuteNonQueryAsync() > 0;
-            }
+            ArgumentNullException.ThrowIfNull(task);
+            cancellationToken.ThrowIfCancellationRequested();
+            await using SqlConnection connection = await CreateConnectionAsync();
+            await using SqlCommand command = new(StoredProcedureNames.Task.Update, connection);
+            command.CommandType = CommandType.StoredProcedure;
 
-            catch (Exception ex)
-            {
-                return false;
-            }
-           
+            AddUpdateParameters(command, task);
+
+            return await ExecuteSuccessAsync(command, cancellationToken);
         }
 
-        public async Task<bool> DeleteAsync(int taskId, string updatedBy)
+        public async Task<bool> DeleteAsync(int taskId, string updatedBy, CancellationToken cancellationToken = default)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Task.Delete, connection);
             command.CommandType = CommandType.StoredProcedure;
 
             command.Parameters.Add(DbParameterExtensions.Create("@TaskId", taskId, SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", updatedBy, SqlDbType.NVarChar));
+            AddStringParameter(command, "@UpdatedBy", updatedBy, 32);
 
-            return await command.ExecuteNonQueryAsync() > 0;
+            return await ExecuteSuccessAsync(command, cancellationToken);
         }
 
-
-        public async Task<bool> UpdateDetailsAsync(TaskUpdateDetailsDTO task)
+        public async Task<bool> UpdateDetailsAsync(TaskUpdateDetailsDTO task, CancellationToken cancellationToken = default)
         {
+            ArgumentNullException.ThrowIfNull(task);
+            cancellationToken.ThrowIfCancellationRequested();
             await using SqlConnection connection = await CreateConnectionAsync();
             await using SqlCommand command = new(StoredProcedureNames.Task.UpdateDetails, connection);
             command.CommandType = CommandType.StoredProcedure;
+
             AddUpdateDetailsParameters(command, task);
-            return await command.ExecuteNonQueryAsync() > 0;
+
+            return await ExecuteSuccessAsync(command, cancellationToken);
         }
+
         #endregion
 
         #region Parameter Configuration
+
         private static void AddCreateParameters(SqlCommand command, TaskCreateDTO task)
         {
-            //command.Parameters.Add(DbParameterExtensions.Create("@TaskId", task.TaskId, SqlDbType.UniqueIdentifier));
             command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", task.FeatureId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", task.TechModuleId, SqlDbType.Int));
-            //command.Parameters.Add(DbParameterExtensions.Create("@BugId", task.BugId, SqlDbType.UniqueIdentifier));
-            command.Parameters.Add(DbParameterExtensions.Create("@Title", task.Title, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description", task.Description, SqlDbType.NVarChar));
+            AddStringParameter(command, "@Title", task.Title, 250);
+            AddStringParameter(command, "@Description", task.Description, -1);
             command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", task.PriorityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@StatusId", task.StatusId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate", task.EstimatedStartDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", task.EstimatedEndDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@ActualEndDate", task.ActualEndDate, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@LatestUpdate", task.LatestUpdate, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Notes", task.Notes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@CreatedBy", task.CreatedBy, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@AssignTo", task.AssignTo, SqlDbType.NVarChar));
+            AddStringParameter(command, "@Notes", task.Notes, -1);
+            AddStringParameter(command, "@CreatedBy", task.CreatedBy, 32);
             command.Parameters.Add(DbParameterExtensions.Create("@AppId", task.AppId, SqlDbType.Int));
         }
+
         private static void AddUpdateParameters(SqlCommand command, TaskUpdateDTO task)
         {
             command.Parameters.Add(DbParameterExtensions.Create("@TaskId", task.TaskId, SqlDbType.Int));
-            //command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", task.FeatureId, SqlDbType.UniqueIdentifier));
-            //command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", task.TechModuleId, SqlDbType.UniqueIdentifier));
-            //command.Parameters.Add(DbParameterExtensions.Create("@Title", task.Title, SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@Description", task.Description, SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", task.PriorityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@StatusId", task.StatusId, SqlDbType.Int));
-            //command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate", task.EstimatedStartDate, SqlDbType.Date));
-            //command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", task.EstimatedEndDate, SqlDbType.Date));
-            //command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
-            //command.Parameters.Add(DbParameterExtensions.Create("@ActualEndDate", task.ActualEndDate, SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@LatestUpdate", task.LatestUpdate, SqlDbType.NVarChar));
-            //command.Parameters.Add(DbParameterExtensions.Create("@Notes", task.Notes, SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy", task.UpdatedBy, SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
+            command.Parameters.Add(DbParameterExtensions.Create("@ActualEndDate", task.ActualEndDate, SqlDbType.Date));
+            AddStringParameter(command, "@UpdatedBy", task.UpdatedBy, 32);
         }
 
         private static void AddUpdateDetailsParameters(SqlCommand command, TaskUpdateDetailsDTO task)
         {
-            command.Parameters.Add(DbParameterExtensions.Create("@TaskId",int.Parse(task.TaskId),SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@FeatureId",string.IsNullOrEmpty(task.FeatureId) ? null : int.Parse(task.FeatureId),SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", string.IsNullOrEmpty(task.TechModuleId) ? null : int.Parse(task.TechModuleId),SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@Title",task.Title,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Description",task.Description,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId",task.PriorityId,SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@StatusId",task.StatusId,SqlDbType.Int));
-            command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate",string.IsNullOrWhiteSpace(task.EstimatedStartDate) ? null : DateTime.Parse(task.EstimatedStartDate), SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", string.IsNullOrWhiteSpace(task.EstimatedEndDate) ? null : DateTime.Parse(task.EstimatedEndDate),SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate",string.IsNullOrWhiteSpace(task.ActualStartDate) ? null : DateTime.Parse(task.ActualStartDate),SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@ActualEndDate",string.IsNullOrWhiteSpace(task.ActualEndDate) ? null : DateTime.Parse(task.ActualEndDate),SqlDbType.Date));
-            command.Parameters.Add(DbParameterExtensions.Create("@LatestUpdate",task.LatestUpdate,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@Notes",task.Notes,SqlDbType.NVarChar));
-            command.Parameters.Add(DbParameterExtensions.Create("@UpdatedBy",task.UpdatedBy,SqlDbType.NVarChar));
+            command.Parameters.Add(DbParameterExtensions.Create("@TaskId", task.TaskId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@FeatureId", task.FeatureId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@TechModuleId", task.TechModuleId, SqlDbType.Int));
+            AddStringParameter(command, "@Title", task.Title, 250);
+            AddStringParameter(command, "@Description", task.Description, -1);
+            command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", task.PriorityId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@StatusId", task.StatusId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate", task.EstimatedStartDate, SqlDbType.Date));
+            command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", task.EstimatedEndDate, SqlDbType.Date));
+            command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
+            command.Parameters.Add(DbParameterExtensions.Create("@ActualEndDate", task.ActualEndDate, SqlDbType.Date));
+            AddStringParameter(command, "@Notes", task.Notes, -1);
+            AddStringParameter(command, "@UpdatedBy", task.UpdatedBy, 32);
+            command.Parameters.Add(DbParameterExtensions.Create("@AppId", task.AppId, SqlDbType.Int));
         }
+
+        private static void AddStringParameter(SqlCommand command, string name, string? value, int size)
+        {
+            if (size > 0 && value is not null && value.Length > size)
+                throw new ArgumentException($"{name} cannot exceed {size} characters.", name);
+
+            SqlParameter parameter = command.Parameters.Add(name, SqlDbType.NVarChar, size);
+            parameter.Value = (object?)value ?? DBNull.Value;
+        }
+
         #endregion
 
         #region Mapping
-        private static TaskDetailsDTO MapTask(SqlDataReader reader)
+
+        private static TaskListItemDTO MapTaskListItem(SqlDataReader reader)
         {
-            //int descriptionOrdinal = reader.GetOrdinal("Description");
-            //int estimatedStartDateOrdinal = reader.GetOrdinal("EstimatedStartDate");
-            //int estimatedEndDateOrdinal = reader.GetOrdinal("EstimatedEndDate");
-            //int actualStartDateOrdinal = reader.GetOrdinal("ActualStartDate");
-            //int actualEndDateOrdinal = reader.GetOrdinal("ActualEndDate");
-            //int latestUpdateOrdinal = reader.GetOrdinal("LatestUpdate");
-            //int notesOrdinal = reader.GetOrdinal("Notes");
-            //int updatedByOrdinal = reader.GetOrdinal("UpdatedBy");
-            //int updatedDateTimeOrdinal = reader.GetOrdinal("UpdatedDateTime");
-
-            return new TaskDetailsDTO
+            return new TaskListItemDTO
             {
-                TaskId = reader.GetString(reader.GetOrdinal("TaskId")),
-
-                FeatureId = reader.GetString(reader.GetOrdinal("FeatureId")),
-                FeatureTitle = reader.GetString(reader.GetOrdinal("FeatureTitle")),
-
-                TechModuleId = reader.GetString(reader.GetOrdinal("TechModuleId")),
-                TechModule = reader.GetString(reader.GetOrdinal("TechModule")),
-
-                BugId = reader.GetString(reader.GetOrdinal("BugId")),
-                BugTitle = reader.GetString(reader.GetOrdinal("BugTitle")),
-
-                Title = reader.GetString(reader.GetOrdinal("Title")),
-                Description = reader.GetString(reader.GetOrdinal("Description")),
-
+                TaskId = ReadString(reader, "TaskId"),
+                FeatureId = ReadString(reader, "FeatureId"),
+                FeatureTitle = ReadString(reader, "FeatureTitle"),
+                TechModuleId = ReadString(reader, "TechModuleId"),
+                TechModule = ReadString(reader, "TechModule"),
+                AppId = ReadString(reader, "AppId"),
+                Application = ReadString(reader, "Application"),
+                Title = ReadString(reader, "Title"),
+                Description = ReadString(reader, "Description"),
+                Source = ReadString(reader, "Source"),
                 PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
-                Priority = reader.GetString(reader.GetOrdinal("Priority")),
-
+                Priority = ReadString(reader, "Priority"),
                 StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
-                Status = reader.GetString(reader.GetOrdinal("Status")),
-
-                EstimatedStartDate = reader.GetString(reader.GetOrdinal("EstimatedStartDate")),
-                EstimatedEndDate = reader.GetString(reader.GetOrdinal("EstimatedEndDate")),
-
-                ActualStartDate = reader.GetString(reader.GetOrdinal("ActualStartDate")),
-                ActualEndDate = reader.GetString(reader.GetOrdinal("ActualEndDate")),
-
-                LatestUpdate = reader.GetString(reader.GetOrdinal("LatestUpdate")),
-                Notes = reader.GetString(reader.GetOrdinal("Notes")),
-
-                CreatedBy = reader.GetString(reader.GetOrdinal("CreatedBy")),
-                CreatedDateTime = reader.GetString(reader.GetOrdinal("CreatedDateTime")),
-
-                UpdatedBy = reader.GetString(reader.GetOrdinal("UpdatedBy")),
-                UpdatedDateTime = reader.GetString(reader.GetOrdinal("UpdatedDateTime")),
-                IsActive = reader.GetString(reader.GetOrdinal("IsActive")),
-                AssignTo = reader.GetString(reader.GetOrdinal("AssignTo")),
-                AppId = reader.GetString(reader.GetOrdinal("AppId")),
-                Application = reader.GetString(reader.GetOrdinal("Application")),
+                Status = ReadString(reader, "Status"),
+                ActualStartDate = ReadString(reader, "ActualStartDate"),
+                ActualEndDate = ReadString(reader, "ActualEndDate")
             };
         }
+
+        private static TaskDetailsDTO MapTaskDetails(SqlDataReader reader)
+        {
+            return new TaskDetailsDTO
+            {
+                TaskId = ReadString(reader, "TaskId"),
+                FeatureId = ReadString(reader, "FeatureId"),
+                FeatureTitle = ReadString(reader, "FeatureTitle"),
+                TechModuleId = ReadString(reader, "TechModuleId"),
+                TechModule = ReadString(reader, "TechModule"),
+                AppId = ReadString(reader, "AppId"),
+                Application = ReadString(reader, "Application"),
+                Title = ReadString(reader, "Title"),
+                Description = ReadString(reader, "Description"),
+                PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
+                Priority = ReadString(reader, "Priority"),
+                StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
+                Status = ReadString(reader, "Status"),
+                EstimatedStartDate = ReadString(reader, "EstimatedStartDate"),
+                EstimatedEndDate = ReadString(reader, "EstimatedEndDate"),
+                ActualStartDate = ReadString(reader, "ActualStartDate"),
+                ActualEndDate = ReadString(reader, "ActualEndDate"),
+                Notes = ReadString(reader, "Notes")
+            };
+        }
+
+        private static string ReadString(SqlDataReader reader, string columnName)
+        {
+            int ordinal = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(ordinal) ? string.Empty : reader.GetString(ordinal);
+        }
+
         #endregion
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+
+        #region Helpers
+
+        private static async Task<bool> ExecuteSuccessAsync(SqlCommand command, CancellationToken cancellationToken)
+        {
+            object? result = await command.ExecuteScalarAsync(cancellationToken);
+
+            if (result is bool success)
+                return success;
+
+            throw new InvalidOperationException($"Stored procedure '{command.CommandText}' returned an invalid success response.");
+        }
+
+        #endregion
     }
 }

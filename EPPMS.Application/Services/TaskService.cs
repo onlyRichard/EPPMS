@@ -2,6 +2,10 @@
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Application.Interfaces.Services;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace EPPMS.Application.Services
 {
@@ -17,48 +21,52 @@ namespace EPPMS.Application.Services
 
         public TaskService(ITaskRepository taskRepository)
         {
-            _taskRepository = taskRepository;
+            _taskRepository = taskRepository ?? throw new ArgumentNullException(nameof(taskRepository));
         }
 
         #endregion
 
         #region Queries
-        public async Task<List<TaskDetailsDTO>> GetTasksAsync(int? taskId = null,int? featureId = null,int? techModuleId = null,int? priorityId = null,int? statusId = null,bool isActive = true)
+
+        public Task<List<TaskListItemDTO>> GetTasksAsync(int? taskId = null, int? featureId = null, int? techModuleId = null, int? priorityId = null, int? statusId = null, bool isActive = true, int? appId = null, CancellationToken cancellationToken = default)
         {
-            return await _taskRepository.GetTasksAsync(taskId,featureId,techModuleId,priorityId,statusId,isActive);
+            return _taskRepository.GetTasksAsync(taskId, featureId, techModuleId, priorityId, statusId, isActive, appId, cancellationToken);
         }
 
-        public async Task<TaskDetailsDTO> GetTaskDetailsAsync(int taskId)
+        public async Task<TaskDetailsDTO> GetTaskDetailsAsync(int taskId, CancellationToken cancellationToken = default)
         {
-            var task = await _taskRepository.GetTaskByIdAsync(taskId);
+            TaskDetailsDTO? task = await _taskRepository.GetTaskByIdAsync(taskId, cancellationToken);
 
-            if (task is null)
-            {
-                throw new NotFoundException($"Task '{taskId}' was not found.");
-            }
-
-            return task;
+            return task ?? throw new NotFoundException($"Task '{taskId}' was not found.");
         }
+
         #endregion
 
         #region Commands
-        public async Task<bool> CreateTaskAsync(TaskCreateDTO task)
+
+        public Task<bool> CreateTaskAsync(TaskCreateDTO task, CancellationToken cancellationToken = default)
         {
-            return await _taskRepository.CreateAsync(task);
-        }
-        public async Task<bool> UpdateTaskAsync(TaskUpdateDTO task)
-        {
-            return await _taskRepository.UpdateAsync(task);
-        }
-        public async Task<bool> DeleteTaskAsync(int taskId, string updatedBy)
-        {
-            return await _taskRepository.DeleteAsync(taskId, updatedBy);
+            ArgumentNullException.ThrowIfNull(task);
+            return _taskRepository.CreateAsync(task, cancellationToken);
         }
 
-        public async Task<bool> UpdateDetailsTaskAsync(TaskUpdateDetailsDTO task)
+        public Task<bool> UpdateTaskAsync(TaskUpdateDTO task, CancellationToken cancellationToken = default)
         {
-            return await _taskRepository.UpdateDetailsAsync(task);
+            ArgumentNullException.ThrowIfNull(task);
+            return _taskRepository.UpdateAsync(task, cancellationToken);
         }
+
+        public Task<bool> UpdateDetailsTaskAsync(TaskUpdateDetailsDTO task, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(task);
+            return _taskRepository.UpdateDetailsAsync(task, cancellationToken);
+        }
+
+        public Task<bool> DeleteTaskAsync(int taskId, string updatedBy, CancellationToken cancellationToken = default)
+        {
+            return _taskRepository.DeleteAsync(taskId, updatedBy, cancellationToken);
+        }
+
         #endregion
     }
 }

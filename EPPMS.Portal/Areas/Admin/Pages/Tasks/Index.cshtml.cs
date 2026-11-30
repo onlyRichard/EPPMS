@@ -1,4 +1,5 @@
 using EPPMS.Application.DTOs.Task;
+using EPPMS.Application.DTOs.Lookup;
 using EPPMS.Application.Interfaces.Services;
 using EPPMS.Application.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,88 +7,68 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.Tasks
 {
-    public class IndexModel : PageModel
+    public class IndexModel(ITaskService taskService, ILookupService lookupService, ICurrentUserService currentUserService, ILogger<IndexModel> logger) : PageModel
     {
-        private readonly ITaskService _taskService;
-        private readonly ICurrentUserService _currentUserService;
-        private readonly ILogger<IndexModel> _logger;
-
-        public IndexModel(ITaskService taskService, ILogger<IndexModel> logger, ICurrentUserService currentUserService  )
-        {
-            ArgumentNullException.ThrowIfNull(taskService);
-            ArgumentNullException.ThrowIfNull(logger);
-
-            _taskService = taskService;
-            _logger = logger;
-            _currentUserService = currentUserService;
-        }
-
-        public List<TaskDetailsDTO> Tasks { get; private set; } = [];
-        public List<TaskListItemDTO> TaskList { get; private set; } = [];
+        public List<TaskListItemDTO> Tasks { get; private set; } = [];
+        public IReadOnlyList<LookupResponseDTO> Priorities { get; private set; } = [];
+        public IReadOnlyList<LookupResponseDTO> Statuses { get; private set; } = [];
+        public IReadOnlyList<ModulesLookupResponseDTO> Applications { get; private set; } = [];
 
         public async Task OnGetAsync(CancellationToken cancellationToken)
         {
-            try
-            {
-                Tasks = await _taskService.GetTasksAsync();
-
-                TaskList = Tasks.Select(task => new TaskListItemDTO
-                {
-                     TaskId = task.TaskId,
-                     FeatureId = task.FeatureId,
-                     TechnicalId = task.TechModuleId,
-                     Application = task.Application,
-                     Title = task.Title,
-                     Description = task.Description,
-                     Priority = task.Priority,
-                     Status = task.Status,
-                     Source = task switch
-                     {
-                         _ when !string.IsNullOrWhiteSpace(task.FeatureId) => "Feature",
-                         _ when !string.IsNullOrWhiteSpace(task.TechModuleId) => "Technical Module",
-                         _ when !string.IsNullOrWhiteSpace(task.BugId) => "Bug",
-                         _ => "Unknown"
-                      }
-                }).ToList();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Failed to load tasks.");
-                TempData["Error"] = ex.Message;
-                Tasks = [];
-            }
+            Tasks = await taskService.GetTasksAsync();
+            Priorities = await lookupService.GetPrioritiesAsync(cancellationToken);
+            Statuses = await lookupService.GetStatusesAsync(cancellationToken);
+            Applications = await lookupService.GetApplicationAsync(cancellationToken);
         }
 
-        public async Task<IActionResult> OnPostUpdateStatusAsync(TaskUpdateDTO request, CancellationToken cancellationToken)
+        public async Task<IActionResult> OnGetDetailsAsync(int taskId)
         {
-            try
-            {
-                request.UpdatedBy = _currentUserService.MSID;
-                request.LatestUpdate = _currentUserService.MSID;    
-                await _taskService.UpdateTaskAsync(request);
-                TempData["Success"] = "Task updated successfully";
-                return RedirectToPage("./Index");
-            }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "Task update failed";
-                return RedirectToPage("./Index");
-            }
+            try { return new JsonResult(await taskService.GetTaskDetailsAsync(taskId)); }
+            catch (Exception ex) { logger.LogError(ex, "Task details failed."); return StatusCode(404, new { message = "Unable to load task." }); }
         }
 
-        public async Task<IActionResult> OnPostDeleteAsync(int taskid)
+        public async Task<JsonResult> OnGetFeaturesAsync(int appId, CancellationToken cancellationToken) => new(await lookupService.GetFeatureAsync(appId, cancellationToken));
+        public async Task<JsonResult> OnGetTechnicalModulesAsync(int appId, CancellationToken cancellationToken) => new(await lookupService.GetTechnicalModuleAsync(appId, cancellationToken));
+
+        public async Task<IActionResult> OnPostCreateAsync(TaskCreateDTO request)
         {
+            ModelState.Remove("request.CreatedBy");
+            ModelState.Remove("CreatedBy");
+            request.CreatedBy = currentUserService.MSID;
+            return await ExecuteAsync(() => taskService.CreateTaskAsync(request));
+        }
+
+        public async Task<IActionResult> OnPostUpdateAsync(TaskUpdateDetailsDTO request)
+        {
+            ModelState.Remove("request.UpdatedBy");
+            ModelState.Remove("UpdatedBy");
+            request.UpdatedBy = currentUserService.MSID;
+            return await ExecuteAsync(() => taskService.UpdateDetailsTaskAsync(request));
+        }
+
+        public async Task<IActionResult> OnPostUpdateStatusAsync(TaskUpdateDTO request)
+        {
+            ModelState.Remove("request.UpdatedBy");
+            ModelState.Remove("UpdatedBy");
+            request.UpdatedBy = currentUserService.MSID;
+            return await ExecuteAsync(() => taskService.UpdateTaskAsync(request));
+        }
+
+        public async Task<IActionResult> OnPostDeleteAsync(int taskId) => await ExecuteAsync(() => taskService.DeleteTaskAsync(taskId, currentUserService.MSID));
+
+        private async Task<IActionResult> ExecuteAsync(Func<Task<bool>> operation)
+        {
+            if (!ModelState.IsValid) return BadRequest(new { message = "Please check the submitted fields." });
             try
             {
-                await _taskService.DeleteTaskAsync(taskid, _currentUserService.MSID);
-                TempData["Success"] = "Task deleted successfully.";
-                return RedirectToPage();
+                if (!await operation()) return BadRequest(new { message = "The operation was not completed." });
+                return new JsonResult(new { success = true });
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to delete task.");
-                TempData["Error"] = "Failed to delete task.";
-                return RedirectToPage();
+                logger.LogError(ex, "Task operation failed.");
+                return BadRequest(new { message = "Unable to save the change. Check the relationship, required dates and task status." });
             }
         }
     }
