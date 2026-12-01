@@ -1,0 +1,94 @@
+﻿@page
+@model EPPMS.Portal.Areas.Home.Pages.IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = null;
+    ViewData["Title"] = "Voyager TracksApp";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" href="~/images/logoonlyvoyager.png" />
+    <link rel="stylesheet" href="~/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/home/home-index.css" asp-append-version="true" />
+</head>
+<body class="home-page">
+    <main class="home-main">
+        <section class="home-hero" aria-labelledby="hero-title">            
+            <div class="hero-copy">
+                <a class="hero-brand" asp-area="Home" asp-page="/Index" aria-label="Voyager TracksApp home">
+                    <img src="~/images/voyager-header-logo.png" asp-append-version="true" alt="Voyager TracksApp" />
+                </a>
+                <span class="home-eyebrow">Product &amp; Engineering Operations</span>
+                <h1 id="hero-title">Plan. Build. <span>Deliver.</span></h1>
+                <p>Connect your product portfolio, engineering initiatives, agile workflows, and software quality in one enterprise workspace.</p>
+                <a class="home-launch" asp-area="Admin" asp-page="/Dashboard/Index">Launch Workspace <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="hero-board" aria-label="Illustrative engineering delivery board">
+                <div class="preview-heading"><i class="bi bi-kanban" aria-hidden="true"></i><strong>Engineering Delivery Board</strong><span>Preview</span></div>
+                <div class="hero-lanes">
+                    <div class="hero-lane lane-pipeline">
+                        <h3>Pipeline</h3>
+                        <div class="work-card"><i class="bi bi-layers" aria-hidden="true"></i><strong>API Integration</strong><small>Feature</small></div>
+                        <div class="work-card"><i class="bi bi-box" aria-hidden="true"></i><strong>Cloud Migration</strong><small>Technical</small></div>
+                    </div>
+                    <div class="hero-lane lane-progress">
+                        <h3>In Progress</h3>
+                        <div class="work-card"><i class="bi bi-list-check" aria-hidden="true"></i><strong>Authentication</strong><small>Task</small></div>
+                        <div class="work-card"><i class="bi bi-bug" aria-hidden="true"></i><strong>API Timeout</strong><small>Bug</small></div>
+                    </div>
+                    <div class="hero-lane lane-completed">
+                        <h3>Completed</h3>
+                        <div class="work-card"><i class="bi bi-database" aria-hidden="true"></i><strong>Database Update</strong><small>Technical</small></div>
+                        <div class="work-card"><i class="bi bi-layers" aria-hidden="true"></i><strong>UI Enhancement</strong><small>Feature</small></div>
+                    </div>
+                </div>
+                <div class="preview-caption">Agile delivery <span>·</span> Illustrative workflow</div>
+            </div>
+        </section>
+        <section class="home-capabilities" aria-labelledby="capabilities-title">
+            <div class="capabilities-heading"><div><span class="home-eyebrow">Connected capabilities</span><h2 id="capabilities-title">Everything moves together.</h2></div><span>End-to-end product delivery</span></div>
+            <div class="capability-grid">
+                <a class="capability-card capability-applications" asp-area="Admin" asp-page="/Applications/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-grid" aria-hidden="true"></i></span><h3>Applications</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="application-preview sample-preview"><div><span>Application portfolio</span><span class="health-dot healthy" aria-label="Healthy"></span></div><div><span>Cloud services</span><span class="health-dot warning" aria-label="Warning"></span></div><div><span>Enterprise APIs</span><span class="health-dot pipeline" aria-label="Pipeline"></span></div></div>
+                    <p>Portfolio governance &amp; application health.</p>
+                </a>
+                <a class="capability-card capability-features" asp-area="Admin" asp-page="/Features/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><h3>Features &amp; Epics</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="epic-preview sample-preview"><div class="epic-parent">Product Epic</div><div class="epic-connector"></div><div class="epic-children"><span>Feature 1</span><span>Feature 2</span><span>Feature 3</span></div></div>
+                    <p>Product strategy &amp; development initiatives.</p>
+                </a>
+                <a class="capability-card capability-technical" asp-area="Admin" asp-page="/TechnicalModule/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-box" aria-hidden="true"></i></span><h3>Technical Modules</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="technical-preview sample-preview"><div><span>Architecture</span><span class="progress-track"><span class="progress-architecture"></span></span></div><div><span>Development</span><span class="progress-track"><span class="progress-development"></span></span></div><div><span>Integration</span><span class="progress-track"><span class="progress-integration"></span></span></div></div>
+                    <p>Architecture &amp; engineering deliverables.</p>
+                </a>
+                <a class="capability-card capability-tasks" asp-area="Admin" asp-page="/Tasks/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-list-check" aria-hidden="true"></i></span><h3>Tasks</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="task-preview sample-preview"><div><i class="bi bi-square" aria-hidden="true"></i><span>API development</span><small class="priority-high">High</small></div><div><i class="bi bi-square" aria-hidden="true"></i><span>Database review</span><small class="priority-medium">Medium</small></div><div><i class="bi bi-check-square" aria-hidden="true"></i><span>Code validation</span><small class="priority-done">Done</small></div></div>
+                    <p>Work ownership, priorities &amp; execution.</p>
+                </a>
+                <a class="capability-card capability-kanban" asp-area="Admin" asp-page="/Tasks/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-kanban" aria-hidden="true"></i></span><h3>Kanban</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="mini-kanban sample-preview"><div class="mini-lane lane-todo"><strong>To do</strong><span></span><span></span></div><div class="mini-lane lane-progress"><strong>Doing</strong><span></span><span></span></div><div class="mini-lane lane-completed"><strong>Done</strong><span></span><span></span></div></div>
+                    <p>Agile workflow &amp; delivery visualization.</p>
+                </a>
+                <a class="capability-card capability-bugs" asp-area="Admin" asp-page="/Bug/Index">
+                    <div class="capability-title"><span class="capability-icon"><i class="bi bi-bug" aria-hidden="true"></i></span><h3>Bugs &amp; Issues</h3><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+                    <div class="bug-preview sample-preview"><div><i class="bi bi-file-earmark-exclamation" aria-hidden="true"></i><span>Report</span></div><div><i class="bi bi-search" aria-hidden="true"></i><span>Investigate</span></div><div><i class="bi bi-wrench" aria-hidden="true"></i><span>Resolve</span></div><div><i class="bi bi-shield-check" aria-hidden="true"></i><span>Validate</span></div></div>
+                    <p>Software quality &amp; defect resolution.</p>
+                </a>
+            </div>
+        </section>
+        <section class="home-lifecycle" aria-label="Product delivery lifecycle">
+            <ol><li>Portfolio</li><li>Plan</li><li>Engineer</li><li>Execute</li><li>Quality</li><li>Deliver</li></ol>
+        </section>
+    </main>
+    <footer class="home-footer"><span>&copy; @DateTime.Now.Year Voyager TracksApp</span><span>Illustrative previews · Enterprise Internal Use</span></footer>
+    <script src="~/js/home/home-index.js" asp-append-version="true" defer></script>
+</body>
+</html>

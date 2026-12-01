@@ -533,7 +533,7 @@ $(function () {
         $("#drawerTitle").text(create ? "Add Technical Module" : view ? "View Technical Module" : "Update Technical Module");
         $("#drawerSubtitle").text(create ? "Register a new technical module." : view ? "View technical module information." : "Update technical module information.");
         $("#drawerIcon").attr("class", create ? "bi bi-plus-lg" : view ? "bi bi-eye" : "bi bi-pencil-square");
-        $("#drawerSubmitLabel").text(create ? "Save Technical Module" : "Update Technical Module");
+        $("#drawerSubmitLabel").text(create ? "Save" : "Update");
         $saveButton.find("i").attr("class", create ? "bi bi-floppy" : "bi bi-check-lg");
         $saveButton.prop({ hidden: view, disabled: view });
         $("#btnCloseTechnicalModule").text(view ? "Close" : "Cancel");
@@ -695,9 +695,7 @@ $(function () {
             );
         } else {
             $("#drawerSubmitLabel").text(
-                drawerMode === "create"
-                    ? "Save Technical Module"
-                    : "Update Technical Module"
+                drawerMode === "create" ? "Save" : "Update "
             );
         }
     }

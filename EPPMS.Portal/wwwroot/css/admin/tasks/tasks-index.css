@@ -632,3 +632,38 @@
     width: min(720px, 55vw);
     max-width: 55vw;
 }
+
+/* RESPONSIVE DRAWER FOOTER BUTTONS */
+#taskDrawer .task-drawer-footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+    #taskDrawer .task-drawer-footer #closeTask {
+        flex: 0 1 100px !important;
+        width: 100px !important;
+    }
+
+    #taskDrawer .task-drawer-footer #saveTask {
+        flex: 0 1 190px !important;
+        width: 190px !important;
+    }
+
+    #taskDrawer .task-drawer-footer #closeTask,
+    #taskDrawer .task-drawer-footer #saveTask {
+        min-width: 0 !important;
+        max-width: 100%;
+        min-height: 42px;
+        padding: 10px 16px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    #taskDrawer .task-drawer-footer [hidden] {
+        display: none !important;
+    }

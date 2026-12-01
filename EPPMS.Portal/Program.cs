@@ -1,4 +1,3 @@
-
 using EPPMS.Application.DependencyInjection;
 using EPPMS.Infrastructure.DependencyInjection;
 using EPPMS.Portal.Middleware;
@@ -23,7 +22,15 @@ builder.Services
 
 var app = builder.Build();
 
-app.UseMiddleware<ExceptionHandlingMiddleware>();
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseMiddleware<ExceptionHandlingMiddleware>();
+}
+
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseStatusCodePagesWithReExecute("/Error", "?statusCode={0}");
@@ -31,8 +38,7 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-app.MapGet("/", () => Results.Redirect("/Admin/Dashboard"))
-    .AllowAnonymous();
+app.MapGet("/", () => Results.Redirect("/Home")).AllowAnonymous();
 
 app.MapRazorPages()
     .WithStaticAssets()

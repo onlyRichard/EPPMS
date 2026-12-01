@@ -1204,3 +1204,38 @@
     width: min(720px, 55vw);
     max-width: 55vw;
 }
+
+/* RESPONSIVE DRAWER FOOTER BUTTONS */
+.technicalmodule-page .technicalmodule-drawer-footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+    .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-cancel-button {
+        flex: 0 1 100px !important;
+        width: 100px !important;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-save-button {
+        flex: 0 1 190px !important;
+        width: 190px !important;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-cancel-button,
+    .technicalmodule-page .technicalmodule-drawer-footer .technicalmodule-save-button {
+        min-width: 0 !important;
+        max-width: 100%;
+        min-height: 42px;
+        padding: 10px 16px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .technicalmodule-page .technicalmodule-drawer-footer [hidden] {
+        display: none !important;
+    }

@@ -80,7 +80,7 @@
         $("#TaskId").prop("disabled", nextMode === "create");
         $("#taskIdField").prop("hidden", nextMode === "create");
         $("#taskError").prop("hidden", true);
-        $("#saveTask").prop({ hidden: nextMode === "view", disabled: false }).text(nextMode === "create" ? "Save" : "Update");
+        $("#saveTask").prop({ hidden: nextMode === "view", disabled: false }).text(nextMode === "create" ? "Save Task" : "Update Task");
         $("#drawerTitle").text(nextMode === "create" ? "Add Task" : nextMode === "view" ? "View Task" : "Update Task");
         $("#taskDrawerIcon").attr("class", nextMode === "create" ? "bi bi-plus-lg" : nextMode === "view" ? "bi bi-eye" : "bi bi-pencil-square");
         $("#taskDrawerSubtitle").text(nextMode === "create" ? "Create a new task." : nextMode === "view" ? "View task information." : "Update task information.");
