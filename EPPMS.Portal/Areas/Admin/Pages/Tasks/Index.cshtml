@@ -1,111 +1,421 @@
 ﻿@page
 @model EPPMS.Portal.Areas.Admin.Pages.Tasks.IndexModel
+
 @{
     ViewData["Title"] = "Tasks";
-    (int Id, string Name, string Key, string Icon)[] columns = new[] { (Id: 6, Name: "Pipeline", Key: "pipeline", Icon: "hourglass-split"), (1, "Not Started", "not-started", "circle"), (2, "In Progress", "in-progress", "play-circle"), (3, "On Hold", "on-hold", "pause-circle"), (7, "UAT", "uat", "clipboard-check"), (5, "Completed", "completed", "check-circle"), (4, "Cancelled", "cancelled", "x-circle"), (8, "TBD", "tbd", "question-circle") };
 }
+
 @section Styles {
     <link href="~/css/admin/tasks/tasks-index.css" rel="stylesheet" asp-append-version="true" />
 }
+
 <div class="task-index-page">
-    <header class="task-heading"><div><h1>Tasks</h1><p>Track and manage tasks linked to features and technical modules.</p></div><button type="button" class="btn task-primary" data-add="0"><i class="bi bi-plus-lg"></i> New Task</button></header>
+    <!-- Page Header -->
+    <header class="task-heading">
+        <div>
+            <h1>Tasks</h1>
+            <p>Track and manage tasks linked to features and technical modules.</p>
+        </div>
+        <button type="button" class="btn task-primary" data-add="0">
+            <i class="bi bi-plus-lg"></i> New Task
+        </button>
+    </header>
+
+    <!-- Statistics Cards -->
     <section class="statistics-section eppms-kpi task-kpis">
-        <article class="stat-card"><div class="stat-icon task-total"><i class="bi bi-grid-3x2-gap"></i></div><div class="stat-content"><h3 class="stat-title">Total</h3><div class="stat-value">@Model.Tasks.Count</div></div></article>
-        @foreach (var col in columns)
-        {
-            <article class="stat-card task-state-@col.Key"><div class="stat-icon"><i class="bi bi-@col.Icon"></i></div><div class="stat-content"><h3 class="stat-title">@col.Name</h3><div class="stat-value">@Model.Tasks.Count(t => t.StatusId == col.Id)</div></div></article>
-        }
-    </section>
-    <section class="task-filters" aria-label="Task filters">
-        <input id="taskSearch" class="form-control" placeholder="Search tasks..." aria-label="Search tasks" />
-        <select id="filterApp" class="form-select" aria-label="Application"><option value="">All Applications</option>@foreach (var item in Model.Applications) {
-            <option value="@item.Id">@item.Name</option>
-        }
-    </select>
-    <select id="filterSource" class="form-select" aria-label="Source"><option value="">All Sources</option><option>Feature</option><option>Technical Module</option><option>Multiple Relationships</option><option>Unlinked</option></select>
-    <select id="filterPriority" class="form-select" aria-label="Priority"><option value="">All Priorities</option>@foreach (var item in Model.Priorities) {
-        <option value="@item.Id">@item.Name</option>
-    }
-</select>
-<select id="filterStatus" class="form-select" aria-label="Status"><option value="">All Statuses</option>@foreach (var col in columns) {
-    <option value="@col.Id">@col.Name</option>
-}
-</select>
-<button type="button" id="clearFilters" class="btn task-secondary">Clear</button>
-</section>
-<div class="task-board">
-    @foreach (var col in columns)
-    {
-        <section class="task-column task-state-@col.Key" data-column="@col.Id">
-            <header class="task-column-header"><span><i class="bi bi-@col.Icon"></i> @col.Name <span class="task-count">@Model.Tasks.Count(t => t.StatusId == col.Id)</span></span><button type="button" class="btn task-secondary" data-add="@col.Id" aria-label="Add @col.Name task"><i class="bi bi-plus-lg"></i></button></header>
-            <div class="task-column-body" data-status="@col.Id">
-                @foreach (var task in Model.Tasks.Where(t => t.StatusId == col.Id))
-                {
-                    <article class="task-card" tabindex="0" draggable="true" data-task-id="@task.TaskId" data-app="@task.AppId" data-source="@task.Source" data-priority="@task.PriorityId" data-status="@task.StatusId" data-start="@task.ActualStartDate" data-end="@task.ActualEndDate">
-                        <div class="task-card-header">
-                            <strong>#@task.TaskId</strong>
-                            <div class="dropdown">
-                                <button type="button" class="btn task-menu" data-bs-toggle="dropdown" aria-label="Task actions" aria-expanded="false"><i class="bi bi-three-dots-vertical"></i></button>
-                                <ul class="dropdown-menu dropdown-menu-end task-action-menu">
-                                    <li><button class="dropdown-item" type="button" data-action="view"><i class="bi bi-eye" aria-hidden="true"></i> View</button></li>
-                                    <li><button class="dropdown-item" type="button" data-action="edit"><i class="bi bi-pencil-square" aria-hidden="true"></i> Update</button></li>
-                                    <li><hr class="dropdown-divider" /></li>
-                                    <li><button class="dropdown-item task-menu-delete" type="button" data-action="delete"><i class="bi bi-trash" aria-hidden="true"></i> Delete</button></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="task-app">@task.Application</div><div class="task-reference">@task.Source</div>
-                        @if (!string.IsNullOrWhiteSpace(task.FeatureId))
-                        {
-                            <div class="task-reference">#@task.FeatureId · @task.FeatureTitle</div>
-                        }
-                        @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
-                        {
-                            <div class="task-reference">#@task.TechModuleId · @task.TechModule</div>
-                        }
-                        <p class="task-description">@task.Description</p><div class="task-card-footer"><span class="task-priority priority-@task.PriorityId">@task.Priority</span><span class="task-status">@task.Status</span></div>
-                    </article>
-                }
-                <div class="task-empty" hidden>No tasks available</div>
+        <!-- Total Tasks -->
+        <article class="stat-card">
+            <div class="stat-icon task-total">
+                <i class="bi bi-grid-3x2-gap"></i>
             </div>
-        </section>
-    }
-</div>
-<form id="taskToken" method="post">@Html.AntiForgeryToken()</form>
-<div class="offcanvas offcanvas-end task-drawer" tabindex="-1" id="taskDrawer" data-bs-backdrop="false" data-bs-scroll="true" aria-labelledby="drawerTitle">
-    <div class="offcanvas-header"><h2 id="drawerTitle" class="offcanvas-title">Add Task</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
-    <div class="offcanvas-body">
-        <form id="taskForm">
-            <div id="taskError" class="task-error" role="alert" hidden></div><div class="task-form-grid">
-            <div id="taskIdField" class="task-full" hidden><label for="TaskId">Task ID</label><input id="TaskId" name="TaskId" class="form-control" readonly /></div>
-            <div><label for="AppId">Application <span>*</span></label><select id="AppId" name="AppId" class="form-select" required><option value="">Select Application</option>@foreach (var item in Model.Applications) {
-                <option value="@item.Id">@item.Name</option>
-            }
-        </select></div>
-        <div><label for="Source">Source <span>*</span></label><select id="Source" class="form-select" required><option value="">Select Source</option><option value="Feature">Feature</option><option value="TechnicalModule">Technical Module</option></select></div>
-        <div id="featureField" class="task-full" hidden><label for="FeatureId">Feature <span>*</span></label><select id="FeatureId" name="FeatureId" class="form-select" disabled></select></div>
-        <div id="techField" class="task-full" hidden><label for="TechModuleId">Technical Module <span>*</span></label><select id="TechModuleId" name="TechModuleId" class="form-select" disabled></select></div>
-        <div class="task-full"><label for="Title">Title <span>*</span></label><input id="Title" name="Title" class="form-control" maxlength="250" required /></div>
-        <div class="task-full"><label for="Description">Description <span>*</span></label><textarea id="Description" name="Description" class="form-control" rows="4" required></textarea></div>
-        <div><label for="PriorityId">Priority <span>*</span></label><select id="PriorityId" name="PriorityId" class="form-select" required><option value="">Select Priority</option>@foreach (var item in Model.Priorities) {
-            <option value="@item.Id">@item.Name</option>
+            <div class="stat-content">
+                <h3 class="stat-title">Total</h3>
+                <div class="stat-value">@Model.Tasks.Count</div>
+            </div>
+        </article>
+
+        <!-- Pipeline -->
+        <article class="stat-card task-state-pipeline">
+            <div class="stat-icon">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Pipeline</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 6)</div>
+            </div>
+        </article>
+
+        <!-- Not Started -->
+        <article class="stat-card task-state-not-started">
+            <div class="stat-icon">
+                <i class="bi bi-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Not Started</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 1)</div>
+            </div>
+        </article>
+
+        <!-- In Progress -->
+        <article class="stat-card task-state-in-progress">
+            <div class="stat-icon">
+                <i class="bi bi-play-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">In Progress</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 2)</div>
+            </div>
+        </article>
+
+        <!-- On Hold -->
+        <article class="stat-card task-state-on-hold">
+            <div class="stat-icon">
+                <i class="bi bi-pause-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">On Hold</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 3)</div>
+            </div>
+        </article>
+
+        <!-- UAT -->
+        <article class="stat-card task-state-uat">
+            <div class="stat-icon">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">UAT</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 7)</div>
+            </div>
+        </article>
+
+        <!-- Completed -->
+        <article class="stat-card task-state-completed">
+            <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Completed</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 5)</div>
+            </div>
+        </article>
+
+        <!-- Cancelled -->
+        <article class="stat-card task-state-cancelled">
+            <div class="stat-icon">
+                <i class="bi bi-x-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Cancelled</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 4)</div>
+            </div>
+        </article>
+
+        <!-- TBD -->
+        <article class="stat-card task-state-tbd">
+            <div class="stat-icon">
+                <i class="bi bi-question-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">TBD</h3>
+                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 8)</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="task-search-toolbar" aria-label="Task search">
+        <div class="task-search">
+            <label for="taskSearch">Search:</label>
+            <input type="search" id="taskSearch" class="form-control form-control-sm" placeholder="Search tasks..." aria-label="Search tasks" autocomplete="off" />
+        </div>
+    </section>
+
+    <!-- Kanban Board -->
+    <div class="task-board">
+        @foreach (var status in Model.Statuses.OrderBy(x => x.Id switch { 6 => 1, 3 => 2, 7 => 3, 8 => 4, 1 => 5, 2 => 6, 5 => 7, 4 => 8, _ => 9 }))
+        {
+            var statusClass = status.Name.Trim().ToLowerInvariant().Replace(" ", "-");
+            var statusIcon = statusClass switch
+            {
+                "pipeline" => "bi-hourglass-split",
+                "not-started" => "bi-circle",
+                "in-progress" => "bi-play-circle",
+                "on-hold" => "bi-pause-circle",
+                "uat" => "bi-clipboard-check",
+                "completed" => "bi-check-circle",
+                "cancelled" => "bi-x-circle",
+                "tbd" => "bi-question-circle",
+                _ => "bi-dash-circle"
+            };
+            <section class="task-column task-state-@statusClass" data-column="@status.Id">
+                <!-- Column Header -->
+                <header class="task-column-header">
+                    <span>
+                        <i class="bi @statusIcon"></i>
+                        @status.Name
+                        <span class="task-count">@Model.Tasks.Count(t => t.StatusId == status.Id)</span>
+                    </span>
+                    <button type="button" class="btn task-secondary" data-add="@status.Id" aria-label="Add @status.Name task">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </header>
+
+                <!-- Column Body -->
+                <div class="task-column-body" data-status="@status.Id">
+                    @foreach (var task in Model.Tasks.Where(t => t.StatusId == status.Id))
+                    {
+                        <article class="task-card" tabindex="0" draggable="true" data-task-id="@task.TaskId" data-app="@task.AppId" data-source="@task.Source" data-priority="@task.PriorityId" data-status="@task.StatusId" data-start="@task.ActualStartDate" data-end="@task.ActualEndDate" data-assigned="@(!string.IsNullOrWhiteSpace(task.AssignTo) ? "true" : "false")">
+                            <!-- Task Card Header -->
+                            <div class="task-card-header">
+                                <strong>#@task.TaskId</strong>
+                                <div class="dropdown">
+                                    <button type="button" class="btn task-menu" data-bs-toggle="dropdown" aria-label="Task actions" aria-expanded="false">
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end task-action-menu">
+                                        <li>
+                                            <button class="dropdown-item" type="button" data-action="view">
+                                                <i class="bi bi-eye" aria-hidden="true"></i> View
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button class="dropdown-item" type="button" data-action="edit">
+                                                <i class="bi bi-pencil-square" aria-hidden="true"></i> Update
+                                            </button>
+                                        </li>
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <button class="dropdown-item task-menu-delete" type="button" data-action="delete">
+                                                <i class="bi bi-trash" aria-hidden="true"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Application and Source -->
+                            <div class="task-app">@task.Application</div>
+                            <div class="task-reference">@task.Source</div>
+
+                            <!-- Feature Reference -->
+                            @if (!string.IsNullOrWhiteSpace(task.FeatureId))
+                            {
+                                <div class="task-reference">#@task.FeatureId · @task.FeatureTitle</div>
+                            }
+
+                            <!-- Technical Module Reference -->
+                            @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
+                            {
+                                <div class="task-reference">#@task.TechModuleId · @task.TechModule</div>
+                            }
+
+                            <!-- Description -->
+                            <p class="task-description">@task.Description</p>
+
+                            <!-- Task Details -->
+                            @if (!string.IsNullOrWhiteSpace(task.AssignTo) || task.StatusId == 2 || !string.IsNullOrWhiteSpace(task.ActualStartDate) || task.StatusId == 5 || !string.IsNullOrWhiteSpace(task.ActualEndDate))
+                            {
+                                <div class="task-card-details">
+                                    <!-- Assign To -->
+                                    @if (!string.IsNullOrWhiteSpace(task.AssignTo) || task.StatusId == 2)
+                                    {
+                                        <div class="task-card-detail">
+                                            <span><i class="bi bi-person" aria-hidden="true"></i> Assign To</span>
+                                            <strong class="@(string.IsNullOrWhiteSpace(task.AssignTo) ? "task-detail-missing" : "")">@(string.IsNullOrWhiteSpace(task.AssignTo) ? "Unassigned" : task.AssignTo)</strong>
+                                        </div>
+                                    }
+
+                                    <!-- Actual Start Date -->
+                                    @if (!string.IsNullOrWhiteSpace(task.ActualStartDate) || task.StatusId == 2 || task.StatusId == 5 || !string.IsNullOrWhiteSpace(task.ActualEndDate))
+                                    {
+                                        <div class="task-card-detail">
+                                            <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Actual Start Date</span>
+                                            <strong class="@(string.IsNullOrWhiteSpace(task.ActualStartDate) ? "task-detail-missing" : "")">@(string.IsNullOrWhiteSpace(task.ActualStartDate) ? "Not set" : task.ActualStartDate)</strong>
+                                        </div>
+                                    }
+
+                                    <!-- Actual End Date -->
+                                    @if (!string.IsNullOrWhiteSpace(task.ActualEndDate) || task.StatusId == 5)
+                                    {
+                                        <div class="task-card-detail">
+                                            <span><i class="bi bi-calendar-check" aria-hidden="true"></i> Actual End Date</span>
+                                            <strong class="@(string.IsNullOrWhiteSpace(task.ActualEndDate) ? "task-detail-missing" : "")">@(string.IsNullOrWhiteSpace(task.ActualEndDate) ? "Not set" : task.ActualEndDate)</strong>
+                                        </div>
+                                    }
+                                </div>
+                            }
+
+                            <!-- Task Card Footer -->
+                            <div class="task-card-footer">
+                                <span class="task-priority priority-@task.PriorityId">@task.Priority</span>
+                                <span class="task-status">@task.Status</span>
+                            </div>
+                        </article>
+                    }
+                    <div class="task-empty" hidden>No tasks available</div>
+                </div>
+            </section>
         }
-    </select></div>
-    <div><label for="StatusId">Status <span>*</span></label><select id="StatusId" name="StatusId" class="form-select" required><option value="">Select Status</option>@foreach (var col in columns) {
-        <option value="@col.Id">@col.Name</option>
-    }
-</select></div>
-@foreach (var field in new[] { "EstimatedStartDate", "EstimatedEndDate", "ActualStartDate", "ActualEndDate" })
-{
-    <div><label for="@field">@System.Text.RegularExpressions.Regex.Replace(field, "(?<!^)([A-Z])", " $1") <span data-required-for="@field" hidden>*</span></label><input type="date" id="@field" name="@field" class="form-control" /></div>
-}
-<div class="task-full"><label for="Notes">Notes</label><textarea id="Notes" name="Notes" class="form-control" rows="3"></textarea></div>
+    </div>
+
+    <!-- Anti-Forgery Token -->
+    <form id="taskToken" method="post">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <!-- Add / Update / View Task Drawer -->
+    <aside class="offcanvas offcanvas-end task-drawer" tabindex="-1" id="taskDrawer" data-bs-backdrop="false" data-bs-scroll="true" aria-labelledby="drawerTitle">
+        <!-- Drawer Header -->
+        <div class="offcanvas-header">
+            <div class="task-drawer-heading">
+                <div class="task-drawer-icon">
+                    <i id="taskDrawerIcon" class="bi bi-plus-lg" aria-hidden="true"></i>
+                </div>
+                <div class="task-drawer-heading-text">
+                    <h2 id="drawerTitle" class="offcanvas-title">Add Task</h2>
+                    <p id="taskDrawerSubtitle">Create a new task.</p>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="offcanvas-body">
+            <form id="taskForm">
+                <div id="taskError" class="task-error" role="alert" hidden></div>
+                <div class="task-form-grid">
+                    <h3 class="task-section-title task-section-first">General Information</h3>
+
+                    <!-- Task ID -->
+                    <div id="taskIdField" class="task-full" hidden>
+                        <label for="TaskId">Task ID</label>
+                        <input id="TaskId" name="TaskId" class="form-control" readonly />
+                    </div>
+
+                    <!-- Application -->
+                    <div>
+                        <label for="AppId">Application <span>*</span></label>
+                        <select id="AppId" name="AppId" class="form-select" required>
+                            <option value="">Select Application</option>
+                            @foreach (var item in Model.Applications)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Source -->
+                    <div>
+                        <label for="Source">Source <span>*</span></label>
+                        <select id="Source" class="form-select" required>
+                            <option value="">Select Source</option>
+                            <option value="Feature">Feature</option>
+                            <option value="TechnicalModule">Technical Module</option>
+                        </select>
+                    </div>
+
+                    <!-- Feature -->
+                    <div id="featureField" class="task-full" hidden>
+                        <label for="FeatureId">Feature <span>*</span></label>
+                        <select id="FeatureId" name="FeatureId" class="form-select" disabled></select>
+                    </div>
+
+                    <!-- Technical Module -->
+                    <div id="techField" class="task-full" hidden>
+                        <label for="TechModuleId">Technical Module <span>*</span></label>
+                        <select id="TechModuleId" name="TechModuleId" class="form-select" disabled></select>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="task-full">
+                        <label for="Title">Title <span>*</span></label>
+                        <input id="Title" name="Title" class="form-control" maxlength="250" required />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="task-full">
+                        <label for="Description">Description <span>*</span></label>
+                        <textarea id="Description" name="Description" class="form-control" rows="4" required></textarea>
+                    </div>
+
+                    <h3 class="task-section-title">Ownership &amp; Status</h3>
+
+                    <!-- Priority -->
+                    <div>
+                        <label for="PriorityId">Priority <span>*</span></label>
+                        <select id="PriorityId" name="PriorityId" class="form-select" required>
+                            <option value="">Select Priority</option>
+                            @foreach (var item in Model.Priorities)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div>
+                        <label for="StatusId">Status <span>*</span></label>
+                        <select id="StatusId" name="StatusId" class="form-select" required>
+                            <option value="">Select Status</option>
+                            @foreach (var item in Model.Statuses)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Assign To -->
+                    <div class="task-full">
+                        <label for="AssignTo">Assign To <span data-required-for="AssignTo" hidden>*</span></label>
+                        <input id="AssignTo" name="AssignTo" class="form-control" maxlength="32" placeholder="Enter MSID" />
+                    </div>
+
+                    <h3 class="task-section-title">Schedule &amp; Timeline</h3>
+
+                    <!-- Estimated Start Date -->
+                    <div>
+                        <label for="EstimatedStartDate">Estimated Start Date <span data-required-for="EstimatedStartDate" hidden>*</span></label>
+                        <input type="date" id="EstimatedStartDate" name="EstimatedStartDate" class="form-control" />
+                    </div>
+
+                    <!-- Estimated End Date -->
+                    <div>
+                        <label for="EstimatedEndDate">Estimated End Date <span data-required-for="EstimatedEndDate" hidden>*</span></label>
+                        <input type="date" id="EstimatedEndDate" name="EstimatedEndDate" class="form-control" />
+                    </div>
+
+                    <!-- Actual Start Date -->
+                    <div>
+                        <label for="ActualStartDate">Actual Start Date <span data-required-for="ActualStartDate" hidden>*</span></label>
+                        <input type="date" id="ActualStartDate" name="ActualStartDate" class="form-control" />
+                    </div>
+
+                    <!-- Actual End Date -->
+                    <div>
+                        <label for="ActualEndDate">Actual End Date <span data-required-for="ActualEndDate" hidden>*</span></label>
+                        <input type="date" id="ActualEndDate" name="ActualEndDate" class="form-control" />
+                    </div>
+
+                    <h3 class="task-section-title">Additional Information</h3>
+
+                    <!-- Notes -->
+                    <div class="task-full">
+                        <label for="Notes">Notes</label>
+                        <textarea id="Notes" name="Notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Drawer Footer -->
+        <footer class="task-drawer-footer">
+            <button type="button" class="btn task-secondary" data-bs-dismiss="offcanvas">Cancel</button>
+            <button type="submit" form="taskForm" id="saveTask" class="btn task-primary">Save</button>
+        </footer>
+    </aside>
 </div>
-</form>
-</div>
-<footer class="task-drawer-footer"><button type="button" class="btn task-secondary" data-bs-dismiss="offcanvas">Cancel</button><button type="submit" form="taskForm" id="saveTask" class="btn task-primary">Save</button></footer>
-</div>
-</div>
+
 @section Scripts {
     <script src="~/js/admin/tasks/tasks-index.js" asp-append-version="true"></script>
 }

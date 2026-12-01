@@ -1177,3 +1177,24 @@
         transition: none;
     }
 }
+
+/* Technical Module — read-only View mode */
+#technicalModuleDrawer.technicalmodule-view-mode :is(.form-control, .form-select, .technicalmodule-dropdown-toggle):disabled {
+    background: var(--company-ash, #F6F2E9);
+    border-color: var(--company-iron, #C8C2B8);
+    color: var(--company-warm-gray, #3D3C38);
+    opacity: 1;
+    cursor: default;
+    box-shadow: none;
+}
+
+#technicalModuleDrawer.technicalmodule-view-mode .technicalmodule-dropdown-toggle:disabled {
+    pointer-events: none;
+}
+
+#technicalModuleDrawer.technicalmodule-view-mode .technicalmodule-dropdown-toggle::after,
+#technicalModuleDrawer.technicalmodule-view-mode .required,
+#technicalModuleDrawer.technicalmodule-view-mode .technicalmodule-required-note,
+#technicalModuleDrawer #btnSaveTechnicalModule[hidden] {
+    display: none !important;
+}

@@ -127,6 +127,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@Description", task.Description, -1);
             command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", task.PriorityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@StatusId", task.StatusId, SqlDbType.Int));
+            AddStringParameter(command, "@AssignTo", task.AssignTo, 32);
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate", task.EstimatedStartDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", task.EstimatedEndDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
@@ -154,6 +155,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@Description", task.Description, -1);
             command.Parameters.Add(DbParameterExtensions.Create("@PriorityId", task.PriorityId, SqlDbType.Int));
             command.Parameters.Add(DbParameterExtensions.Create("@StatusId", task.StatusId, SqlDbType.Int));
+            AddStringParameter(command, "@AssignTo", task.AssignTo, 32);
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedStartDate", task.EstimatedStartDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@EstimatedEndDate", task.EstimatedEndDate, SqlDbType.Date));
             command.Parameters.Add(DbParameterExtensions.Create("@ActualStartDate", task.ActualStartDate, SqlDbType.Date));
@@ -194,6 +196,7 @@ namespace EPPMS.Infrastructure.Repositories
                 Priority = ReadString(reader, "Priority"),
                 StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
                 Status = ReadString(reader, "Status"),
+                AssignTo = ReadString(reader, "AssignTo"),
                 ActualStartDate = ReadString(reader, "ActualStartDate"),
                 ActualEndDate = ReadString(reader, "ActualEndDate")
             };
@@ -216,6 +219,7 @@ namespace EPPMS.Infrastructure.Repositories
                 Priority = ReadString(reader, "Priority"),
                 StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
                 Status = ReadString(reader, "Status"),
+                AssignTo = ReadString(reader, "AssignTo"),
                 EstimatedStartDate = ReadString(reader, "EstimatedStartDate"),
                 EstimatedEndDate = ReadString(reader, "EstimatedEndDate"),
                 ActualStartDate = ReadString(reader, "ActualStartDate"),

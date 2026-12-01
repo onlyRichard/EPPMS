@@ -6,25 +6,16 @@ namespace EPPMS.Application.Interfaces.Services
     {
         #region Queries
 
-        Task<List<BugDetailsDTO>> GetBugsAsync(
-            int? bugId = null,
-            int? appId = null,
-            int? severityId = null,
-            int? priorityId = null,
-            int? statusId = null,
-            bool isActive = true);
-
-        Task<BugDetailsDTO> GetBugDetailsAsync(int bugId);
+        Task<List<BugListItemDTO>> GetBugsAsync(int? bugId = null, int? appId = null, int? severityId = null, int? statusId = null, bool isActive = true, int? bugTypeId = null, CancellationToken cancellationToken = default);
+        Task<BugDetailsDTO> GetBugDetailsAsync(int bugId, CancellationToken cancellationToken = default);
 
         #endregion
 
         #region Commands
 
-        Task<bool> CreateBugAsync(BugCreateDTO bug);
-
-        Task<bool> UpdateBugAsync(BugUpdateDTO bug);
-
-        Task<bool> DeleteBugAsync(int bugId, string updatedBy);
+        Task<bool> CreateBugAsync(BugCreateDTO bug, CancellationToken cancellationToken = default);
+        Task<bool> UpdateBugAsync(BugUpdateDTO bug, CancellationToken cancellationToken = default);
+        Task<bool> DeleteBugAsync(int bugId, string updatedBy, CancellationToken cancellationToken = default);
 
         #endregion
     }

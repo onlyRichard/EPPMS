@@ -11,6 +11,7 @@ namespace EPPMS.Application.DTOs.Task
         public string Description { get; set; } = string.Empty;
         public int PriorityId { get; set; }
         public int StatusId { get; set; }
+        public string? AssignTo { get; set; }
         public DateTime? EstimatedStartDate { get; set; }
         public DateTime? EstimatedEndDate { get; set; }
         public DateTime? ActualStartDate { get; set; }

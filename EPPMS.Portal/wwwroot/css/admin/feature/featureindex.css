@@ -77,21 +77,91 @@
             min-width: 0;
         }
 
-    .features-page .eppms-kpi .stat-title {
+    .features-page .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        min-height: 78px;
+        padding: 10px;
+        background: var(--company-white);
+        border: 1px solid var(--company-smoke);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .features-page .stat-icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        border-radius: 9px;
+        font-size: 19px;
+        color: var(--company-white);
+    }
+
+    .features-page .stat-total {
+        background: var(--kpi-total);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-features {
+        background: var(--kpi-features);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-epics {
+        background: var(--kpi-epics);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-completed {
+        background: var(--kpi-completed);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-in-progress {
+        background: var(--kpi-in-progress);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-pipeline {
+        background: var(--kpi-pipeline);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-cancelled {
+        background: var(--kpi-cancelled);
+        color: var(--company-white);
+        border: 0;
+    }
+
+    .features-page .stat-content {
+        min-width: 0;
+    }
+
+    .features-page .stat-title {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--feature-muted);
         overflow-wrap: anywhere;
     }
 
-
-
-
-
-
-
-
-
-
-
-
+    .features-page .stat-value {
+        margin-top: 5px;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--feature-ink);
+    }
 
     .features-page .feature-table-section, .features-page .feature-table-card {
         min-width: 0;
@@ -440,38 +510,34 @@
 }
 
 .features-page .feature-drawer-header {
-    display: flex;
-    align-items: center;
     flex: 0 0 auto;
     gap: 12px;
-    padding: 18px;
-    background: var(--company-warm-white);
-    border-bottom: 1px solid var(--company-smoke);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--feature-border);
 }
 
 .features-page #drawerIcon {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    background: var(--company-horizon);
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    background: var(--company-warm-white);
     color: var(--company-warm-gray);
-    border-radius: 11px;
-    font-size: 24px;
+    border-radius: 9px;
+    font-size: 22px;
 }
 
 .features-page .offcanvas-title {
-    margin: 0;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 700;
-    color: var(--company-warm-gray);
+    color: var(--feature-ink);
 }
 
 .features-page #drawerSubtitle {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: var(--company-oracle);
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--feature-muted);
 }
 
 .features-page .feature-drawer-form {
@@ -686,15 +752,9 @@
     }
 }
 
-/* ===========================================================
-   RESPONSIVE DRAWER LAYOUT
-=========================================================== */
-
 @media (min-width: 1250px) {
-
-    .features-page:has(.feature-drawer.show),
-    .features-page:has(.feature-drawer.showing) {
-        width: calc(100% - 540px);
+    .features-page.feature-drawer-open {
+        padding-right: 532px;
     }
 }
 
@@ -803,4 +863,653 @@
 .features-page .feature-table :is(th,td):is(:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(7)) {
     text-align: center;
     vertical-align: middle;
+}
+
+.features-page .stat-icon i {
+    color: inherit;
+}
+
+
+/* Restore standardized DataTables controls */
+.features-page .dt-container {
+    margin: 0;
+    color: var(--company-warm-gray);
+    font-size: 13px;
+}
+
+    .features-page .dt-container .dt-layout-row {
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+        .features-page .dt-container .dt-layout-row:first-child {
+            margin-top: 0;
+        }
+
+        .features-page .dt-container .dt-layout-row:last-child {
+            margin-top: 0 !important;
+            margin-bottom: 0;
+            justify-content: flex-end;
+        }
+
+    .features-page .dt-container :is(.dt-length, .dt-search) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .features-page .dt-container :is(input, select) {
+        min-height: 36px;
+        padding: 6px 10px;
+        background-color: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+    .features-page .dt-container .dt-length select {
+        width: auto;
+        min-width: 80px;
+        padding: 6px 30px 6px 12px;
+        background-position: right 10px center;
+        background-size: 12px;
+    }
+
+    .features-page .dt-container :is(input, select):hover {
+        background-color: var(--company-dune);
+    }
+
+    /* Standard DataTables search and length toolbar */
+    .features-page .dt-container .dt-layout-row:has(.dt-length, .dt-search) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0 20px;
+    }
+
+    .features-page .dt-container .dt-layout-row:has(.dt-search) .dt-layout-end {
+        margin-left: auto;
+    }
+
+    .features-page .dt-container .dt-search input {
+        width: 210px;
+        max-width: 100%;
+        height: 36px;
+        margin: 0;
+    }
+
+    .features-page .dt-container :is(.dt-search, .dt-length) label {
+        margin: 0;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .features-page .dt-container .dt-search input::placeholder {
+        color: var(--company-oracle);
+        opacity: 1;
+    }
+
+    .features-page .dt-container :is(.dt-search input, .dt-length select):focus {
+        border-color: var(--company-warm-gray);
+        box-shadow: none;
+    }
+
+/* HIDE FOOTER RECORD INFORMATION */
+.features-page .dt-info,
+.features-page .dataTables_info {
+    display: none !important;
+}
+
+/* ===========================================================
+   PAGINATION
+=========================================================== */
+
+.features-page .dt-container .dt-layout-row:has(.dt-paging) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 0 !important;
+    margin-bottom: 0;
+}
+
+    .features-page .dt-container .dt-layout-row:has(.dt-paging) .dt-layout-start:not(:has(.dt-paging)) {
+        display: none !important;
+    }
+
+    .features-page .dt-container .dt-layout-row:has(.dt-paging) .dt-layout-end {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        padding: 0;
+    }
+
+/* Pagination top spacing and alignment */
+.features-page .dt-container .dt-paging,
+.features-page .dataTables_wrapper .dataTables_paginate {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+    text-align: right;
+}
+
+/* Pagination button spacing */
+.features-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0;
+}
+
+    .features-page .pagination .page-item {
+        margin: 0;
+    }
+
+    /* Pagination buttons */
+    .features-page .pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        min-height: 34px;
+        height: auto;
+        margin: 0;
+        padding: 5px 9px;
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 400;
+        box-shadow: none;
+    }
+
+        /* Pagination hover */
+        .features-page .pagination .page-link:hover {
+            background: var(--company-dune);
+            border-color: var(--company-oracle);
+            color: var(--company-warm-gray);
+        }
+
+        /* Active pagination button */
+        .features-page .pagination .active > .page-link,
+        .features-page .pagination .page-link.active {
+            background: var(--company-warm-gray);
+            border-color: var(--company-warm-gray);
+            color: var(--company-white);
+        }
+
+        /* Disabled pagination buttons */
+        .features-page .pagination .disabled > .page-link,
+        .features-page .pagination .page-link.disabled {
+            background: var(--company-ash);
+            border-color: var(--company-smoke);
+            color: var(--company-slate);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* Pagination keyboard focus */
+        .features-page .pagination .page-link:focus-visible {
+            outline: 2px solid var(--company-info);
+            outline-offset: 2px;
+            box-shadow: none;
+        }
+
+/* ===========================================================
+   FEATURE DRAWER — TECHNICAL MODULE DESIGN STANDARD
+=========================================================== */
+
+
+
+/* Drawer Dimensions */
+#featureDrawer {
+    --bs-offcanvas-width: 720px;
+    --bs-offcanvas-bg: var(--company-white);
+    --bs-offcanvas-color: var(--company-warm-gray);
+    --bs-offcanvas-border-color: var(--company-iron);
+    display: flex;
+    flex-direction: column;
+    width: 720px;
+    max-width: 100vw;
+    height: 100%;
+    max-height: 100%;
+    background: var(--company-white);
+    border-left: 1px solid var(--company-iron);
+    box-shadow: -4px 0 20px color-mix(in srgb, var(--company-black) 8%, transparent);
+    overflow: hidden;
+}
+
+    /* ===========================================================
+   DRAWER HEADER
+=========================================================== */
+
+    #featureDrawer .feature-drawer-header {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 12px;
+        padding: 18px;
+        background: var(--company-warm-white);
+        border-bottom: 1px solid var(--company-smoke);
+    }
+
+    #featureDrawer .feature-drawer-heading {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    #featureDrawer .feature-drawer-icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        background: var(--company-horizon);
+        border-radius: 11px;
+        color: var(--company-warm-gray);
+        font-size: 24px;
+    }
+
+        #featureDrawer .feature-drawer-icon #drawerIcon {
+            display: inline-block;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            color: inherit;
+            font-size: inherit;
+            line-height: 1;
+            box-shadow: none;
+        }
+
+    #featureDrawer .feature-drawer-heading-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #featureDrawer .offcanvas-title {
+        margin: 0;
+        color: var(--company-warm-gray);
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    #featureDrawer #drawerSubtitle {
+        margin: 4px 0 0;
+        color: var(--company-oracle);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    #featureDrawer .feature-drawer-header .btn-close {
+        flex-shrink: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    /* ===========================================================
+   DRAWER FORM AND SCROLLABLE BODY
+=========================================================== */
+
+    #featureDrawer .feature-drawer-form {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    #featureDrawer .feature-drawer-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 20px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--company-iron) var(--company-ash);
+    }
+
+    /* ===========================================================
+   TWO-COLUMN FORM GRID
+=========================================================== */
+
+    #featureDrawer .feature-drawer-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        min-width: 0;
+        align-content: start;
+        align-items: start;
+    }
+
+        #featureDrawer .feature-drawer-body > .mb-3 {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            margin: 0 !important;
+            padding: 0;
+        }
+
+        #featureDrawer .feature-drawer-body > .feature-form-full,
+        #featureDrawer .feature-drawer-body > #featureIdGroup,
+        #featureDrawer .feature-drawer-body > #drawerError {
+            grid-column: 1 / -1;
+        }
+
+        /* Full-Width Description and Notes */
+        #featureDrawer .feature-drawer-body > .mb-3:has( #featureDescription, #featureLinksNotes, #featureStatusId ) {
+            grid-column: 1 / -1;
+        }
+
+        /* ===========================================================
+   FORM SECTION HEADINGS
+=========================================================== */
+
+        #featureDrawer .feature-drawer-body > .feature-form-section {
+            grid-column: 1 / -1;
+            margin: 4px 0 0;
+            padding: 20px 0 0;
+            border: 0;
+            border-top: 1px solid var(--company-smoke);
+            color: var(--company-warm-gray);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+
+            #featureDrawer .feature-drawer-body > .feature-form-section:first-of-type {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: 0;
+            }
+
+    /* ===========================================================
+   FORM LABELS
+=========================================================== */
+
+    #featureDrawer .form-label {
+        display: block;
+        margin: 0 0 6px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    #featureDrawer .required {
+        color: var(--company-primary, #D74120);
+        font-weight: 700;
+    }
+
+    /* ===========================================================
+   FORM CONTROLS
+=========================================================== */
+
+    #featureDrawer :is(.form-control, .form-select) {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 10px;
+        background-color: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        line-height: 1.5;
+        box-shadow: none;
+        transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    #featureDrawer .form-select {
+        padding-right: 32px;
+    }
+
+    #featureDrawer :is(.form-control, .form-select):not(:disabled):not([readonly]):hover {
+        background-color: var(--company-dune);
+    }
+
+    #featureDrawer :is(.form-control, .form-select):focus {
+        background-color: var(--company-white);
+        border-color: var(--company-info);
+        outline: 2px solid var(--company-info);
+        outline-offset: 1px;
+        box-shadow: none;
+    }
+
+    #featureDrawer .form-control::placeholder {
+        color: var(--company-slate);
+        opacity: 1;
+    }
+
+    /* Textarea */
+    #featureDrawer textarea.form-control {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    /* Date Inputs */
+    #featureDrawer input[type="date"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* ===========================================================
+   CUSTOM DROPDOWNS
+=========================================================== */
+
+    #featureDrawer .feature-custom-dropdown {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #featureDrawer .feature-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 38px;
+        padding: 5px 10px;
+        background: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        text-align: left;
+        box-shadow: none;
+    }
+
+        #featureDrawer .feature-dropdown-toggle:not(:disabled):hover {
+            background: var(--company-dune);
+        }
+
+    /* ===========================================================
+   READ-ONLY AND VIEW MODE
+=========================================================== */
+
+    #featureDrawer .form-control[readonly] {
+        background: var(--company-ash);
+        border-color: var(--company-iron);
+        color: var(--company-oracle);
+        box-shadow: none;
+    }
+
+    #featureDrawer :is(.form-control, .form-select, .feature-dropdown-toggle):disabled {
+        background: var(--company-ash);
+        border-color: var(--company-iron);
+        color: var(--company-slate);
+        cursor: default;
+        opacity: 1;
+        box-shadow: none;
+    }
+
+    #featureDrawer.feature-view-mode .feature-dropdown-toggle::after {
+        display: none;
+    }
+
+    #featureDrawer.feature-view-mode .required {
+        display: none;
+    }
+
+    /* ===========================================================
+   VALIDATION
+=========================================================== */
+
+    #featureDrawer :is( .form-control.is-invalid, .form-select.is-invalid, .input-validation-error, .feature-dropdown-toggle.is-invalid ) {
+        border-color: var(--company-danger);
+    }
+
+    #featureDrawer [data-valmsg-for]:not(:empty) {
+        display: block;
+        margin-top: 5px;
+        color: var(--company-danger);
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    #featureDrawer [data-valmsg-for]:empty {
+        display: none;
+    }
+
+    #featureDrawer [hidden] {
+        display: none !important;
+    }
+
+    /* ===========================================================
+   DRAWER FOOTER
+=========================================================== */
+
+    #featureDrawer .feature-drawer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 0 0 auto;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        background: var(--company-white);
+        border-top: 1px solid var(--company-smoke);
+    }
+
+        #featureDrawer .feature-drawer-footer :is(#btnCloseFeature, #btnSaveFeature) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        /* Cancel / Close */
+        #featureDrawer .feature-drawer-footer #btnCloseFeature {
+            min-width: 90px;
+            background: var(--company-white);
+            border: 1px solid var(--company-iron);
+            color: var(--company-danger);
+        }
+
+            #featureDrawer .feature-drawer-footer #btnCloseFeature:hover {
+                background: var(--company-dune);
+                border-color: var(--company-oracle);
+                color: var(--company-danger);
+            }
+
+        /* Save / Update */
+        #featureDrawer .feature-drawer-footer #btnSaveFeature {
+            min-width: 190px;
+            background: var(--company-primary, #D74120);
+            border: 1px solid var(--company-primary, #D74120);
+            color: var(--company-white);
+        }
+
+            #featureDrawer .feature-drawer-footer #btnSaveFeature:hover {
+                background: var(--company-primary-hover);
+                border-color: var(--company-primary-hover);
+            }
+
+            #featureDrawer .feature-drawer-footer #btnSaveFeature:disabled {
+                background: var(--company-ash);
+                border-color: var(--company-iron);
+                color: var(--company-slate);
+                cursor: not-allowed;
+                opacity: 1;
+            }
+
+            #featureDrawer .feature-drawer-footer #btnSaveFeature[hidden] {
+                display: none !important;
+            }
+
+
+
+/* ===========================================================
+   TABLET AND MOBILE DRAWER
+=========================================================== */
+
+@media (max-width: 767.98px) {
+    #featureDrawer {
+        --bs-offcanvas-width: 100%;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+        #featureDrawer .feature-drawer-body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        #featureDrawer .feature-drawer-header,
+        #featureDrawer .feature-drawer-body,
+        #featureDrawer .feature-drawer-footer {
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+}
+
+@media (max-width: 575.98px) {
+    #featureDrawer .offcanvas-title {
+        font-size: 18px;
+    }
+
+    #featureDrawer .feature-drawer-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 21px;
+    }
+
+    #featureDrawer .feature-drawer-footer :is(#btnCloseFeature, #btnSaveFeature) {
+        min-width: 0;
+        white-space: normal;
+    }
 }

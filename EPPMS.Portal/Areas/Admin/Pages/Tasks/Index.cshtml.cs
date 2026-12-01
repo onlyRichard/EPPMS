@@ -4,6 +4,7 @@ using EPPMS.Application.Interfaces.Services;
 using EPPMS.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Data.SqlClient;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.Tasks
 {
@@ -64,6 +65,10 @@ namespace EPPMS.Portal.Areas.Admin.Pages.Tasks
             {
                 if (!await operation()) return BadRequest(new { message = "The operation was not completed." });
                 return new JsonResult(new { success = true });
+            }
+            catch (SqlException ex) when (ex.Number == 50139)
+            {
+                return BadRequest(new { message = "Assign To is required when the task is In Progress." });
             }
             catch (Exception ex)
             {

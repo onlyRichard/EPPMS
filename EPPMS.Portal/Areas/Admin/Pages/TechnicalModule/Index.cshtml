@@ -192,6 +192,11 @@
 
     <!-- FLOATING ACTION MENU -->
     <div id="technicalModuleMenu" class="technicalmodule-action-menu" role="menu" aria-label="Technical Module actions" hidden>
+        <button type="button" id="btnViewTechnicalModule" class="technicalmodule-menu-item" role="menuitem">
+            <i class="bi bi-eye"></i>
+            <span>View</span>
+        </button>
+
         <button type="button" id="btnEditTechnicalModule" class="technicalmodule-menu-item" role="menuitem">
             <i class="bi bi-pencil-square"></i>
             <span>Update</span>
@@ -205,7 +210,7 @@
         </button>
     </div>
 
-    <!-- ADD / UPDATE DRAWER -->
+    <!-- ADD / UPDATE / VIEW DRAWER -->
     <div class="offcanvas offcanvas-end technicalmodule-drawer" id="technicalModuleDrawer"
          tabindex="-1" data-bs-backdrop="false" data-bs-scroll="true" aria-labelledby="drawerTitle">
 
@@ -408,7 +413,7 @@
 
             <!-- Drawer Footer -->
             <div class="technicalmodule-drawer-footer">
-                <button type="button" class="btn technicalmodule-cancel-button" data-bs-dismiss="offcanvas">Cancel</button>
+                <button type="button" id="btnCloseTechnicalModule" class="btn technicalmodule-cancel-button" data-bs-dismiss="offcanvas">Cancel</button>
 
                 <button type="submit" id="btnSaveTechnicalModule" class="btn technicalmodule-save-button">
                     <i class="bi bi-floppy"></i>

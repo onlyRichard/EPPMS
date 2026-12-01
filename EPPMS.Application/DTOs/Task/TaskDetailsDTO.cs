@@ -15,6 +15,7 @@
         public string Priority { get; set; } = string.Empty;
         public int StatusId { get; set; }
         public string Status { get; set; } = string.Empty;
+        public string AssignTo { get; set; } = string.Empty;
         public string EstimatedStartDate { get; set; } = string.Empty;
         public string EstimatedEndDate { get; set; } = string.Empty;
         public string ActualStartDate { get; set; } = string.Empty;

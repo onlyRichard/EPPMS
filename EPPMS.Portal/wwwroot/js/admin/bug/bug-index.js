@@ -1,83 +1,199 @@
-﻿const BugIndex = {
-
-    selectors: {
-        deleteButton: ".btn-delete",
-        confirmDeleteButton: "#btnConfirmDelete",
-        deleteForm: "#deleteForm",
-        deleteBugId: "#deleteBugId",
-        bugTable: '.bug-table'
-    },
-
-    selectedBugId: null,
-
-    initialize: function () {
-        this.initializeDataTable();
-        this.registerEvents();
-    },
-
-    initializeDataTable: function () {
-
-        $(this.selectors.bugTable).DataTable({
-            pageLength: 10,
-            lengthChange: true,
-            lengthMenu: [10, 20, 30, 50, 100],
-            ordering: true,
-            searching: true,
-            info: false,
-            responsive: true
-        });
-    },
-
-    registerEvents: function () {
-        const self = this;
-        $(document).on("click", this.selectors.deleteButton, function () {
-            const bugId = $(this).data("id");
-            self.onDeleteClicked(bugId);
-        });
-        $(document).on("click", this.selectors.confirmDeleteButton, function () {
-            self.onConfirmDeleteClicked();
-        });
-    },
-
-    onDeleteClicked: function (BugId) {
-        this.selectedBugId = BugId;
-        $(this.selectors.deleteBugId).val(BugId);
-        $("#deleteBugModal").modal("show");
-    },
-
-    onConfirmDeleteClicked: function () {
-
-        $(this.selectors.deleteForm)
-            .trigger("submit");
+﻿$(function () {
+    const $form = $("#bugForm"), $menu = $("#bugMenu").appendTo("body"), $save = $("#saveBug");
+    const drawer = bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("bugDrawer"));
+    const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("deleteBugModal"));
+    const token = $("#bugToken input[name='__RequestVerificationToken']").val();
+    let mode = "create", selectedId = null, deleteId = null, anchor = null, busy = false, version = 0;
+    const notificationKey = "eppms.bug.notification";
+    if (window.toastr) {
+        const note = sessionStorage.getItem(notificationKey);
+        if (note) { sessionStorage.removeItem(notificationKey); toastr.success(note); }
     }
-};
+    const post = (handler, data) => $.ajax({ url: location.pathname + "?handler=" + handler, method: "POST", data: { ...data, __RequestVerificationToken: token } });
+    const message = xhr => [xhr.responseJSON?.message || "The operation failed. Please try again.", ...Object.values(xhr.responseJSON?.errors || {}).flat()].join("\n");
+    const error = text => $("#bugError").text(text).prop("hidden", !text);
 
-$(document).on('shown.bs.dropdown', '.dropdown', function () {
-    const $menu = $(this).find('.dropdown-menu');
+    function success(text) {
+        sessionStorage.setItem(notificationKey, text);
+        location.reload();
+    }
 
-    $('body').append($menu.detach());
+    function closeMenu() {
+        $menu.prop("hidden", true);
+        if (anchor) $(anchor).attr("aria-expanded", "false");
+        anchor = null;
+    }
 
-    const buttonOffset = $(this).offset();
-
-    $menu.css({
-        position: 'absolute',
-        top: buttonOffset.top + 40,
-        left: buttonOffset.left,
-        zIndex: 999999
+    /* DataTable Initialization */
+    const table = $("#bugTable").DataTable({
+        pageLength: 10,
+        lengthMenu: [10, 20, 30, 50, 100],
+        paging: true,
+        lengthChange: true,
+        ordering: true,
+        searching: true,
+        info: false,
+        autoWidth: false,
+        responsive: true,
+        columnDefs: [
+            { targets: -1, orderable: false, searchable: false, responsivePriority: 1 },
+            { targets: 0, responsivePriority: 2 }
+        ],
+        language: {
+            search: "Search:",
+            searchPlaceholder: "Search bugs...",
+            lengthMenu: "Show _MENU_ entries",
+            emptyTable: "No bugs or enhancements available.",
+            zeroRecords: "No matching bugs or enhancements found."
+        },
+        drawCallback: function () { closeMenu(); }
     });
-});
 
-$(function () {
+    /* Floating Action Menu */
+    $(document).on("click", ".bug-menu-toggle", function () {
+        if (anchor === this) { closeMenu(); return; }
+        closeMenu();
+        anchor = this;
+        selectedId = this.dataset.id;
+        $(this).attr("aria-expanded", "true");
+        $menu.prop("hidden", false);
+        const r = this.getBoundingClientRect(), w = $menu.outerWidth(), h = $menu.outerHeight();
+        $menu.css({ left: Math.max(8, Math.min(r.right - w, innerWidth - w - 8)), top: Math.max(8, r.bottom + h + 8 <= innerHeight ? r.bottom + 4 : r.top - h - 4) });
+    });
+    $(document).on("click", e => { if (!$(e.target).closest("#bugMenu,.bug-menu-toggle").length) closeMenu(); });
+    $(document).on("keydown", e => {
+        if (e.key === "Escape" && anchor) { const previous = anchor; closeMenu(); previous.focus(); }
+    });
+    window.addEventListener("scroll", closeMenu, true);
+    $(window).on("resize", closeMenu);
 
-    toastr.options = {
-        closeButton: true,
-        progressBar: true,
-        newestOnTop: true,
-        positionClass: "toast-top-right",
-        preventDuplicates: true,
-        timeOut: 3000
-    };
+    /* Conditional Validation */
+    function conditional() {
+        const status = Number($("#StatusId").val()), start = $("#StartDate")[0], end = $("#EndDate")[0], assigned = $("#AssignedTo")[0];
+        assigned.required = status === 2;
+        start.required = status === 2 || status === 5 || !!end.value;
+        end.required = status === 5;
+        assigned.setCustomValidity(assigned.required && !assigned.value.trim() ? "Assigned To is required for In Progress." : "");
+        end.setCustomValidity(start.value && end.value && end.value < start.value ? "End Date cannot precede Start Date." : "");
+        for (const field of [assigned, start, end]) $("[data-required-for='" + field.id + "']").prop("hidden", !field.required || mode === "view");
+    }
 
-    BugIndex.initialize();
+    /* Configure Drawer */
+    function configure(next) {
+        mode = next;
+        $form[0].reset();
+        error("");
+        $form.find("[data-legacy]").remove();
+        $form.find(":input").prop("disabled", next === "view");
+        $("#BugId").prop("disabled", next !== "update");
+        $("#bugIdGroup").prop("hidden", next === "create");
+        $("#bugDrawerTitle").text(next === "create" ? "Add Bug" : next === "view" ? "View Bug" : "Update Bug");
+        $("#bugDrawerIcon").attr("class", next === "create" ? "bi bi-plus-lg" : next === "view" ? "bi bi-eye" : "bi bi-pencil-square");
+        $("#bugDrawerSubtitle").text(next === "create" ? "Create a new bug." : next === "view" ? "View bug information." : "Update bug information.");
+        $("#closeBug").text(next === "view" ? "Close" : "Cancel");
+        $save.text(next === "update" ? "Update" : "Save").prop("hidden", next === "view").prop("disabled", next !== "create");
+        conditional();
+    }
 
+    /* Open Drawer */
+    async function open(next, id) {
+        if (busy) return;
+        const current = ++version;
+        configure(next);
+        drawer.show();
+        if (next === "create") return;
+        try {
+            const item = await $.getJSON(location.pathname, { handler: "Details", id });
+            if (current !== version) return;
+            $form.find("[name]").each(function () {
+                const key = this.name[0].toLowerCase() + this.name.slice(1), value = item[key] ?? "";
+                if (this.tagName === "SELECT" && value !== "" && !Array.from(this.options).some(o => o.value === String(value))) {
+                    const option = new Option(String(value), String(value));
+                    option.dataset.legacy = "true";
+                    option.disabled = true;
+                    this.add(option);
+                }
+                this.value = this.type === "date" ? String(value).slice(0, 10) : String(value);
+            });
+            conditional();
+            $save.prop("disabled", false);
+        } catch (xhr) {
+            if (current === version) error(message(xhr));
+        }
+    }
+
+    /* Add / View Bug */
+    $("#newBug").on("click", () => open("create"));
+    $(document).on("click", "[data-action='view']", function () { open("view", this.dataset.id); });
+
+    /* Action Menu Events */
+    $menu.on("click", "[data-menu]", function () {
+        const id = selectedId, action = this.dataset.menu;
+        closeMenu();
+        if (busy) return;
+        if (action === "delete") {
+            deleteId = id;
+            $("#deleteBugId").text(id);
+            modal.show();
+        } else {
+            open(action, id);
+        }
+    });
+    $form.on("input change", conditional);
+
+    /* Create / Update Bug */
+    $form.on("submit", async function (e) {
+        e.preventDefault();
+        if (busy || mode === "view" || $save.prop("disabled")) return;
+        conditional();
+        if (!this.reportValidity()) return;
+        for (const field of ["BugTitle", "Description"]) {
+            if (!$("#" + field).val().trim()) { error(field + " is required."); return; }
+        }
+        const data = Object.fromEntries($form.serializeArray().map(x => [x.name, x.value]));
+        busy = true;
+        $save.prop("disabled", true);
+        error("");
+        try {
+            const result = await post(mode === "create" ? "Create" : "Update", data);
+            if (!result.success) { error(result.message); return; }
+            success(result.message);
+        } catch (xhr) {
+            error(message(xhr));
+        } finally {
+            busy = false;
+            $save.prop("disabled", false);
+        }
+    });
+
+    /* Delete Bug */
+    $("#confirmDelete").on("click", async function () {
+        if (busy || !deleteId) return;
+        busy = true;
+        $(this).prop("disabled", true);
+        try {
+            const result = await post("Delete", { bugId: deleteId });
+            if (!result.success) throw { responseJSON: result };
+            success(result.message);
+        } catch (xhr) {
+            if (window.toastr) toastr.error(message(xhr));
+            else alert(message(xhr));
+        } finally {
+            busy = false;
+            $(this).prop("disabled", false);
+        }
+    });
+
+    /* Drawer Events */
+    $("#bugDrawer").on("hide.bs.offcanvas", e => {
+        if (busy) e.preventDefault();
+        else version++;
+    }).on("shown.bs.offcanvas hidden.bs.offcanvas", () => {
+        table.columns.adjust();
+        if (table.responsive) table.responsive.recalc();
+        closeMenu();
+    });
+
+    /* Delete Modal Events */
+    $("#deleteBugModal").on("hide.bs.modal", e => { if (busy) e.preventDefault(); });
 });

@@ -153,13 +153,17 @@
 
     <!-- Application Action Menu -->
     <div class="application-menu" id="applicationMenu" hidden>
-
+        <!-- View Application -->
+        <button type="button" id="btnViewApplication">
+            <i class="bi bi-eye"></i> View Application
+        </button>
         <!-- Update Application -->
         <button type="button" id="btnEditApplication"> <i class="bi bi-pencil"></i> Update Application </button>
         <!-- Delete Application -->
         <button type="button" id="btnDeleteApplication" class="text-danger">
             <i class="bi bi-trash"></i>Delete
         </button>
+    
     </div>
 
     <!-- =====================================================
@@ -288,12 +292,14 @@
 
             <!-- Drawer Footer -->
             <footer class="application-drawer-footer">
-                <!-- Cancel Button -->
-                <button type="button" class="application-cancel" data-bs-dismiss="offcanvas"> Cancel </button>
+                <!-- Cancel / Close Button -->
+                <button type="button" class="application-cancel" id="btnCloseApplication" data-bs-dismiss="offcanvas">
+                    Cancel
+                </button>
                 <!-- Save / Update Button -->
                 <button type="submit" class="application-primary" id="btnSaveApplication">
                     <i class="bi bi-floppy"></i>
-                    <span id="drawerSubmitLabel"> Save Application </span>
+                    <span id="drawerSubmitLabel">Save Application</span>
                 </button>
             </footer>
         </form>

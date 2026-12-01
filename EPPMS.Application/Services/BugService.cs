@@ -23,36 +23,41 @@ namespace EPPMS.Application.Services
         #endregion
 
         #region Queries
-        public async Task<List<BugDetailsDTO>> GetBugsAsync(int? bugId = null,int? appId = null,int? severityId = null,int? priorityId = null, int? statusId = null, bool isActive = true)
+
+        public Task<List<BugListItemDTO>> GetBugsAsync(int? bugId = null, int? appId = null, int? severityId = null, int? statusId = null, bool isActive = true, int? bugTypeId = null, CancellationToken cancellationToken = default)
         {
-            return await _bugRepository.GetBugsAsync(bugId,appId,severityId,priorityId,statusId,isActive);
+            return _bugRepository.GetBugsAsync(bugId, appId, severityId, statusId, isActive, bugTypeId, cancellationToken);
         }
 
-        public async Task<BugDetailsDTO> GetBugDetailsAsync(int bugId)
+        public async Task<BugDetailsDTO> GetBugDetailsAsync(int bugId, CancellationToken cancellationToken = default)
         {
-            var bug = await _bugRepository.GetBugByIdAsync(bugId);
-
+            BugDetailsDTO? bug = await _bugRepository.GetBugByIdAsync(bugId, cancellationToken);
             if (bug is null)
             {
                 throw new NotFoundException($"Bug '{bugId}' was not found.");
             }
             return bug;
         }
+
         #endregion
 
         #region Commands
-        public async Task<bool> CreateBugAsync(BugCreateDTO bug)
+
+        public Task<bool> CreateBugAsync(BugCreateDTO bug, CancellationToken cancellationToken = default)
         {
-            return await _bugRepository.CreateAsync(bug);
+            return _bugRepository.CreateAsync(bug, cancellationToken);
         }
-        public async Task<bool> UpdateBugAsync(BugUpdateDTO bug)
+
+        public Task<bool> UpdateBugAsync(BugUpdateDTO bug, CancellationToken cancellationToken = default)
         {
-            return await _bugRepository.UpdateAsync(bug);
+            return _bugRepository.UpdateAsync(bug, cancellationToken);
         }
-        public async Task<bool> DeleteBugAsync(int bugId, string updatedBy)
+
+        public Task<bool> DeleteBugAsync(int bugId, string updatedBy, CancellationToken cancellationToken = default)
         {
-            return await _bugRepository.DeleteAsync(bugId, updatedBy);
+            return _bugRepository.DeleteAsync(bugId, updatedBy, cancellationToken);
         }
+
         #endregion
     }
 }

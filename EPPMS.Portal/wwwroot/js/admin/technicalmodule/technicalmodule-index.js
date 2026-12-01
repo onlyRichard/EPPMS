@@ -203,6 +203,7 @@ $(function () {
             $select.data("dropdown-wrapper", $wrapper);
 
             $wrapper.on("click", ".technicalmodule-dropdown-option", function () {
+                if (drawerMode === "view" || $select.prop("disabled")) return;
                 const value = $(this).attr("data-value");
 
                 $select.val(value).trigger("change");
@@ -519,34 +520,25 @@ $(function () {
     function setDrawerMode(mode) {
         drawerMode = mode;
 
-        const create = mode === "create";
-
-        $("#drawerTitle").text(
-            create ? "Add Technical Module" : "Update Technical Module"
-        );
-
-        $("#drawerSubtitle").text(
-            create
-                ? "Register a new technical module."
-                : "Update technical module information."
-        );
-
-        $("#drawerIcon").attr(
-            "class",
-            create ? "bi bi-plus-lg" : "bi bi-pencil-square"
-        );
-
-        $("#drawerSubmitLabel").text(
-            create ? "Save Technical Module" : "Update Technical Module"
-        );
-
-        $saveButton.find("i").attr(
-            "class",
-            create ? "bi bi-floppy" : "bi bi-check-lg"
-        );
-
+        const create = mode === "create", view = mode === "view";
+        $drawer.toggleClass("technicalmodule-view-mode", view);
+        $form.find('[name^="TechnicalModule."]').prop("disabled", view);
+        $form.find("[data-technicalmodule-dropdown]").each(function () {
+            const $wrapper = $(this).data("dropdown-wrapper");
+            if (!$wrapper) return;
+            const $toggle = $wrapper.find(".technicalmodule-dropdown-toggle");
+            bootstrap.Dropdown.getOrCreateInstance($toggle[0]).hide();
+            $toggle.prop("disabled", view);
+        });
+        $("#drawerTitle").text(create ? "Add Technical Module" : view ? "View Technical Module" : "Update Technical Module");
+        $("#drawerSubtitle").text(create ? "Register a new technical module." : view ? "View technical module information." : "Update technical module information.");
+        $("#drawerIcon").attr("class", create ? "bi bi-plus-lg" : view ? "bi bi-eye" : "bi bi-pencil-square");
+        $("#drawerSubmitLabel").text(create ? "Save Technical Module" : "Update Technical Module");
+        $saveButton.find("i").attr("class", create ? "bi bi-floppy" : "bi bi-check-lg");
+        $saveButton.prop({ hidden: view, disabled: view });
+        $("#btnCloseTechnicalModule").text(view ? "Close" : "Cancel");
         $("#technicalModuleIdGroup").toggleClass("d-none", create);
-        $("#technicalModuleId").prop("disabled", create);
+        $("#technicalModuleId").prop("disabled", create || view);
         $("#technicalModuleLastUpdatedGroup").toggleClass("d-none", create);
     }
 
@@ -628,7 +620,10 @@ $(function () {
     // UPDATE TECHNICAL MODULE
     // =====================================================
 
-    $("#btnEditTechnicalModule").on("click", function () {
+    $("#btnEditTechnicalModule").on("click", function () { openExisting("update"); });
+    $("#btnViewTechnicalModule").on("click", function () { openExisting("view"); });
+
+    function openExisting(mode) {
         if (!selectedTechModuleId || isSubmitting) {
             return;
         }
@@ -660,7 +655,7 @@ $(function () {
                 }
 
                 resetForm();
-                setDrawerMode("update");
+                setDrawerMode(mode);
                 populateForm(response);
 
                 drawer.show();
@@ -680,7 +675,7 @@ $(function () {
                     detailsRequest = null;
                 }
             });
-    });
+    }
 
     // =====================================================
     // SUBMISSION STATE
@@ -716,7 +711,7 @@ $(function () {
     $form.on("submit", function (event) {
         event.preventDefault();
 
-        if (isSubmitting || !validateForm()) {
+        if (drawerMode === "view" || isSubmitting || !validateForm()) {
             return;
         }
 
@@ -872,7 +867,7 @@ $(function () {
     $drawer.on("shown.bs.offcanvas", function () {
         resizeDataTable();
 
-        $("#technicalModuleTitle").trigger("focus");
+        $(drawerMode === "view" ? "#btnCloseTechnicalModule" : "#technicalModuleTitle").trigger("focus");
     });
 
     $drawer.on("hide.bs.offcanvas", function (event) {

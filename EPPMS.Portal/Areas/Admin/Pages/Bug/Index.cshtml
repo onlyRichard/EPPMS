@@ -2,795 +2,384 @@
 @model EPPMS.Portal.Areas.Admin.Pages.Bug.IndexModel
 
 @{
-    ViewData["Title"] = "Bugs & Issues";
+    ViewData["Title"] = "Bugs & Enhancements";
 }
 
-@section Styles
-{
+@section Styles {
     <link href="~/css/admin/bug/bug-index.css" rel="stylesheet" asp-append-version="true" />
 }
 
 <div class="bugs-page">
-
-    <!-- ==========================================
-         Bug Header
-    =========================================== -->
-
-    <section class="bug-header">
-
-        <div class="row align-items-center g-4">
-
-            <!-- Left -->
-            <div class="col-lg">
-                <h1 class="page-title">
-                    Bugs &amp; Enhancements
-                </h1>
-
-                <p class="page-subtitle">
-                    Track and manage reported bugs and issues across the system.
-                </p>
-            </div>
-
-            <!-- Right -->
-            <div class="col-lg-auto">
-
-                <div class="bug-toolbar">
-
-                   @*  <!-- Search -->
-                    <div class="bug-search">
-
-                        <input type="text"
-                               class="form-control bug-search-input"
-                               placeholder="Search bugs..." />
-
-                        <button type="button"
-                                class="bug-search-button">
-                            <i class="bi bi-search"></i>
-                        </button>
-
-                    </div> *@
-
-                    <!-- Health Filter -->
-                    @* <div class="dropdown">
-
-                        <button class="btn bug-filter-button dropdown-toggle"
-                                type="button"
-                                data-bs-toggle="dropdown">
-
-                            <i class="bi bi-funnel"></i>
-
-                            Health Filter
-
-                        </button>
-
-                        <ul class="dropdown-menu dropdown-menu-end">
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    All Bugs
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Healthy
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Warning
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Critical
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                    <!-- More Actions -->
-                    <div class="dropdown">
-
-                        <button class="btn bug-filter-button dropdown-toggle"
-                                type="button"
-                                data-bs-toggle="dropdown">
-
-                            More Actions
-
-                        </button>
-
-                        <ul class="dropdown-menu dropdown-menu-end">
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Export
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Import
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div> *@
-
-                    <!-- New Bug -->
-                    <a asp-page="./Create"
-                           class="btn bug-create-button">
-
-                        <i class="bi bi-plus-lg"></i>
-
-                        New Bug
-
-                    </a>
-
-                </div>
-
-            </div>
-
+    <!-- Page Header -->
+    <header class="bug-heading">
+        <div>
+            <h1>Bugs &amp; Enhancements</h1>
+            <p>Track and manage bugs and enhancements across applications.</p>
         </div>
+        <button type="button" id="newBug" class="btn bug-primary">
+            <i class="bi bi-plus-lg"></i> New Bug
+        </button>
+    </header>
 
+    <!-- Statistics Cards -->
+    <section class="statistics-section eppms-kpi bug-kpis" aria-label="Bug statistics">
+        <!-- Total -->
+        <article class="stat-card">
+            <div class="stat-icon bug-kpi-total">
+                <i class="bi bi-grid-3x2-gap"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Total</h3>
+                <div class="stat-value">@Model.Bug.Count</div>
+            </div>
+        </article>
+
+        <!-- Completed -->
+        <article class="stat-card">
+            <div class="stat-icon bug-kpi-completed">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Completed</h3>
+                <div class="stat-value">@Model.Bug.Count(b => b.StatusId == 5)</div>
+            </div>
+        </article>
+
+        <!-- In Progress -->
+        <article class="stat-card">
+            <div class="stat-icon bug-kpi-in-progress">
+                <i class="bi bi-play-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">In Progress</h3>
+                <div class="stat-value">@Model.Bug.Count(b => b.StatusId == 2)</div>
+            </div>
+        </article>
+
+        <!-- Pipeline -->
+        <article class="stat-card">
+            <div class="stat-icon bug-kpi-pipeline">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">Pipeline</h3>
+                <div class="stat-value">@Model.Bug.Count(b => b.StatusId == 6)</div>
+            </div>
+        </article>
+
+        <!-- UAT -->
+        <article class="stat-card">
+            <div class="stat-icon bug-kpi-uat">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="stat-content">
+                <h3 class="stat-title">UAT</h3>
+                <div class="stat-value">@Model.Bug.Count(b => b.StatusId == 7)</div>
+            </div>
+        </article>
     </section>
 
-    <!-- ==========================================
-         Statistics
-    =========================================== -->
-    <section class="statistics-section">
+    <!-- Bug and Enhancement List -->
+    <section class="bug-table-card">
+        <h2>Bug &amp; Enhancement List</h2>
 
-        <div class="bug-stat-grid">
+        <div class="table-responsive">
+            <table id="bugTable" class="table bug-table">
+                <thead>
+                    <tr>
+                        <th>Bug ID</th>
+                        <th>App</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var bug in Model.Bug)
+                    {
+                        var icon = bug.StatusId switch
+                        {
+                            2 => "play-circle",
+                            3 => "pause-circle",
+                            4 => "x-circle",
+                            5 => "check-circle",
+                            6 => "hourglass-split",
+                            7 => "clipboard-check",
+                            8 => "question-circle",
+                            _ => "circle"
+                        };
 
-            <!-- Total -->
-            <div class="col">
-
-                <article class="stat-card">
-
-                    <div class="stat-icon stat-primary">
-                        <i class="bi bi-grid"></i>
-                    </div>
-
-                    <div class="stat-content">
-
-                        <h3 class="stat-title">
-                            Total
-                        </h3>
-
-                        <div class="stat-value">
-                            @Model.Bug.Count
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- Completed -->
-            <div class="col">
-
-                <article class="stat-card">
-
-                    <div class="stat-icon stat-success">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-
-                    <div class="stat-content">
-
-                        <h3 class="stat-title">
-                            Completed
-                        </h3>
-
-                        <div class="stat-value">
-                            @Model.Bug.Count(x =>
-                                x.Status == "Resolved" ||
-                                x.Status == "Closed" ||
-                                x.Status == "Completed")
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- In Progress -->
-            <div class="col">
-
-                <article class="stat-card">
-
-                    <div class="stat-icon stat-warning">
-                        <i class="bi bi-exclamation-triangle"></i>
-                    </div>
-
-                    <div class="stat-content">
-
-                        <h3 class="stat-title">
-                            In Progress
-                        </h3>
-
-                        <div class="stat-value">
-                            @Model.Bug.Count(x => x.Status == "In Progress")
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- Pipeline -->
-            <div class="col">
-
-                <article class="stat-card">
-
-                    <div class="stat-icon stat-danger">
-                        <i class="bi bi-shield-exclamation"></i>
-                    </div>
-
-                    <div class="stat-content">
-
-                        <h3 class="stat-title">
-                            Pipeline
-                        </h3>
-
-                        <div class="stat-value">
-                            @Model.Bug.Count(x =>
-                                x.Status == "Not Started" ||
-                                x.Status == "Pipeline" ||
-                                x.Status == "TBD")
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- UAT -->
-            <div class="col">
-
-                <article class="stat-card">
-
-                    <div class="stat-icon stat-info">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-
-                    <div class="stat-content">
-
-                        <h3 class="stat-title">
-                            UAT
-                        </h3>
-
-                        <div class="stat-value">
-                            @Model.Bug.Count(x => x.Status == "UAT")
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
+                        <tr data-app="@bug.AppId" data-type="@bug.BugTypeId" data-status="@bug.StatusId">
+                            <td>
+                                <button type="button" class="btn bug-id" data-action="view" data-id="@bug.BugId">
+                                    @bug.BugId
+                                </button>
+                            </td>
+                            <td>@bug.ApplicationModule</td>
+                            <td>@(string.IsNullOrEmpty(bug.BugType) ? "—" : bug.BugType)</td>
+                            <td class="bug-description">@bug.Description</td>
+                            <td>
+                                <span class="bug-status status-@bug.StatusId">
+                                    <i class="bi bi-@icon"></i> @bug.Status
+                                </span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn bug-menu-toggle" data-id="@bug.BugId" aria-label="Actions for bug @bug.BugId" aria-expanded="false">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
-
-    </section>
-    <!-- ==========================================
-         Bugs Table
-    =========================================== -->
-
-    <section class="bug-table-section">
-
-        <div class="card bug-table-card">
-
-            <div class="card-header bug-table-header">
-
-                <div>
-
-                    <h5 class="table-title">
-                        Bug List
-                    </h5>
-
-                    <span class="table-subtitle">
-                        Showing @Model.Bug.Count bug(s)
-                    </span>
-
-                </div>
-
-            </div>
-
-            <div class="card-body p-0">
-
-                @if (!Model.Bug.Any())
-                {
-                    <div class="empty-state">
-
-                        <i class="bi bi-bug empty-icon"></i>
-
-                        <h4>
-                            No Bugs Found
-                        </h4>
-
-                        <p>
-                            There are currently no bugs available.
-                        </p>
-
-                        <a asp-page="./Create"
-                           class="btn bug-create-button">
-
-                            <i class="bi bi-plus-lg"></i>
-
-                            Report First Bug
-
-                        </a>
-
-                    </div>
-                }
-                else
-                {
-                    <div class="table-responsive">
-
-                        <table class="table bug-table align-middle">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">Id</th>
-                                    <th class="text-center">Application</th>
-                                    <th class="text-center">Bug Details</th>
-                                    <th class="text-center">Severity</th>
-                                    <th class="text-center">Priority</th>
-                                    <th class="text-center">Status</th>
-                                    <th class="text-center">Type</th>
-                                    <th class="text-center">Reported Date</th>
-                                    <th class="text-center">Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                @foreach (var item in Model.Bug)
-                                {
-                                    var assignedTo = item.AssignedTo ?? string.Empty;
-                                    var initials = string.Empty;
-                                    if (!string.IsNullOrWhiteSpace(assignedTo))
-                                    {
-                                        initials = string.Concat(
-                                            assignedTo
-                                                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                                                .Take(2)
-                                                .Select(x => x[0])
-                                        ).ToUpper();
-                                    }
-
-                                    <tr>
-                                        <td class="text-center">
-                                            <div class="bug-details">
-                                                <div class="bug-module">
-                                                    @item.BugId
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <!-- Application -->
-                                        <td class="text-center">
-                                            <div class="bug-details">
-                                                <div class="bug-module">
-                                                    @item.ApplicationModule
-                                                </div>
-                                            </div>
-                                        </td>
-
-                                        <!-- Bug Details -->
-
-                                        <td class="text-center">
-                                            <div class="bug-details">
-
-                                                <div class="bug-title">
-                                                    @item.BugTitle
-                                                </div>
-
-                                                <div class="bug-description">
-                                                    @item.Description
-                                                </div>
-
-                                            </div>
-                                        </td>
-
-                                        <!-- Severity -->
-
-                                        <td class="text-center">
-                                            <span class="severity-badge severity-@item.Severity.Replace(" ", "-").ToLowerInvariant()">
-                                                @item.Severity
-                                            </span>
-                                        </td>
-
-                                        <!-- Priority -->
-
-                                        <td class="text-center">
-                                            <span class="priority-badge priority-@item.Priority.Replace(" ", "-").ToLowerInvariant()">
-                                                @item.Priority
-                                            </span>
-                                        </td>
-
-                                        <!-- Status -->
-
-                                        <td class="text-center">
-                                            <span class="status-badge status-@item.Status.Replace(" ", "-").ToLowerInvariant()">
-                                                @item.Status
-                                            </span>
-                                        </td>
-
-                                        <!-- Assigned To -->
-                                        <td class="text-center">
-
-                                            @item.BugType
-
-                                        </td>
-
-                                        <!-- Reported Date -->
-
-                                        <td class="text-center">
-                                            @item.ReportedDate
-                                        </td>
-
-                                        <!-- Updated -->
-@* 
-                                        <td class="text-center">
-
-                                            @if (!String.IsNullOrEmpty(item.UpdatedDateTime))
-                                            {
-                                                @item.UpdatedDateTime
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted">—</span>
-                                            }
-
-                                        </td> *@
-
-                                        <!-- Actions -->
-                                        <!-- Actions -->
-                                        <td class="text-center">
-                                            <div class="dropdown position-static">
-                                                <button class="btn bug-action-button"
-                                                        type="button"
-                                                        data-bs-toggle="dropdown"
-                                                        aria-label="Bug Actions"
-                                                        aria-expanded="false">
-                                                    <i class="bi bi-three-dots-vertical"></i>
-                                                </button>
-
-                                                <ul class="dropdown-menu dropdown-menu-end">
-
-                                                    <li>
-                                                        <a asp-page="./Edit"
-                                                           asp-route-id="@item.BugId"
-                                                           class="dropdown-item">
-                                                            <i class="bi bi-arrow-repeat me-2"></i>
-                                                            Update Status
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <hr class="dropdown-divider">
-                                                    </li>
-
-                                                    <li>
-                                                        <button type="button"
-                                                                class="dropdown-item text-danger btn-delete"
-                                                                data-id="@item.BugId">
-                                                            <i class="bi bi-trash me-2"></i>
-                                                            Delete
-                                                        </button>
-                                                    </li>
-
-                                                </ul>
-                                            </div>
-                                        </td>
-
-
-                                       @*  <td class="text-center">
-
-                                            <div class="dropdown">
-
-                                                <button class="btn btn-action"
-                                                        type="button"
-                                                        data-bs-toggle="dropdown"
-                                                        aria-expanded="false">
-
-                                                    <i class="bi bi-three-dots-vertical"></i>
-
-                                                </button>
-
-                                                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               asp-page="./Details"
-                                                               asp-route-id="@item.BugId">
-
-                                                            <i class="bi bi-eye me-2"></i>
-
-                                                            View Details
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               asp-page="./Edit"
-                                                               asp-route-id="@item.BugId">
-
-                                                            <i class="bi bi-pencil-square me-2"></i>
-
-                                                            Edit Bug
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-arrow-repeat me-2"></i>
-
-                                                            Update Status
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <hr class="dropdown-divider" />
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-person-check me-2"></i>
-
-                                                            Assign Bug
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-check-circle me-2"></i>
-
-                                                            Mark as Resolved
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-upload me-2"></i>
-
-                                                            Deploy Fix
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <hr class="dropdown-divider" />
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-list-task me-2"></i>
-
-                                                            View Related Tasks
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item"
-                                                               href="#">
-
-                                                            <i class="bi bi-clock-history me-2"></i>
-
-                                                            Audit Trail
-
-                                                        </a>
-                                                    </li>
-
-                                                    <li>
-                                                        <hr class="dropdown-divider" />
-                                                    </li>
-
-                                                    <li>
-                                                        <a class="dropdown-item text-danger"
-                                                               href="#">
-
-                                                            <i class="bi bi-trash me-2"></i>
-
-                                                            Delete Bug
-
-                                                        </a>
-                                                    </li>
-
-                                                </ul>
-
-                                            </div>
-
-                                        </td> *@
-
-                                    </tr>
-                                }
-
-                            </tbody>
-                        </table>
-
-                    </div>
-
-                }
-
-            </div>
-
-            <!-- ==========================================
-                 Footer
-            =========================================== -->
-            @if (Model.Bug.Any())
-            {
-                <div class="card-footer bug-table-footer">
-
-                    <div class="footer-summary">
-
-                        Showing
-                        <strong>@Model.Bug.Count</strong>
-                        bug(s)
-
-                    </div>
-
-                </div>
-            }           
-
-                @* <div class="footer-right">
-
-                    <nav>
-
-                        <ul class="pagination pagination-sm mb-0">
-
-                            <li class="page-item disabled">
-
-                                <a class="page-link"
-                                       href="#">
-
-                                    Previous
-
-                                </a>
-
-                            </li>
-
-                            <li class="page-item active">
-
-                                <a class="page-link"
-                                       href="#">
-
-                                    1
-
-                                </a>
-
-                            </li>
-
-                            <li class="page-item">
-
-                                <a class="page-link"
-                                       href="#">
-
-                                    2
-
-                                </a>
-
-                            </li>
-
-                            <li class="page-item">
-
-                                <a class="page-link"
-                                       href="#">
-
-                                    3
-
-                                </a>
-
-                            </li>
-
-                            <li class="page-item">
-
-                                <a class="page-link"
-                                       href="#">
-
-                                    Next
-
-                                </a>
-
-                            </li>
-
-                        </ul>
-
-                    </nav>
-
-                </div> *@
-
-        </div>
-
     </section>
 
+    <!-- Anti-Forgery Token -->
+    <div id="bugToken" hidden>
+        @Html.AntiForgeryToken()
+    </div>
 
-    <!-- Delete Bug Modal -->
-    <div class="modal fade"
-         id="deleteBugModal"
-         tabindex="-1"
-         aria-labelledby="deleteBugLabel"
-         aria-hidden="true">
+    <!-- Floating Action Menu -->
+    <div id="bugMenu" class="bug-floating-menu" hidden>
+        <button type="button" data-menu="view">
+            <i class="bi bi-eye"></i> View
+        </button>
+        <button type="button" data-menu="update">
+            <i class="bi bi-pencil-square"></i> Update
+        </button>
+        <hr />
+        <button type="button" data-menu="delete" class="bug-delete">
+            <i class="bi bi-trash"></i> Delete
+        </button>
+    </div>
 
+    <!-- Add / Update / View Bug Drawer -->
+    <div id="bugDrawer" class="offcanvas offcanvas-end bug-drawer" tabindex="-1" data-bs-backdrop="false" data-bs-scroll="true" aria-labelledby="bugDrawerTitle">
+        <!-- Drawer Header -->
+        <div class="offcanvas-header">
+            <div class="bug-drawer-heading">
+                <div class="bug-drawer-icon">
+                    <i id="bugDrawerIcon" class="bi bi-plus-lg" aria-hidden="true"></i>
+                </div>
+                <div class="bug-drawer-heading-text">
+                    <h2 class="offcanvas-title" id="bugDrawerTitle">Add Bug</h2>
+                    <p id="bugDrawerSubtitle">Create a new bug.</p>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="offcanvas-body">
+            <div id="bugError" role="alert" hidden></div>
+
+            <form id="bugForm">
+                <div class="bug-form-grid">
+                    <h3 class="bug-section-title bug-section-first">General Information</h3>
+
+                    <!-- Bug ID -->
+                    <div id="bugIdGroup">
+                        <label for="BugId">Bug ID</label>
+                        <input class="form-control" id="BugId" name="BugId" type="text" readonly />
+                    </div>
+
+                    <!-- Application -->
+                    <div>
+                        <label for="AppId">Application <span>*</span></label>
+                        <select class="form-select" id="AppId" name="AppId" required>
+                            <option value="">Select Application</option>
+                            @foreach (var item in Model.Applications)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Type -->
+                    <div>
+                        <label for="BugTypeId">Type <span>*</span></label>
+                        <select class="form-select" id="BugTypeId" name="BugTypeId" required>
+                            <option value="">Select Type</option>
+                            @foreach (var item in Model.Types)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Bug Title -->
+                    <div class="bug-full">
+                        <label for="BugTitle">Bug Title <span>*</span></label>
+                        <input class="form-control" id="BugTitle" name="BugTitle" required type="text" maxlength="250" />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="bug-full">
+                        <label for="Description">Description <span>*</span></label>
+                        <textarea class="form-control" id="Description" name="Description" required rows="3"></textarea>
+                    </div>
+
+                    <!-- Number of Users Impacted -->
+                    <div>
+                        <label for="NumberOfUsersImpacted">Number of Users Impacted</label>
+                        <input class="form-control" id="NumberOfUsersImpacted" name="NumberOfUsersImpacted" type="text" maxlength="100" />
+                    </div>
+
+                    <h3 class="bug-section-title">Reporting Information</h3>
+
+                    <!-- Reported By -->
+                    <div>
+                        <label for="ReportedBy">Reported By</label>
+                        <input class="form-control" id="ReportedBy" name="ReportedBy" type="text" maxlength="32" />
+                    </div>
+
+                    <!-- Reported Date -->
+                    <div>
+                        <label for="ReportedDate">Reported Date <span>*</span></label>
+                        <input class="form-control" id="ReportedDate" name="ReportedDate" required type="date" />
+                    </div>
+
+                    <!-- Severity -->
+                    <div>
+                        <label for="SeverityId">Severity <span>*</span></label>
+                        <select class="form-select" id="SeverityId" name="SeverityId" required>
+                            <option value="">Select Severity</option>
+                            @foreach (var item in Model.Severities)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Reproduction Steps -->
+                    <div class="bug-full">
+                        <label for="ReproductionSteps">Reproduction Steps</label>
+                        <textarea class="form-control" id="ReproductionSteps" name="ReproductionSteps" rows="3"></textarea>
+                    </div>
+
+                    <h3 class="bug-section-title">Ownership &amp; Status</h3>
+
+                    <!-- Assigned To -->
+                    <div>
+                        <label for="AssignedTo">Assigned To <span data-required-for="AssignedTo" hidden>*</span></label>
+                        <input class="form-control" id="AssignedTo" name="AssignedTo" type="text" maxlength="32" />
+                    </div>
+
+                    <!-- Status -->
+                    <div>
+                        <label for="StatusId">Status <span>*</span></label>
+                        <select class="form-select" id="StatusId" name="StatusId" required>
+                            <option value="">Select Status</option>
+                            @foreach (var item in Model.Statuses)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <h3 class="bug-section-title">Schedule &amp; Timeline</h3>
+
+                    <!-- Start Date -->
+                    <div>
+                        <label for="StartDate">Start Date <span data-required-for="StartDate" hidden>*</span></label>
+                        <input class="form-control" id="StartDate" name="StartDate" type="date" />
+                    </div>
+
+                    <!-- End Date -->
+                    <div>
+                        <label for="EndDate">End Date <span data-required-for="EndDate" hidden>*</span></label>
+                        <input class="form-control" id="EndDate" name="EndDate" type="date" />
+                    </div>
+
+                    <!-- Release Date -->
+                    <div>
+                        <label for="ReleaseDate">Release Date</label>
+                        <input class="form-control" id="ReleaseDate" name="ReleaseDate" type="date" />
+                    </div>
+
+                    <!-- Release Status -->
+                    <div>
+                        <label for="ReleaseStatusId">Release Status</label>
+                        <select class="form-select" id="ReleaseStatusId" name="ReleaseStatusId">
+                            <option value="">Select Release Status</option>
+                            @foreach (var item in Model.ReleaseStatuses)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <h3 class="bug-section-title">Effort &amp; Testing</h3>
+
+                    <!-- Estimated Effort -->
+                    <div>
+                        <label for="EstimatedEffort">Estimated Effort</label>
+                        <input class="form-control" id="EstimatedEffort" name="EstimatedEffort" type="number" min="0" max="99999999.99" step="0.01" />
+                    </div>
+
+                    <!-- Actual Effort -->
+                    <div>
+                        <label for="ActualEffort">Actual Effort</label>
+                        <input class="form-control" id="ActualEffort" name="ActualEffort" type="number" min="0" max="99999999.99" step="0.01" />
+                    </div>
+
+                    <!-- Testing Status -->
+                    <div>
+                        <label for="TestingStatusId">Testing Status</label>
+                        <select class="form-select" id="TestingStatusId" name="TestingStatusId">
+                            <option value="">Select Testing Status</option>
+                            @foreach (var item in Model.TestingStatuses)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <h3 class="bug-section-title">Additional Information</h3>
+
+                    <!-- Comments / Updates -->
+                    <div class="bug-full">
+                        <label for="CommentsUpdates">Comments / Updates</label>
+                        <textarea class="form-control" id="CommentsUpdates" name="CommentsUpdates" rows="3"></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="bug-drawer-footer">
+            <button type="button" class="btn bug-secondary" data-bs-dismiss="offcanvas" id="closeBug">Cancel</button>
+            <button type="submit" form="bugForm" class="btn bug-primary" id="saveBug">Save</button>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteBugModal" tabindex="-1" aria-labelledby="deleteBugTitle">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-
+                <!-- Modal Header -->
                 <div class="modal-header">
-                    <h5 class="modal-title"
-                        id="deleteBugLabel">
-                        Delete Bug
-                    </h5>
-
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close">
-                    </button>
+                    <h2 class="modal-title fs-5" id="deleteBugTitle">Delete Bug</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
+                <!-- Modal Body -->
                 <div class="modal-body">
-                    <p class="mb-0">
-                        Are you sure you want to delete this Bug?
-                    </p>
+                    Are you sure you want to delete Bug <strong id="deleteBugId"></strong>?
                 </div>
 
+                <!-- Modal Footer -->
                 <div class="modal-footer">
-                    <button type="button"
-                            class="btn btn-secondary"
-                            data-bs-dismiss="modal">
-                        Cancel
-                    </button>
-
-                    <button type="button"
-                            class="btn btn-danger"
-                            id="btnConfirmDelete">
-                        <i class="bi bi-trash me-2"></i>
-                        Delete
-                    </button>
-
-                    <form method="post"
-                          asp-page-handler="Delete"
-                          id="deleteForm">
-
-                        <input type="hidden"
-                               id="deleteBugId"
-                               name="bugId" />
-                    </form>
+                    <button type="button" class="btn bug-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDelete" class="btn bug-danger">Delete</button>
                 </div>
-
             </div>
         </div>
-
     </div>
 </div>
 
-
-@section Scripts
-{
-   <script src="~/js/admin/bug/bug-index.js" asp-append-version="true"> </script> 
+@section Scripts {
+    <script src="~/js/admin/bug/bug-index.js" asp-append-version="true"></script>
 }
-

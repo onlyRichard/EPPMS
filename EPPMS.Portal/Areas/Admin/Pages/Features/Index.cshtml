@@ -3,72 +3,148 @@
 @{
     ViewData["Title"] = "Features & Epics";
 }
+
 @section Styles {
     <link href="~/css/admin/feature/featureindex.css" rel="stylesheet" asp-append-version="true" />
 }
+
 <div class="features-page" id="featuresPage">
+    <!-- Page Header -->
     <section class="feature-header">
         <div class="row align-items-center g-3">
             <div class="col">
                 <h1 class="page-title">Features &amp; Epics</h1>
                 <p class="page-subtitle">Manage and track product features and epics across applications and releases.</p>
             </div>
-            <div class="col-auto"><button type="button" id="btnNewFeature" class="btn feature-create-button"><i class="bi bi-plus-lg"></i> New Feature</button></div>
+            <div class="col-auto">
+                <button type="button" id="btnNewFeature" class="btn feature-create-button">
+                    <i class="bi bi-plus-lg"></i> New Feature
+                </button>
+            </div>
         </div>
     </section>
+
+    <!-- Statistics Cards -->
     <section class="statistics-section eppms-kpi" aria-label="Feature statistics">
         <div class="feature-stat-grid">
+            <!-- Total -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-total"><i class="bi bi-grid-3x2-gap"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Total</h3><div class="stat-value">@(Model.Features.Count)</div></div>
+                    <div class="stat-icon stat-total">
+                        <i class="bi bi-grid-3x2-gap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Total</h3>
+                        <div class="stat-value">@Model.Features.Count</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- Features -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-features"><i class="bi bi-box"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Features</h3><div class="stat-value">@(Model.Features.Count(x => x.RequestType == "Feature"))</div></div>
+                    <div class="stat-icon stat-features">
+                        <i class="bi bi-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Features</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.RequestType == "Feature"))</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- Epics -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-epics"><i class="bi bi-layers"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Epics</h3><div class="stat-value">@(Model.Features.Count(x => x.RequestType == "Epic"))</div></div>
+                    <div class="stat-icon stat-epics">
+                        <i class="bi bi-layers"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Epics</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.RequestType == "Epic"))</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- Completed -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-completed"><i class="bi bi-check-circle"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Completed</h3><div class="stat-value">@(Model.Features.Count(x => x.Status == "Completed"))</div></div>
+                    <div class="stat-icon stat-completed">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Completed</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.Status == "Completed"))</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- In Progress -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-in-progress"><i class="bi bi-play-circle"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">In Progress</h3><div class="stat-value">@(Model.Features.Count(x => x.Status == "In Progress"))</div></div>
+                    <div class="stat-icon stat-in-progress">
+                        <i class="bi bi-play-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">In Progress</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.Status == "In Progress"))</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- Pipeline -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-pipeline"><i class="bi bi-hourglass-split"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Pipeline</h3><div class="stat-value">@(Model.Features.Count(x => x.Status == "Pipeline" || x.Status == "TBD" || x.Status == "Not Started"))</div></div>
+                    <div class="stat-icon stat-pipeline">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Pipeline</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.Status == "Pipeline" || x.Status == "TBD" || x.Status == "Not Started"))</div>
+                    </div>
                 </article>
             </div>
+
+            <!-- Cancelled -->
             <div class="col">
                 <article class="stat-card">
-                    <div class="stat-icon stat-cancelled"><i class="bi bi-x-circle"></i></div>
-                    <div class="stat-content"><h3 class="stat-title">Cancelled</h3><div class="stat-value">@(Model.Features.Count(x => x.Status == "Cancelled"))</div></div>
+                    <div class="stat-icon stat-cancelled">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-title">Cancelled</h3>
+                        <div class="stat-value">@(Model.Features.Count(x => x.Status == "Cancelled"))</div>
+                    </div>
                 </article>
             </div>
         </div>
     </section>
+
+    <!-- Feature and Epic List -->
     <section class="feature-table-section">
         <div class="card feature-table-card">
-            <div class="card-header feature-table-header"><div><h2 class="table-title">Feature &amp; Epic List</h2><span class="table-subtitle" id="featureSummary">Showing @Model.Features.Count item(s)</span></div></div>
+            <div class="card-header feature-table-header">
+                <div>
+                    <h2 class="table-title">Feature &amp; Epic List</h2>
+                    <span class="table-subtitle" id="featureSummary">
+                        Showing @Model.Features.Count item(s)
+                    </span>
+                </div>
+            </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table feature-table" id="featureTable">
-                        <thead><tr><th>Feature ID</th><th>App</th><th>Request Type</th><th>Description</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th>Feature ID</th>
+                                <th>App</th>
+                                <th>Request Type</th>
+                                <th>Description</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
                         <tbody>
                             @foreach (var feature in Model.Features)
                             {
@@ -93,13 +169,33 @@
                                     _ => "bi-circle"
                                 };
                                 <tr>
-                                    <td class="feature-title">@feature.FeatureId</td>
+                                    <td class="feature-title">
+                                        @feature.FeatureId
+                                    </td>
                                     <td>@feature.ApplicationModule</td>
-                                    <td><span class="feature-type-badge type-@requestTypeKey"><i class="bi @requestTypeIcon"></i> @feature.RequestType</span></td>
-                                    <td class="feature-description">@feature.Description</td>
-                                    <td><span class="feature-priority-badge priority-@priorityKey">@feature.Priority</span></td>
-                                    <td><span class="feature-status-badge status-@statusKey"><i class="bi @statusIcon"></i> @feature.Status</span></td>
-                                    <td class="text-center"><button type="button" class="btn feature-action-button" data-id="@feature.FeatureId" aria-label="Actions for feature @feature.FeatureId" aria-expanded="false" aria-controls="featureMenu"><i class="bi bi-three-dots-vertical"></i></button></td>
+                                    <td>
+                                        <span class="feature-type-badge type-@requestTypeKey">
+                                            <i class="bi @requestTypeIcon"></i> @feature.RequestType
+                                        </span>
+                                    </td>
+                                    <td class="feature-description">
+                                        @feature.Description
+                                    </td>
+                                    <td>
+                                        <span class="feature-priority-badge priority-@priorityKey">
+                                            @feature.Priority
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="feature-status-badge status-@statusKey">
+                                            <i class="bi @statusIcon"></i> @feature.Status
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn feature-action-button" data-id="@feature.FeatureId" aria-label="Actions for feature @feature.FeatureId" aria-expanded="false" aria-controls="featureMenu">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -108,23 +204,63 @@
             </div>
         </div>
     </section>
+
+    <!-- Feature Action Menu -->
     <div class="feature-floating-menu" id="featureMenu" hidden>
-        <button type="button" id="btnEditFeature" class="dropdown-item"><i class="bi bi-pencil-square"></i> Update</button>
-        <button type="button" id="btnDeleteFeature" class="dropdown-item text-danger"><i class="bi bi-trash"></i> Delete</button>
+        <button type="button" id="btnViewFeature" class="dropdown-item">
+            <i class="bi bi-eye"></i> View
+        </button>
+        <button type="button" id="btnEditFeature" class="dropdown-item">
+            <i class="bi bi-pencil-square"></i> Update
+        </button>
+        <hr class="dropdown-divider" />
+        <button type="button" id="btnDeleteFeature" class="dropdown-item text-danger">
+            <i class="bi bi-trash"></i> Delete
+        </button>
     </div>
+
+    <!-- Add / Update / View Feature Drawer -->
     <div class="offcanvas offcanvas-end feature-drawer" tabindex="-1" id="featureDrawer" aria-labelledby="drawerTitle" data-bs-backdrop="false" data-bs-scroll="true">
+
+        <!-- Drawer Header -->
         <div class="offcanvas-header feature-drawer-header">
-            <i class="bi bi-plus-circle" id="drawerIcon"></i>
-            <div class="flex-grow-1"><h2 class="offcanvas-title" id="drawerTitle">Add Feature</h2><p id="drawerSubtitle">Enter feature or epic information.</p></div>
+            <div class="feature-drawer-heading">
+                <div class="feature-drawer-icon">
+                    <i class="bi bi-plus-lg" id="drawerIcon" aria-hidden="true"></i>
+                </div>
+                <div class="feature-drawer-heading-text">
+                    <h2 class="offcanvas-title" id="drawerTitle">Add Feature</h2>
+                    <p id="drawerSubtitle">Enter feature or epic information.</p>
+                </div>
+            </div>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
-        <form id="featureForm" method="post" asp-page-handler="Create" data-create-url="@Url.Page("./Index", "Create")" data-update-url="@Url.Page("./Index", "Update")" data-details-url="@Url.Page("./Index", "Details")" class="feature-drawer-form">
-            <div class="offcanvas-body feature-drawer-body">
+
+        <!-- Feature Form -->
+        <form id="featureForm" method="post" asp-page-handler="Create"
+              data-create-url="@Url.Page("./Index", "Create")"
+              data-update-url="@Url.Page("./Index", "Update")"
+              data-details-url="@Url.Page("./Index", "Details")"
+              class="feature-drawer-form">
+
+            <!-- Drawer Body -->
+            <div class="offcanvas-body feature-drawer-body feature-form-grid">
                 <div id="drawerError" class="alert alert-danger" role="alert" hidden></div>
-                <div class="mb-3" id="featureIdGroup" hidden><label for="featureId" class="form-label">Feature ID</label><input id="featureId" name="Feature.FeatureId" class="form-control" readonly disabled /></div>
+
+                <!-- Feature ID -->
+                <div class="mb-3" id="featureIdGroup" hidden>
+                    <label for="featureId" class="form-label">Feature ID</label>
+                    <input id="featureId" name="Feature.FeatureId" class="form-control" readonly disabled />
+                </div>
+
+                <!-- Feature Information -->
                 <h3 class="feature-form-section">Feature Information</h3>
+
+                <!-- Application -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureAppId">App <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureAppId">
+                        App <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <select class="form-select" id="featureAppId" name="Feature.AppId" required>
                         <option value="">Select app</option>
                         @foreach (var item in Model.Applications)
@@ -134,13 +270,21 @@
                     </select>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.AppId" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Title -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureTitle">Title <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureTitle">
+                        Title <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <input class="form-control" type="text" id="featureTitle" name="Feature.Title" maxlength="250" required />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.Title" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Request Type -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureRequestTypeId">Request Type <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureRequestTypeId">
+                        Request Type <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <select class="form-select" id="featureRequestTypeId" name="Feature.RequestTypeId" required data-feature-dropdown="RequestTypeId">
                         <option value="">Select request type</option>
                         @foreach (var item in Model.RequestTypes)
@@ -150,30 +294,54 @@
                     </select>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.RequestTypeId" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Description -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureDescription">Description <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureDescription">
+                        Description <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <textarea class="form-control" id="featureDescription" name="Feature.Description" rows="3" required></textarea>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.Description" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Request Information -->
                 <h3 class="feature-form-section">Request Information</h3>
+
+                <!-- Requested By -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureRequestedBy">Requested By (stakeholder)</label>
+                    <label class="form-label" for="featureRequestedBy">
+                        Requested By (stakeholder)
+                    </label>
                     <input class="form-control" type="text" id="featureRequestedBy" name="Feature.RequestedBy" maxlength="32" />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.RequestedBy" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Communicated By -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureCommunicatedBy">Communicated By (Voyager-BI team)</label>
+                    <label class="form-label" for="featureCommunicatedBy">
+                        Communicated By (Voyager-BI team)
+                    </label>
                     <input class="form-control" type="text" id="featureCommunicatedBy" name="Feature.CommunicatedBy" maxlength="200" />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.CommunicatedBy" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Date Raised -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureDateRaised">Date Raised <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureDateRaised">
+                        Date Raised <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <input class="form-control" type="date" id="featureDateRaised" name="Feature.DateRaised" required />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.DateRaised" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Priority and Status -->
                 <h3 class="feature-form-section">Priority &amp; Status</h3>
+
+                <!-- Priority -->
                 <div class="mb-3">
-                    <label class="form-label" for="featurePriorityId">Priority <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featurePriorityId">
+                        Priority <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <select class="form-select" id="featurePriorityId" name="Feature.PriorityId" required data-feature-dropdown="PriorityId">
                         <option value="">Select priority</option>
                         @foreach (var item in Model.Priorities)
@@ -183,8 +351,12 @@
                     </select>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.PriorityId" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Approval Status -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureApprovalStatusId">Approval Status <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureApprovalStatusId">
+                        Approval Status <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <select class="form-select" id="featureApprovalStatusId" name="Feature.ApprovalStatusId" required data-feature-dropdown="ApprovalStatusId">
                         <option value="">Select approval status</option>
                         @foreach (var item in Model.ApprovalStatus)
@@ -194,8 +366,12 @@
                     </select>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.ApprovalStatusId" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Status -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureStatusId">Status <span class="required text-danger" aria-hidden="true">*</span></label>
+                    <label class="form-label" for="featureStatusId">
+                        Status <span class="required text-danger" aria-hidden="true">*</span>
+                    </label>
                     <select class="form-select" id="featureStatusId" name="Feature.StatusId" required data-feature-dropdown="StatusId">
                         <option value="">Select status</option>
                         @foreach (var item in Model.Statuses)
@@ -205,48 +381,98 @@
                     </select>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.StatusId" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Timeline -->
                 <h3 class="feature-form-section">Timeline</h3>
+
+                <!-- Start Date -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureStartDate">Start Date</label>
+                    <label class="form-label" for="featureStartDate">
+                        Start Date
+                    </label>
                     <input class="form-control" type="date" id="featureStartDate" name="Feature.StartDate" />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.StartDate" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- End Date -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureEndDate">End Date</label>
+                    <label class="form-label" for="featureEndDate">
+                        End Date
+                    </label>
                     <input class="form-control" type="date" id="featureEndDate" name="Feature.EndDate" />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.EndDate" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Target Release -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureTargetRelease">Target Release</label>
+                    <label class="form-label" for="featureTargetRelease">
+                        Target Release
+                    </label>
                     <input class="form-control" type="date" id="featureTargetRelease" name="Feature.TargetRelease" />
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.TargetRelease" data-valmsg-replace="true"></span>
                 </div>
+
+                <!-- Additional Information -->
                 <h3 class="feature-form-section">Additional Information</h3>
+
+                <!-- Links / Notes -->
                 <div class="mb-3">
-                    <label class="form-label" for="featureLinksNotes">Links / Notes</label>
+                    <label class="form-label" for="featureLinksNotes">
+                        Links / Notes
+                    </label>
                     <textarea class="form-control" id="featureLinksNotes" name="Feature.LinksNotes" rows="3"></textarea>
                     <span class="text-danger field-validation-valid" data-valmsg-for="Feature.LinksNotes" data-valmsg-replace="true"></span>
                 </div>
             </div>
+
+            <!-- Drawer Footer -->
             <div class="feature-drawer-footer">
-                <button type="button" class="btn btn-light" data-bs-dismiss="offcanvas">Cancel</button>
-                <button type="submit" id="btnSaveFeature" class="btn feature-create-button"><i class="bi bi-floppy"></i> <span id="drawerSubmitLabel">Save Feature</span></button>
+                <button type="button" id="btnCloseFeature" class="btn btn-light" data-bs-dismiss="offcanvas">
+                    Cancel
+                </button>
+                <button type="submit" id="btnSaveFeature" class="btn feature-create-button">
+                    <i class="bi bi-floppy"></i>
+                    <span id="drawerSubmitLabel">Save Feature</span>
+                </button>
             </div>
         </form>
     </div>
+
+    <!-- Delete Confirmation Modal -->
     <div class="modal fade" id="deleteFeatureModal" tabindex="-1" aria-labelledby="deleteFeatureModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header"><h2 class="modal-title fs-5" id="deleteFeatureModalLabel">Delete Feature</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                <div class="modal-body">Are you sure you want to delete this feature or epic? It will be removed from the active list.</div>
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="deleteFeatureModalLabel">
+                        Delete Feature
+                    </h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    Are you sure you want to delete this feature or epic? It will be removed from the active list.
+                </div>
+
+                <!-- Modal Footer -->
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                    <form method="post" asp-page-handler="Delete" id="deleteForm"><input type="hidden" id="deleteFeatureId" name="featureId" /><button type="submit" id="btnConfirmDelete" class="btn btn-danger">Delete</button></form>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <form method="post" asp-page-handler="Delete" id="deleteForm">
+                        <input type="hidden" id="deleteFeatureId" name="featureId" />
+                        <button type="submit" id="btnConfirmDelete" class="btn btn-danger">
+                            Delete
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 @section Scripts {
     <script src="~/js/admin/feature/feature-index.js" asp-append-version="true"></script>
 }
