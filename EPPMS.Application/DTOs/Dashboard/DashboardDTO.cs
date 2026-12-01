@@ -17,5 +17,6 @@ namespace EPPMS.Application.DTOs.Dashboard
         public IReadOnlyList<DashboardProjectBreakdownDTO> ProjectBreakdown {get; set; } = [];
         public DashboardTotalsDTO Totals { get; set; } = new();
         public int TotalWorkItems { get; set; }
+        public List<DashboardWorkstreamTrendDTO> WorkstreamTrends { get; set; } = [];
     }
 }

@@ -1006,7 +1006,7 @@
     .dashboard-project-table thead th {
         color: var(--dashboard-navy);
         background: #EDF7FB;
-        font-size: 8px;
+        font-size: 14px;
         font-weight: 750;
     }
 
@@ -1847,5 +1847,126 @@
 @container (width < 520px) {
     .dashboard-page .dashboard-workstream-row {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Workstream Delivery Trends */
+.dashboard-page .dashboard-trend-header {
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dashboard-page .dashboard-trend-period {
+    width: auto;
+    min-width: 150px;
+    min-height: 34px;
+    border: 1px solid #C8C2B8;
+    border-radius: 7px;
+    padding: 6px 28px 6px 10px;
+    color: #3D3C38;
+    background-color: #FFFFFF;
+    font-size: 12px;
+}
+
+.dashboard-page .dashboard-trend-body {
+    padding: 4px 14px 14px;
+    min-width: 0;
+}
+
+.dashboard-page .dashboard-trend-chart {
+    position: relative;
+    height: 280px;
+    min-width: 0;
+}
+
+    .dashboard-page .dashboard-trend-chart canvas {
+        max-width: 100%;
+    }
+
+.dashboard-page #workstreamTrendEmpty {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    align-content: center;
+    text-align: center;
+    color: #667085;
+    font-size: 13px;
+}
+
+.dashboard-page .dashboard-trend-summaries {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.dashboard-page .dashboard-trend-summary {
+    min-width: 0;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 8px;
+    padding: 12px;
+    background: #FFFFFF;
+}
+
+.dashboard-page .dashboard-trend-summary-title {
+    color: #3D3C38;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.dashboard-page .dashboard-trend-summary-value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+    font-size: 11px;
+    color: #667085;
+}
+
+    .dashboard-page .dashboard-trend-summary-value strong {
+        color: var(--trend-color);
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .dashboard-page .dashboard-trend-summary-value b {
+        margin-left: auto;
+        color: #3D3C38;
+    }
+
+.dashboard-page .dashboard-trend-track {
+    height: 5px;
+    border-radius: 5px;
+    background: #EDE8E0;
+    overflow: hidden;
+}
+
+    .dashboard-page .dashboard-trend-track span {
+        display: block;
+        height: 100%;
+        background: var(--trend-color);
+    }
+
+.dashboard-page .dashboard-trend-coverage {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: #667085;
+}
+
+@container (width < 1000px) {
+    .dashboard-page .dashboard-trend-summaries {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (width < 520px) {
+    .dashboard-page .dashboard-trend-summaries {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .dashboard-trend-chart {
+        height: 250px;
     }
 }

@@ -37,7 +37,8 @@
         time: ""
     },
     charts: {
-        overallStatusDistribution: null
+        overallStatusDistribution: null,
+        workstreamTrend: null
     },
 
     colors: {
@@ -55,6 +56,7 @@
 
     registerEvents: function () {
         const self = this;
+        $("#workstreamTrendPeriod").on("change", function () { self.renderWorkstreams(); });
 
         $(this.selectors.projectSearch)
             .on("input", function () {
@@ -485,7 +487,7 @@
 
         this.renderOverallStatus();
 
-        this.renderWorkstreams();
+        this.renderWorkstreams(originalData);
 
         this.renderExecutiveAttention();
 
@@ -524,6 +526,7 @@
 
 
         this.filteredData = null;
+        $("#workstreamTrendPeriod").val("6");
         $(this.selectors.projectSearch).val("");
 
 
@@ -668,132 +671,61 @@
             });
     },
 
-    /* =========================================================
-       WORKSTREAM PERFORMANCE
-       ========================================================= */
-
-    renderWorkstreams: function () {
-        const totals = this.data.totals || {};
-
-        this.renderWorkstream(
-            "#workstreamFeatures",
-            "features",
-            "Features & Epics",
-            "bi-bullseye",
-            totals.featuresEpics || {}
-        );
-
-        this.renderWorkstream(
-            "#workstreamModules",
-            "modules",
-            "Technical Modules",
-            "bi-box",
-            totals.technicalModules || {}
-        );
-
-        this.renderWorkstream(
-            "#workstreamTasks",
-            "tasks",
-            "Tasks",
-            "bi-list-task",
-            totals.tasks || {}
-        );
-
-        this.renderWorkstream(
-            "#workstreamBugs",
-            "bugs",
-            "Bugs & Enhancements",
-            "bi-bug",
-            totals.bugsEnhancements || {},
-            true
-        );
-    },
-
-    renderWorkstream: function (
-        selector,
-        type,
-        title,
-        icon,
-        data,
-        includeUat
-    ) {
-        const total = data.total || 0;
-        const completed = data.completed || 0;
-
-        const percentage =
-            this.getPercentage(
-                completed,
-                total,
-                0
-            );
-
-        const uatRow = includeUat
-            ? `
-                <div class="workstream-status-row">
-                    <span class="status-dot uat"></span>
-                    <strong>${data.uat || 0}</strong>
-                    <span>UAT</span>
-                </div>
-              `
-            : "";
-
-        const html = `
-            <div class="workstream-heading ${type}">
-                <i class="bi ${icon}"></i>
-                <span>${title}</span>
-            </div>
-
-            <div class="workstream-body">
-
-                <div class="workstream-summary">
-                    <strong>${total}</strong>
-                    <span>Total Items</span>
-                </div>
-
-                <div class="workstream-progress"
-                     style="--progress:${percentage * 3.6}deg">
-
-                    <div class="workstream-progress-inner">
-                        <strong>${percentage}%</strong>
-                        <span>Completed</span>
-                    </div>
-
-                </div>
-
-                <div class="workstream-statuses">
-
-                    <div class="workstream-status-row">
-                        <span class="status-dot completed"></span>
-                        <strong>${completed}</strong>
-                        <span>Completed</span>
-                    </div>
-
-                    <div class="workstream-status-row">
-                        <span class="status-dot progress"></span>
-                        <strong>${data.inProgress || 0}</strong>
-                        <span>In Progress</span>
-                    </div>
-
-                    <div class="workstream-status-row">
-                        <span class="status-dot pipeline"></span>
-                        <strong>${data.pipeline || 0}</strong>
-                        <span>Pipeline</span>
-                    </div>
-
-                    ${uatRow}
-
-                    <div class="workstream-status-row">
-                        <span class="status-dot cancelled"></span>
-                        <strong>${data.cancelled || 0}</strong>
-                        <span>Cancelled</span>
-                    </div>
-
-                </div>
-
-            </div>
-        `;
-
-        $(selector).html(html);
+    // Workstream Delivery Trends
+    renderWorkstreams: function (source = this.data) {
+        if (!source) return;
+        const streams = [
+            { key: "features", total: "featuresEpics", field: "featuresEpicsCompleted", label: "Features & Epics", color: "#E4780C" },
+            { key: "modules", total: "technicalModules", field: "technicalModulesCompleted", label: "Technical Modules", color: "#15A796" },
+            { key: "tasks", total: "tasks", field: "tasksCompleted", label: "Tasks", color: "#095F87" },
+            { key: "bugs", total: "bugsEnhancements", field: "bugsEnhancementsCompleted", label: "Bugs & Enhancements", color: "#D71515" }
+        ];
+        const projectId = this.filters.projectId;
+        const scope = (source.workstreamTrends || []).filter(row => projectId ? String(row.appId) === String(projectId) : row.appId === null);
+        scope.sort((a, b) => (a.year * 12 + a.month) - (b.year * 12 + b.month));
+        const latest = scope[scope.length - 1];
+        const period = $("#workstreamTrendPeriod").val() || "6";
+        const rows = period === "ytd" ? scope.filter(row => latest && row.year === latest.year) : scope.slice(-Number(period));
+        const selected = streams.filter(stream => !this.filters.workstream || stream.key === this.filters.workstream);
+        const statusExcluded = this.filters.status && this.filters.status !== "completed";
+        const totals = projectId ? (source.projectBreakdown || []).find(project => String(project.projectId) === String(projectId)) || {} : source.totals || {};
+        const summaries = selected.map(stream => {
+            const item = totals[stream.total] || {};
+            const completed = Number(item.completed) || 0;
+            const total = Number(item.total) || 0;
+            const percentage = total > 0 ? Math.round(completed / total * 100) : 0;
+            return `<div class="dashboard-trend-summary" style="--trend-color:${stream.color}">
+                <div class="dashboard-trend-summary-title">${stream.label}</div>
+                <div class="dashboard-trend-summary-value"><strong>${completed}</strong><span>of ${total} completed</span><b>${percentage}%</b></div>
+                <div class="dashboard-trend-track"><span style="width:${Math.min(100, percentage)}%"></span></div>
+            </div>`;
+        });
+        $("#workstreamTrendSummaries").html(statusExcluded ? "" : summaries.join(""));
+        const coverage = latest && latest.totalCompletedItems > 0 ? (latest.validCompletionDates / latest.totalCompletedItems * 100).toFixed(2) + "%" : "N/A";
+        $("#workstreamTrendCoverage").text(statusExcluded ? "Completion trends are available for All Statuses or Completed." : latest ? `Current scope date coverage: ${coverage}. ${latest.missingCompletionDates} missing and ${latest.futureCompletionDates} future completion dates excluded. Summary cards show current totals, regardless of period.` : "Historical data unavailable.");
+        const canvas = document.getElementById("workstreamTrendChart");
+        const empty = document.getElementById("workstreamTrendEmpty");
+        if (!canvas || !empty) return;
+        if (this.charts.workstreamTrend) {
+            this.charts.workstreamTrend.destroy();
+            this.charts.workstreamTrend = null;
+        }
+        const unavailable = !rows.length || Boolean(statusExcluded) || typeof Chart === "undefined";
+        canvas.hidden = unavailable;
+        empty.hidden = !unavailable;
+        empty.textContent = statusExcluded ? "Select All Statuses or Completed to view delivery trends." : typeof Chart === "undefined" ? "Chart library unavailable." : "No historical completion data available.";
+        if (unavailable) return;
+        const labels = rows.map(row => new Date(row.year, row.month - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" }));
+        this.charts.workstreamTrend = new Chart(canvas, {
+            type: "line",
+            data: { labels, datasets: selected.map(stream => ({ label: stream.label, data: rows.map(row => Number(row[stream.field]) || 0), borderColor: stream.color, backgroundColor: stream.color, borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, tension: 0, fill: false })) },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { mode: "index", intersect: false },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } },
+                plugins: { legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: context => `${context.dataset.label}: ${context.raw} completed` } } }
+            }
+        });
     },
 
     /* =========================================================

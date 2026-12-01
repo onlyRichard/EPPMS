@@ -480,59 +480,26 @@
         </div>
 
         <section class="dashboard-card dashboard-workstream-section">
-
-            <div class="dashboard-section-header">
-
+            <div class="dashboard-section-header dashboard-trend-header">
                 <div>
-
-                    <h2>
-                        Workstream Performance
-                    </h2>
-
-                    <p>
-                        Volume and delivery status by workstream
-                    </p>
-
+                    <h2>Workstream Delivery Trends</h2>
+                    <p>Cumulative completion by workstream</p>
                 </div>
-
+                <select id="workstreamTrendPeriod" class="dashboard-filter-select dashboard-trend-period" aria-label="Trend period">
+                    <option value="3">Last 3 Months</option>
+                    <option value="6" selected>Last 6 Months</option>
+                    <option value="12">Last 12 Months</option>
+                    <option value="ytd">Year to Date</option>
+                </select>
             </div>
-
-            <div class="row dashboard-workstream-row">
-
-                <div class="dashboard-workstream-column">
-
-                    <div id="workstreamFeatures"
-                         class="dashboard-workstream-card">
-                    </div>
-
+            <div class="dashboard-trend-body">
+                <div class="dashboard-trend-chart">
+                    <canvas id="workstreamTrendChart" role="img" aria-label="Monthly cumulative workstream completions"></canvas>
+                    <p id="workstreamTrendEmpty" hidden>No historical completion data available.</p>
                 </div>
-
-                <div class="dashboard-workstream-column">
-
-                    <div id="workstreamModules"
-                         class="dashboard-workstream-card">
-                    </div>
-
-                </div>
-
-                <div class="dashboard-workstream-column">
-
-                    <div id="workstreamTasks"
-                         class="dashboard-workstream-card">
-                    </div>
-
-                </div>
-
-                <div class="dashboard-workstream-column">
-
-                    <div id="workstreamBugs"
-                         class="dashboard-workstream-card">
-                    </div>
-
-                </div>
-
+                <div id="workstreamTrendSummaries" class="dashboard-trend-summaries"></div>
+                <p id="workstreamTrendCoverage" class="dashboard-trend-coverage" aria-live="polite"></p>
             </div>
-
         </section>
 
         <section class="dashboard-card dashboard-project-card">
@@ -677,7 +644,8 @@
     </div>
 
     <div class="offcanvas-body">
-        <div id="executiveAttentionAll"  class="dashboard-attention-all"> </div>    </div>
+        <div id="executiveAttentionAll" class="dashboard-attention-all"> </div>
+    </div>
 </div>
 
 @section Scripts {

@@ -2,9 +2,6 @@
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Application.Interfaces.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EPPMS.Application.Services
 {
@@ -16,15 +13,14 @@ namespace EPPMS.Application.Services
         {
             _dashboardRepository = dashboardRepository;
         }
+
         public async Task<DashboardDTO> GetDashboardAsync(CancellationToken cancellationToken)
         {
             var dashboard = await _dashboardRepository.GetDashboardAsync(cancellationToken);
-
             if (dashboard is null)
             {
-                throw new NotFoundException($"Dashboard '{dashboard}' was not found.");
+                throw new NotFoundException("Dashboard data was not found.");
             }
-
             return dashboard;
         }
     }
