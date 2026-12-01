@@ -1613,10 +1613,6 @@
     .dashboard-page .dashboard-kpi-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
-    .dashboard-page .dashboard-workstream-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @container (max-width: 740px) {
@@ -1631,7 +1627,6 @@
 
 @container (max-width: 460px) {
     .dashboard-page .dashboard-kpi-row,
-    .dashboard-page .dashboard-workstream-row,
     .dashboard-page .dashboard-status-content {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1803,15 +1798,53 @@
    RESPONSIVE WORKSTREAM LAYOUT
    ============================================================ */
 
-@container (max-width: 1250px) {
+@container (width < 1250px) {
+    .dashboard-page .dashboard-workstream-row {
+        gap: 8px;
+        padding: 0 10px 10px;
+    }
 
+    .dashboard-page .dashboard-workstream-card {
+        padding: 10px;
+    }
+
+    .dashboard-page .workstream-body {
+        grid-template-columns: minmax(44px, 1fr) 52px minmax(0, 2fr);
+        column-gap: 6px;
+    }
+
+    .dashboard-page .workstream-progress {
+        width: 52px;
+        height: 52px;
+    }
+
+    .dashboard-page .workstream-progress-inner {
+        width: 38px;
+        height: 38px;
+    }
+
+    .dashboard-page .workstream-status-row {
+        grid-template-columns: 8px 22px minmax(0, 1fr);
+        column-gap: 4px;
+    }
+
+        .dashboard-page .workstream-status-row > span:last-child {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+    .dashboard-page .workstream-statuses {
+        grid-auto-rows: minmax(16px, auto);
+    }
+}
+
+@container (width < 1000px) {
     .dashboard-page .dashboard-workstream-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@container (max-width: 520px) {
-
+@container (width < 520px) {
     .dashboard-page .dashboard-workstream-row {
         grid-template-columns: minmax(0, 1fr);
     }
