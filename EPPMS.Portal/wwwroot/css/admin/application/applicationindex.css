@@ -619,13 +619,7 @@
    RESPONSIVE DRAWER LAYOUT
 =========================================================== */
 
-@media (min-width: 1250px) {
 
-    .applications-page:has(.application-drawer.show),
-    .applications-page:has(.application-drawer.showing) {
-        width: calc(100% - 540px);
-    }
-}
 
 
 /* ===========================================================
@@ -1189,4 +1183,15 @@
 /* Preserve Drawer Visibility Rules */
 .application-drawer [hidden] {
     display: none !important;
+}
+/* Shared push-mode standard: reserve index space at every viewport width. */
+.applications-page:has(.application-drawer:is(.show, .showing, .hiding)) {
+    width: max(0px, calc(100% - min(520px, 55vw) - 20px));
+    min-width: 0;
+}
+
+.applications-page .application-drawer {
+    --bs-offcanvas-width: min(520px, 55vw);
+    width: min(520px, 55vw);
+    max-width: 55vw;
 }

@@ -752,11 +752,7 @@
     }
 }
 
-@media (min-width: 1250px) {
-    .features-page.feature-drawer-open {
-        padding-right: 532px;
-    }
-}
+
 
 @media (max-width: 575.98px) {
     .features-page .feature-drawer-header, .features-page .feature-drawer-body, .features-page .feature-drawer-footer {
@@ -1512,4 +1508,16 @@
         min-width: 0;
         white-space: normal;
     }
+}
+
+/* Shared push-mode standard: reserve index space at every viewport width. */
+.features-page:has(.feature-drawer:is(.show, .showing, .hiding)) {
+    width: max(0px, calc(100% - min(720px, 55vw) - 20px));
+    min-width: 0;
+}
+
+.features-page .feature-drawer {
+    --bs-offcanvas-width: min(720px, 55vw);
+    width: min(720px, 55vw);
+    max-width: 55vw;
 }

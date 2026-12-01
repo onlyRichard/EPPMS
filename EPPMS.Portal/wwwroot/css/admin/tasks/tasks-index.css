@@ -551,11 +551,7 @@
 }
 
 /* Desktop push drawer: same breakpoint and clearance as Technical Modules. */
-@media (min-width:1600px) {
-    .task-index-page:has(.task-drawer:is(.show,.showing,.hiding)) {
-        width: calc(100% - var(--task-drawer-clearance));
-    }
-}
+
 
 @media (max-width:767.98px) {
     .task-index-page .task-drawer {
@@ -623,4 +619,16 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+}
+
+/* Shared push-mode standard: reserve index space at every viewport width. */
+.task-index-page:has(.task-drawer:is(.show, .showing, .hiding)) {
+    width: max(0px, calc(100% - min(720px, 55vw) - 20px));
+    min-width: 0;
+}
+
+.task-index-page .task-drawer {
+    --bs-offcanvas-width: min(720px, 55vw);
+    width: min(720px, 55vw);
+    max-width: 55vw;
 }

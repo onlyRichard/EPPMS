@@ -593,11 +593,7 @@
    DESKTOP PUSH DRAWER
 =========================================================== */
 
-@media (min-width: 1600px) {
-    .bugs-page:has(.bug-drawer:is(.show, .showing, .hiding)) {
-        width: calc(100% - 740px);
-    }
-}
+
 
 /* ===========================================================
    RESPONSIVE KPI CARDS
@@ -659,4 +655,16 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+}
+
+/* Shared push-mode standard: reserve index space at every viewport width. */
+.bugs-page:has(.bug-drawer:is(.show, .showing, .hiding)) {
+    width: max(0px, calc(100% - min(720px, 55vw) - 20px));
+    min-width: 0;
+}
+
+.bugs-page .bug-drawer {
+    --bs-offcanvas-width: min(720px, 55vw);
+    width: min(720px, 55vw);
+    max-width: 55vw;
 }

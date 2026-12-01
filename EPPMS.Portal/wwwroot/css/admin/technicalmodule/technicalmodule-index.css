@@ -1113,13 +1113,7 @@
    DESKTOP PUSH DRAWER
 =========================================================== */
 
-@media (min-width: 1600px) {
-    .technicalmodule-page:has(.technicalmodule-drawer.show),
-    .technicalmodule-page:has(.technicalmodule-drawer.showing),
-    .technicalmodule-page:has(.technicalmodule-drawer.hiding) {
-        width: calc(100% - var(--tm-drawer-clearance));
-    }
-}
+
 
 /* ===========================================================
    TABLET AND MOBILE DRAWER
@@ -1197,4 +1191,16 @@
 #technicalModuleDrawer.technicalmodule-view-mode .technicalmodule-required-note,
 #technicalModuleDrawer #btnSaveTechnicalModule[hidden] {
     display: none !important;
+}
+
+/* Shared push-mode standard: reserve index space at every viewport width. */
+.technicalmodule-page:has(.technicalmodule-drawer:is(.show, .showing, .hiding)) {
+    width: max(0px, calc(100% - min(720px, 55vw) - 20px));
+    min-width: 0;
+}
+
+.technicalmodule-page .technicalmodule-drawer {
+    --bs-offcanvas-width: min(720px, 55vw);
+    width: min(720px, 55vw);
+    max-width: 55vw;
 }
