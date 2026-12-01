@@ -667,3 +667,9 @@
     #taskDrawer .task-drawer-footer [hidden] {
         display: none !important;
     }
+
+/* Tasks Heading Accent */
+.task-index-page .task-heading > div:first-child {
+    border-left: 4px solid #095F87;
+    padding-left: 12px;
+}

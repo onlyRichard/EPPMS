@@ -703,3 +703,9 @@
     #bugDrawer .bug-drawer-footer [hidden] {
         display: none !important;
     }
+
+/* Bug & Enhancement List Accent */
+.bugs-page .bug-table-card > h2 {
+    border-left: 4px solid #D71515;
+    padding-left: 12px;
+}

@@ -1239,3 +1239,9 @@
     .technicalmodule-page .technicalmodule-drawer-footer [hidden] {
         display: none !important;
     }
+
+/* Technical Module List Accent */
+.technicalmodule-page .technicalmodule-list-header > div {
+    border-left: 4px solid #15A796;
+    padding-left: 12px;
+}

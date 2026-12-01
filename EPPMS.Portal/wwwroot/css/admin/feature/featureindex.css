@@ -1556,3 +1556,8 @@
     #featureDrawer .feature-drawer-footer [hidden] {
         display: none !important;
     }
+
+/* Feature & Epic List Accent */
+.features-page .feature-table-header > div {
+    border-left-color: #E4780C;
+}

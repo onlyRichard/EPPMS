@@ -1230,3 +1230,8 @@
     .application-drawer-footer [hidden] {
         display: none !important;
     }
+
+/* Application List Accent */
+.applications-page .application-list-header {
+    border-left-color: #1E82CB;
+}
