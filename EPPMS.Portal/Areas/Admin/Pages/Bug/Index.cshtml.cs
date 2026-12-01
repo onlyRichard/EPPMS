@@ -3,11 +3,13 @@ using EPPMS.Application.DTOs.Bug;
 using EPPMS.Application.DTOs.Lookup;
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.Bug
 {
+    [Authorize]
     public class IndexModel(IBugService bugService, ILookupService lookupService, ICurrentUserService currentUserService, ILogger<IndexModel> logger) : PageModel
     {
         #region Properties

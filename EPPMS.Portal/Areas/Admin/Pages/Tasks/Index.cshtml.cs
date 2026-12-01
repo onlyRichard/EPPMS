@@ -1,13 +1,15 @@
-using EPPMS.Application.DTOs.Task;
 using EPPMS.Application.DTOs.Lookup;
+using EPPMS.Application.DTOs.Task;
 using EPPMS.Application.Interfaces.Services;
 using EPPMS.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.Tasks
 {
+    [Authorize]
     public class IndexModel(ITaskService taskService, ILookupService lookupService, ICurrentUserService currentUserService, ILogger<IndexModel> logger) : PageModel
     {
         public List<TaskListItemDTO> Tasks { get; private set; } = [];

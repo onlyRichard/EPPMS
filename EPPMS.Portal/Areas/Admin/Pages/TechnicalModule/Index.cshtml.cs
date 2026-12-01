@@ -1,16 +1,18 @@
 
-using System.Globalization;
 using EPPMS.Application.DTOs.Application.Response;
 using EPPMS.Application.DTOs.Lookup;
 using EPPMS.Application.DTOs.TechnicalModule;
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Services;
 using EPPMS.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Globalization;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.TechnicalModule
 {
+    [Authorize]
     public class IndexModel : PageModel
     {
         private readonly ITechnicalModuleService _technicalModuleService;

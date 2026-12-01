@@ -1,13 +1,15 @@
-using System.Globalization;
 using EPPMS.Application.DTOs.Feature;
 using EPPMS.Application.DTOs.Lookup;
 using EPPMS.Application.Exceptions;
 using EPPMS.Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Globalization;
 
 namespace EPPMS.Portal.Areas.Admin.Pages.Features;
 
+[Authorize]
 public class IndexModel : PageModel
 {
     private readonly IFeatureService _featureService;
