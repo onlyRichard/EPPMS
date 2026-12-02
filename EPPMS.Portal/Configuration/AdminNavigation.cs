@@ -58,23 +58,15 @@ public static class AdminNavigation
             Route = "/Bug/Index"
         },
 
-        //new()
-        //{
-        //    Title = "Ongoing Tasks",
-        //    Icon = "bi-clock-history",
-        //    Area = "Admin",
-        //    Route = "/OngoingTasks/Index"
-        //},
+        // Help and Documentation
 
-        // Reports
-
-        //new()
-        //{
-        //    DividerBefore = true,
-        //    Title = "Reports",
-        //    Icon = "bi-bar-chart-line",
-        //    Area = "Admin",
-        //    Route = "/Reports/Index"
-        //}
+        new()
+        {
+            DividerBefore = true,
+            Title = "User Guide",
+            Icon = "bi-book",
+            Area = "Admin",
+            Route = "/UserGuide/Index"
+        }
     ];
 }

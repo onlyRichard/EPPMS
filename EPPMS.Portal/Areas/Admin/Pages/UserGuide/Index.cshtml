@@ -1,0 +1,50 @@
+﻿@page
+@model EPPMS.Portal.Areas.Admin.Pages.UserGuide.IndexModel
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/admin/userguide/userguide-index.css" asp-append-version="true" />
+}
+
+<div class="userguide-index-page">
+    <section class="userguide-header">
+        <div class="userguide-heading">
+            <h1 class="page-title">User Guide</h1>
+            <p class="page-subtitle">Learn how to use Voyager TracksApp and its available features.</p>
+        </div>
+        <div class="userguide-actions">
+            <a href="@Model.GuideUrl" target="_blank" rel="noopener noreferrer" class="btn userguide-open">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                Open PDF
+            </a>
+            <a href="@Model.GuideUrl" download="EPPMS_Illustrated_Quick_Guide.pdf" class="btn userguide-download">
+                <i class="bi bi-download" aria-hidden="true"></i>
+                Download PDF
+            </a>
+        </div>
+    </section>
+
+    <section class="userguide-document">
+        <div class="userguide-document-header">
+            <div class="userguide-document-icon">
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+            </div>
+            <div class="userguide-document-details">
+                <h2>Illustrated Quick User Guide</h2>
+                <p>6 pages · PDF document</p>
+            </div>
+        </div>
+        <div class="userguide-viewer">
+            <object data="@Model.GuideUrl" type="application/pdf" aria-label="Voyager TracksApp Illustrated Quick User Guide">
+                <div class="userguide-fallback">
+                    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                    <h3>PDF preview is unavailable</h3>
+                    <p>Open or download the user guide to continue reading.</p>
+                    <a href="@Model.GuideUrl" target="_blank" rel="noopener noreferrer" class="btn userguide-download">
+                        Open User Guide
+                    </a>
+                </div>
+            </object>
+        </div>
+    </section>
+</div>
