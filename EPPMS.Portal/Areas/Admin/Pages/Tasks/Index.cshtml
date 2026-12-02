@@ -133,7 +133,7 @@
 
     <!-- Kanban Board -->
     <div class="task-board">
-        @foreach (var status in Model.Statuses.OrderBy(x => x.Id switch { 6 => 1, 3 => 2, 7 => 3, 8 => 4, 1 => 5, 2 => 6, 5 => 7, 4 => 8, _ => 9 }))
+        @foreach (var status in Model.Statuses.OrderBy(x => x.Id switch { 6 => 1, 1 => 2, 3 => 3, 8 => 4, 2 => 5, 7 => 6, 5 => 7, 4 => 8, _ => 9 }))
         {
             var statusClass = status.Name.Trim().ToLowerInvariant().Replace(" ", "-");
             var statusIcon = statusClass switch
