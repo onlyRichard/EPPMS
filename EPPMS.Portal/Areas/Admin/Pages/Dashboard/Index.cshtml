@@ -32,7 +32,7 @@
 
         </div>
 
-        <div class="dashboard-filter-bar">
+        <div class="dashboard-filter-bar dashboard-filter-bar-compact">
 
             <div class="dashboard-filter-item">
                 <select id="dashboardProjectFilter"
@@ -65,30 +65,6 @@
                     <option value="uat">UAT</option>
                     <option value="cancelled">Cancelled</option>
                 </select>
-            </div>
-
-            <div class="dashboard-filter-item">
-                <select id="dashboardEnvironmentFilter" disabled title="Requires backend filter data"
-                        class="dashboard-filter-select"
-                        aria-label="Filter by environment">
-                    <option value="">All Environments</option>
-                </select>
-            </div>
-
-            <div class="dashboard-filter-item dashboard-filter-date">
-
-                <i class="bi bi-calendar3"></i>
-
-                <select id="dashboardTimeFilter" disabled title="Requires backend filter data"
-                        class="dashboard-filter-select"
-                        aria-label="Filter by time">
-                    <option value="">All Time</option>
-                    <option value="30">Last 30 Days</option>
-                    <option value="90">Last 90 Days</option>
-                    <option value="180">Last 6 Months</option>
-                    <option value="365">Last 12 Months</option>
-                </select>
-
             </div>
 
             <button type="button"

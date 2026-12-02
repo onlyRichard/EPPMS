@@ -709,3 +709,125 @@
     border-left: 4px solid #D71515;
     padding-left: 12px;
 }
+
+/* Drawer dropdown colors: native select and selected option. */
+
+#bugDrawer select[name="StatusId"]:has(> option[value="1"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="1"] {
+    background-color: var(--status-not-started-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="1"]:checked) {
+    border-color: var(--status-not-started-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="2"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="2"] {
+    background-color: var(--status-in-progress-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="2"]:checked) {
+    border-color: var(--status-in-progress-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="3"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="3"] {
+    background-color: var(--company-horizon);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="3"]:checked) {
+    border-color: var(--company-oracle);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="4"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="4"] {
+    background-color: var(--status-cancelled-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="4"]:checked) {
+    border-color: var(--status-cancelled-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="5"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="5"] {
+    background-color: var(--status-completed-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="5"]:checked) {
+    border-color: var(--status-completed-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="6"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="6"] {
+    background-color: var(--status-pipeline-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="6"]:checked) {
+    border-color: var(--status-pipeline-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="7"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="7"] {
+    background-color: var(--status-uat-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="7"]:checked) {
+    border-color: var(--status-uat-icon);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="8"]:checked),
+#bugDrawer select[name="StatusId"] > option[value="8"] {
+    background-color: var(--status-tbd-bg);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="StatusId"]:has(> option[value="8"]:checked) {
+    border-color: var(--status-tbd-icon);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="1"]:checked),
+#bugDrawer select[name="SeverityId"] > option[value="1"] {
+    background-color: var(--company-danger);
+    color: var(--company-white);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="1"]:checked) {
+    border-color: var(--company-danger);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="3"]:checked),
+#bugDrawer select[name="SeverityId"] > option[value="3"] {
+    background-color: var(--company-dawn-orange);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="3"]:checked) {
+    border-color: var(--company-chart-tangerine);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="2"]:checked),
+#bugDrawer select[name="SeverityId"] > option[value="2"] {
+    background-color: var(--company-white);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="2"]:checked) {
+    border-color: var(--company-chart-purple);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="5"]:checked),
+#bugDrawer select[name="SeverityId"] > option[value="5"] {
+    background-color: var(--company-dune);
+    color: var(--company-warm-gray);
+}
+
+#bugDrawer select[name="SeverityId"]:has(> option[value="5"]:checked) {
+    border-color: var(--company-slate);
+}

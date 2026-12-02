@@ -1970,3 +1970,99 @@
         height: 250px;
     }
 }
+
+/* Dashboard: three active filters and reset. */
+.dashboard-page .dashboard-filter-bar-compact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+    .dashboard-page .dashboard-filter-bar-compact .dashboard-filter-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-page .dashboard-filter-bar-compact .dashboard-filter-select {
+        width: 100%;
+    }
+
+    .dashboard-page .dashboard-filter-bar-compact .dashboard-reset-filters {
+        margin-left: 0;
+        white-space: nowrap;
+    }
+
+@media (max-width: 991.98px) {
+    .dashboard-page .dashboard-filter-bar-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-page .dashboard-filter-bar-compact {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Dashboard Status Dropdown Colors */
+.dashboard-page #dashboardStatusFilter {
+    --status-background: var(--company-white);
+    --status-border: var(--company-iron);
+    background-color: var(--status-background);
+    border-color: var(--status-border);
+    color: var(--company-warm-gray);
+    font-weight: 600;
+}
+
+    /* Pipeline */
+    .dashboard-page #dashboardStatusFilter:has(option[value="pipeline"]:checked),
+    .dashboard-page #dashboardStatusFilter option[value="pipeline"] {
+        --status-background: var(--status-pipeline-bg);
+        --status-border: var(--status-pipeline-icon);
+    }
+
+    /* In Progress */
+    .dashboard-page #dashboardStatusFilter:has(option[value="inProgress"]:checked),
+    .dashboard-page #dashboardStatusFilter option[value="inProgress"] {
+        --status-background: var(--status-in-progress-bg);
+        --status-border: var(--status-in-progress-icon);
+    }
+
+    /* Completed */
+    .dashboard-page #dashboardStatusFilter:has(option[value="completed"]:checked),
+    .dashboard-page #dashboardStatusFilter option[value="completed"] {
+        --status-background: var(--status-completed-bg);
+        --status-border: var(--status-completed-icon);
+    }
+
+    /* UAT */
+    .dashboard-page #dashboardStatusFilter:has(option[value="uat"]:checked),
+    .dashboard-page #dashboardStatusFilter option[value="uat"] {
+        --status-background: var(--status-uat-bg);
+        --status-border: var(--status-uat-icon);
+    }
+
+    /* Cancelled */
+    .dashboard-page #dashboardStatusFilter:has(option[value="cancelled"]:checked),
+    .dashboard-page #dashboardStatusFilter option[value="cancelled"] {
+        --status-background: var(--status-cancelled-bg);
+        --status-border: var(--status-cancelled-icon);
+    }
+
+/* Selected Status */
+.dashboard-page .dashboard-filter-item.has-value #dashboardStatusFilter {
+    background-color: var(--status-background);
+    border-color: var(--status-border);
+    color: var(--company-warm-gray);
+}
+
+/* Dropdown Options */
+.dashboard-page #dashboardStatusFilter option {
+    background-color: var(--status-background);
+    color: var(--company-warm-gray);
+}
+
+    .dashboard-page #dashboardStatusFilter option[value=""] {
+        background-color: var(--company-white);
+    }
