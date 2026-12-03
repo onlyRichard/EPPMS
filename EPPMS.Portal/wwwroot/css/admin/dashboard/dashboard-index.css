@@ -2005,64 +2005,23 @@
     }
 }
 
-/* Dashboard Status Dropdown Colors */
-.dashboard-page #dashboardStatusFilter {
-    --status-background: var(--company-white);
-    --status-border: var(--company-iron);
-    background-color: var(--status-background);
-    border-color: var(--status-border);
-    color: var(--company-warm-gray);
-    font-weight: 600;
-}
-
-    /* Pipeline */
-    .dashboard-page #dashboardStatusFilter:has(option[value="pipeline"]:checked),
-    .dashboard-page #dashboardStatusFilter option[value="pipeline"] {
-        --status-background: var(--status-pipeline-bg);
-        --status-border: var(--status-pipeline-icon);
-    }
-
-    /* In Progress */
-    .dashboard-page #dashboardStatusFilter:has(option[value="inProgress"]:checked),
-    .dashboard-page #dashboardStatusFilter option[value="inProgress"] {
-        --status-background: var(--status-in-progress-bg);
-        --status-border: var(--status-in-progress-icon);
-    }
-
-    /* Completed */
-    .dashboard-page #dashboardStatusFilter:has(option[value="completed"]:checked),
-    .dashboard-page #dashboardStatusFilter option[value="completed"] {
-        --status-background: var(--status-completed-bg);
-        --status-border: var(--status-completed-icon);
-    }
-
-    /* UAT */
-    .dashboard-page #dashboardStatusFilter:has(option[value="uat"]:checked),
-    .dashboard-page #dashboardStatusFilter option[value="uat"] {
-        --status-background: var(--status-uat-bg);
-        --status-border: var(--status-uat-icon);
-    }
-
-    /* Cancelled */
-    .dashboard-page #dashboardStatusFilter:has(option[value="cancelled"]:checked),
-    .dashboard-page #dashboardStatusFilter option[value="cancelled"] {
-        --status-background: var(--status-cancelled-bg);
-        --status-border: var(--status-cancelled-icon);
-    }
-
-/* Selected Status */
+/* Dashboard Status Filter - Neutral Styling */
+.dashboard-page #dashboardStatusFilter,
 .dashboard-page .dashboard-filter-item.has-value #dashboardStatusFilter {
-    background-color: var(--status-background);
-    border-color: var(--status-border);
-    color: var(--company-warm-gray);
+    background-color: var(--bg-white);
+    border-color: var(--border-default);
+    color: var(--text-secondary);
 }
 
-/* Dropdown Options */
-.dashboard-page #dashboardStatusFilter option {
-    background-color: var(--status-background);
-    color: var(--company-warm-gray);
-}
+    .dashboard-page #dashboardStatusFilter option {
+        background-color: var(--bg-white);
+        color: var(--text-secondary);
+    }
 
-    .dashboard-page #dashboardStatusFilter option[value=""] {
-        background-color: var(--company-white);
+    .dashboard-page #dashboardStatusFilter:hover {
+        border-color: var(--border-hover);
+    }
+
+    .dashboard-page #dashboardStatusFilter:focus {
+        border-color: var(--focus-border);
     }
