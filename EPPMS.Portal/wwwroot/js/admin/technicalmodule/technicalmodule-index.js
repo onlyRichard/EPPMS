@@ -1,4 +1,4 @@
-﻿
+
 $(function () {
 
     "use strict";
@@ -92,14 +92,19 @@ $(function () {
     // =====================================================
 
     const statusIcons = {
-        "completed": "bi-check-circle",
-        "pipeline": "bi-hourglass-split",
-        "in-progress": "bi-play-circle",
-        "uat": "bi-clipboard-check",
-        "cancelled": "bi-x-circle",
-        "not-started": "bi-circle",
-        "tbd": "bi-question-circle"
-    };
+            feature: 'bi-box',
+            epic: 'bi-layers',
+            idea: 'bi-lightbulb',
+            completed: 'bi-check-circle',
+            approved: 'bi-check-circle',
+            pipeline: 'bi-clock',
+            'in-progress': 'bi-exclamation-triangle',
+            uat: 'bi-hourglass-split',
+            'for-review': 'bi-hourglass-split',
+            cancelled: 'bi-x-circle',
+            rejected: 'bi-x-circle',
+            pending: 'bi-clock'
+        };
 
     function normalizeKey(value) {
         return String(value || "")
@@ -118,8 +123,8 @@ $(function () {
 
         const $badge = $("<span>", {
             class: type === "PriorityId"
-                ? `priority-badge priority-${key}`
-                : `status-badge status-${key}`
+                ? `feature-priority-badge priority-${key}`
+                : `feature-status-badge status-${key}`
         });
 
         if (type === "StatusId") {
@@ -168,7 +173,7 @@ $(function () {
 
             $toggle.append($selectedValue);
 
-            $select.find("option").each(function () {
+            $select.find("option").filter(function () { return this.value && !this.disabled; }).each(function () {
                 const $option = $(this);
                 const value = $option.val();
                 const text = $option.text().trim();
@@ -245,8 +250,8 @@ $(function () {
         } else {
             $display.text(
                 type === "PriorityId"
-                    ? "Select Priority"
-                    : "Select Status"
+                    ? "Select priority"
+                    : "Select status"
             );
         }
 
@@ -533,8 +538,8 @@ $(function () {
         $("#drawerTitle").text(create ? "Add Technical Module" : view ? "View Technical Module" : "Update Technical Module");
         $("#drawerSubtitle").text(create ? "Register a new technical module." : view ? "View technical module information." : "Update technical module information.");
         $("#drawerIcon").attr("class", create ? "bi bi-plus-lg" : view ? "bi bi-eye" : "bi bi-pencil-square");
-        $("#drawerSubmitLabel").text(create ? "Save" : "Update");
-        $saveButton.find("i").attr("class", create ? "bi bi-floppy" : "bi bi-check-lg");
+        $("#drawerSubmitLabel").text(create ? "Save Technical Module" : "Update Technical Module");
+        $saveButton.find("i").attr("class", "bi bi-floppy");
         $saveButton.prop({ hidden: view, disabled: view });
         $("#btnCloseTechnicalModule").text(view ? "Close" : "Cancel");
         $("#technicalModuleIdGroup").toggleClass("d-none", create);
@@ -695,7 +700,7 @@ $(function () {
             );
         } else {
             $("#drawerSubmitLabel").text(
-                drawerMode === "create" ? "Save" : "Update "
+                drawerMode === "create" ? "Save Technical Module" : "Update Technical Module"
             );
         }
     }

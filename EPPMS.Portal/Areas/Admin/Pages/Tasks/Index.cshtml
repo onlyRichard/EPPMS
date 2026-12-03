@@ -270,7 +270,7 @@
                     @foreach (var task in Model.Tasks)
                     {
                         <tr data-task-id="@task.TaskId">
-                            <td data-order="@task.TaskId" class="text-center"><strong class="task-list-id">@task.TaskId</strong></td>
+                            <td data-order="@task.TaskId"><strong class="task-list-id">#@task.TaskId</strong></td>
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(task.FeatureId))
                                 {
@@ -479,7 +479,7 @@
         <!-- Drawer Footer -->
         <footer class="task-drawer-footer">
             <button type="button" class="btn task-secondary" data-bs-dismiss="offcanvas">Cancel</button>
-            <button type="submit" form="taskForm" id="saveTask" class="btn task-primary">Save</button>
+            <button type="submit" form="taskForm" id="saveTask" class="btn task-primary"><i class="bi bi-floppy" aria-hidden="true"></i> <span id="saveTaskLabel">Save Task</span></button>
         </footer>
     </aside>
 </div>

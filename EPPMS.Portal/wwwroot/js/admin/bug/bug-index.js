@@ -91,7 +91,8 @@ $(function () {
         $("#bugDrawerIcon").attr("class", next === "create" ? "bi bi-plus-lg" : next === "view" ? "bi bi-eye" : "bi bi-pencil-square");
         $("#bugDrawerSubtitle").text(next === "create" ? "Create a new bug." : next === "view" ? "View bug information." : "Update bug information.");
         $("#closeBug").text(next === "view" ? "Close" : "Cancel");
-        $save.text(next === "update" ? "Update Bug" : "Save Bug").prop("hidden", next === "view").prop("disabled", next !== "create");
+        $save.prop("hidden", next === "view").prop("disabled", next !== "create");
+        $("#saveBugLabel").text(next === "update" ? "Update Bug" : "Save Bug");
         conditional(); syncBadges();
     }
 

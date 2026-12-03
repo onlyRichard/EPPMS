@@ -1245,3 +1245,340 @@
     border-left: 4px solid #15A796;
     padding-left: 12px;
 }
+/* Features & Epics reference — dropdown controls only. */
+#technicalModuleDrawer .technicalmodule-custom-dropdown :is(.feature-type-badge,.feature-priority-badge,.feature-status-badge,.feature-approval-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 8px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    height: 30px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    background: var(--company-smoke);
+    color: var(--company-warm-gray);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .type-feature {
+    background: var(--company-chart-sapphire);
+    color: var(--company-white);
+    border: 1px solid var(--company-chart-sapphire);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .type-epic {
+    background: var(--company-chart-purple);
+    color: var(--company-white);
+    border: 1px solid var(--company-chart-purple);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .type-idea {
+    background: var(--company-chart-turquoise);
+    color: var(--company-charade);
+    border: 1px solid var(--company-chart-turquoise);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .priority-critical {
+    background: var(--company-danger);
+    color: var(--company-white);
+    border: 1px solid var(--company-danger);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .priority-high {
+    background: var(--company-dawn-orange);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-tangerine);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .priority-medium {
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-purple);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .priority-low {
+    background: var(--company-dune);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-slate);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-completed {
+    background: var(--status-completed-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-completed-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-completed i {
+        color: var(--status-completed-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-resolved {
+    background: var(--status-resolved-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-resolved-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-resolved i {
+        color: var(--status-resolved-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-approved, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-approved {
+    background: var(--status-approved-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-approved-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-approved i, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-approved i {
+        color: var(--status-approved-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-in-progress {
+    background: var(--status-in-progress-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-in-progress-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-in-progress i {
+        color: var(--status-in-progress-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-pending, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-pending {
+    background: var(--status-pending-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-pending-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-pending i, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-pending i {
+        color: var(--status-pending-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-pipeline {
+    background: var(--status-pipeline-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-pipeline-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-pipeline i {
+        color: var(--status-pipeline-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-open {
+    background: var(--status-open-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-open-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-open i {
+        color: var(--status-open-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-for-review, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-for-review {
+    background: var(--status-for-review-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-for-review-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-for-review i, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-for-review i {
+        color: var(--status-for-review-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-cancelled {
+    background: var(--status-cancelled-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-cancelled-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-cancelled i {
+        color: var(--status-cancelled-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-rejected, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-rejected {
+    background: var(--status-rejected-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-rejected-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-rejected i, #technicalModuleDrawer .technicalmodule-custom-dropdown .approval-rejected i {
+        color: var(--status-rejected-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-not-started {
+    background: var(--status-not-started-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-not-started-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-not-started i {
+        color: var(--status-not-started-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-tbd {
+    background: var(--status-tbd-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-tbd-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-tbd i {
+        color: var(--status-tbd-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-closed {
+    background: var(--status-closed-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-closed-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-closed i {
+        color: var(--status-closed-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .status-uat {
+    background: var(--status-uat-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-uat-icon);
+}
+
+    #technicalModuleDrawer .technicalmodule-custom-dropdown .status-uat i {
+        color: var(--status-uat-icon);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown {
+    width: 100%;
+}
+
+#technicalModuleDrawer .technicalmodule-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 10px;
+    background: var(--company-white);
+    border: 1px solid var(--company-oracle);
+    border-radius: 7px;
+    font-size: 13px;
+    text-align: left;
+}
+
+    #technicalModuleDrawer .technicalmodule-dropdown-toggle.is-invalid {
+        border-color: var(--company-danger);
+    }
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .dropdown-menu {
+    width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid var(--company-iron);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+#technicalModuleDrawer .technicalmodule-dropdown-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+    #technicalModuleDrawer .technicalmodule-dropdown-option:hover, #technicalModuleDrawer .technicalmodule-dropdown-option.active {
+        background: var(--company-dune);
+        color: var(--company-warm-gray);
+    }
+
+    #technicalModuleDrawer .technicalmodule-dropdown-option .technicalmodule-option-check {
+        visibility: hidden;
+        color: var(--company-warm-gray);
+    }
+
+    #technicalModuleDrawer .technicalmodule-dropdown-option.active .technicalmodule-option-check {
+        visibility: visible;
+    }
+
+#technicalModuleDrawer .technicalmodule-dropdown-toggle:hover {
+    background: var(--company-dune);
+}
+
+#technicalModuleDrawer .technicalmodule-dropdown-option.active {
+    background: var(--company-horizon);
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+#technicalModuleDrawer .technicalmodule-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 5px 10px;
+    background: var(--company-white);
+    border: 1px solid var(--company-oracle);
+    border-radius: 7px;
+    color: var(--company-warm-gray);
+    font-size: 13px;
+    text-align: left;
+    box-shadow: none;
+}
+
+    #technicalModuleDrawer .technicalmodule-dropdown-toggle:not(:disabled):hover {
+        background: var(--company-dune);
+    }
+
+#technicalModuleDrawer.feature-view-mode .technicalmodule-dropdown-toggle::after {
+    display: none;
+}
+
+#technicalModuleDrawer .technicalmodule-dropdown-toggle:disabled {
+    background: var(--company-ash);
+    border-color: var(--company-iron);
+    color: var(--company-slate);
+    cursor: default;
+    opacity: 1;
+    box-shadow: none;
+}
+
+    #technicalModuleDrawer .technicalmodule-dropdown-toggle:disabled::after {
+        display: none;
+    }
+
+#technicalModuleDrawer .technicalmodule-dropdown-toggle:focus-visible {
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
+}
+
+#technicalModuleDrawer .technicalmodule-custom-dropdown .priority-mid {
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-purple);
+}
+
+/* Match Features & Epics drawer submit icon alignment. */
+#btnSaveTechnicalModule:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#btnSaveTechnicalModule[hidden] {
+    display: none !important;
+}

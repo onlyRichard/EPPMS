@@ -834,177 +834,214 @@
 
 /* Features & Epics reference — dropdown controls only. */
 #bugDrawer .feature-custom-dropdown :is(.feature-type-badge,.feature-priority-badge,.feature-status-badge,.feature-approval-badge) {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 4px 8px;
-        width: 120px;
-        min-width: 120px;
-        max-width: 120px;
-        height: 30px;
-        box-sizing: border-box;
-        flex-shrink: 0;
-        text-align: center;
-        border: 1px solid transparent;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.3;
-        white-space: nowrap;
-        background: var(--company-smoke);
-        color: var(--company-warm-gray);
-    }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 8px;
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    height: 30px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    background: var(--company-smoke);
+    color: var(--company-warm-gray);
+}
+
 #bugDrawer .feature-custom-dropdown .type-feature {
-        background: var(--company-chart-sapphire);
-        color: var(--company-white);
-        border: 1px solid var(--company-chart-sapphire);
-    }
+    background: var(--company-chart-sapphire);
+    color: var(--company-white);
+    border: 1px solid var(--company-chart-sapphire);
+}
+
 #bugDrawer .feature-custom-dropdown .type-epic {
-        background: var(--company-chart-purple);
-        color: var(--company-white);
-        border: 1px solid var(--company-chart-purple);
-    }
+    background: var(--company-chart-purple);
+    color: var(--company-white);
+    border: 1px solid var(--company-chart-purple);
+}
+
 #bugDrawer .feature-custom-dropdown .type-idea {
-        background: var(--company-chart-turquoise);
-        color: var(--company-charade);
-        border: 1px solid var(--company-chart-turquoise);
-    }
+    background: var(--company-chart-turquoise);
+    color: var(--company-charade);
+    border: 1px solid var(--company-chart-turquoise);
+}
+
 #bugDrawer .feature-custom-dropdown .priority-critical {
-        background: var(--company-danger);
-        color: var(--company-white);
-        border: 1px solid var(--company-danger);
-    }
+    background: var(--company-danger);
+    color: var(--company-white);
+    border: 1px solid var(--company-danger);
+}
+
 #bugDrawer .feature-custom-dropdown .priority-high {
-        background: var(--company-dawn-orange);
-        color: var(--company-warm-gray);
-        border: 1px solid var(--company-chart-tangerine);
-    }
+    background: var(--company-dawn-orange);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-tangerine);
+}
+
 #bugDrawer .feature-custom-dropdown .priority-medium {
-        background: var(--company-white);
-        color: var(--company-warm-gray);
-        border: 1px solid var(--company-chart-purple);
-    }
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-purple);
+}
+
 #bugDrawer .feature-custom-dropdown .priority-low {
-        background: var(--company-dune);
-        color: var(--company-warm-gray);
-        border: 1px solid var(--company-slate);
-    }
+    background: var(--company-dune);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-slate);
+}
+
 #bugDrawer .feature-custom-dropdown .status-completed {
-        background: var(--status-completed-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-completed-icon);
+    background: var(--status-completed-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-completed-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-completed i {
+        color: var(--status-completed-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-completed i {
-            color: var(--status-completed-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-resolved {
-        background: var(--status-resolved-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-resolved-icon);
+    background: var(--status-resolved-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-resolved-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-resolved i {
+        color: var(--status-resolved-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-resolved i {
-            color: var(--status-resolved-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-approved, #bugDrawer .feature-custom-dropdown .approval-approved {
-        background: var(--status-approved-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-approved-icon);
+    background: var(--status-approved-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-approved-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-approved i, #bugDrawer .feature-custom-dropdown .approval-approved i {
+        color: var(--status-approved-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-approved i, #bugDrawer .feature-custom-dropdown .approval-approved i {
-            color: var(--status-approved-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-in-progress {
-        background: var(--status-in-progress-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-in-progress-icon);
+    background: var(--status-in-progress-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-in-progress-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-in-progress i {
+        color: var(--status-in-progress-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-in-progress i {
-            color: var(--status-in-progress-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-pending, #bugDrawer .feature-custom-dropdown .approval-pending {
-        background: var(--status-pending-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-pending-icon);
+    background: var(--status-pending-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-pending-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-pending i, #bugDrawer .feature-custom-dropdown .approval-pending i {
+        color: var(--status-pending-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-pending i, #bugDrawer .feature-custom-dropdown .approval-pending i {
-            color: var(--status-pending-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-pipeline {
-        background: var(--status-pipeline-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-pipeline-icon);
+    background: var(--status-pipeline-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-pipeline-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-pipeline i {
+        color: var(--status-pipeline-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-pipeline i {
-            color: var(--status-pipeline-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-open {
-        background: var(--status-open-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-open-icon);
+    background: var(--status-open-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-open-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-open i {
+        color: var(--status-open-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-open i {
-            color: var(--status-open-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-for-review, #bugDrawer .feature-custom-dropdown .approval-for-review {
-        background: var(--status-for-review-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-for-review-icon);
+    background: var(--status-for-review-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-for-review-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-for-review i, #bugDrawer .feature-custom-dropdown .approval-for-review i {
+        color: var(--status-for-review-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-for-review i, #bugDrawer .feature-custom-dropdown .approval-for-review i {
-            color: var(--status-for-review-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-cancelled {
-        background: var(--status-cancelled-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-cancelled-icon);
+    background: var(--status-cancelled-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-cancelled-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-cancelled i {
+        color: var(--status-cancelled-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-cancelled i {
-            color: var(--status-cancelled-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-rejected, #bugDrawer .feature-custom-dropdown .approval-rejected {
-        background: var(--status-rejected-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-rejected-icon);
+    background: var(--status-rejected-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-rejected-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-rejected i, #bugDrawer .feature-custom-dropdown .approval-rejected i {
+        color: var(--status-rejected-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-rejected i, #bugDrawer .feature-custom-dropdown .approval-rejected i {
-            color: var(--status-rejected-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-not-started {
-        background: var(--status-not-started-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-not-started-icon);
+    background: var(--status-not-started-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-not-started-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-not-started i {
+        color: var(--status-not-started-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-not-started i {
-            color: var(--status-not-started-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-tbd {
-        background: var(--status-tbd-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-tbd-icon);
+    background: var(--status-tbd-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-tbd-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-tbd i {
+        color: var(--status-tbd-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-tbd i {
-            color: var(--status-tbd-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-closed {
-        background: var(--status-closed-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-closed-icon);
+    background: var(--status-closed-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-closed-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-closed i {
+        color: var(--status-closed-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-closed i {
-            color: var(--status-closed-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown .status-uat {
-        background: var(--status-uat-bg);
-        color: var(--surface-text);
-        border: 1px solid var(--status-uat-icon);
+    background: var(--status-uat-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--status-uat-icon);
+}
+
+    #bugDrawer .feature-custom-dropdown .status-uat i {
+        color: var(--status-uat-icon);
     }
-#bugDrawer .feature-custom-dropdown .status-uat i {
-            color: var(--status-uat-icon);
-        }
+
 #bugDrawer .feature-custom-dropdown {
     width: 100%;
 }
+
 #bugDrawer .feature-dropdown-toggle {
     display: flex;
     align-items: center;
@@ -1019,9 +1056,11 @@
     font-size: 13px;
     text-align: left;
 }
-#bugDrawer .feature-dropdown-toggle.is-invalid {
+
+    #bugDrawer .feature-dropdown-toggle.is-invalid {
         border-color: var(--company-danger);
     }
+
 #bugDrawer .feature-custom-dropdown .dropdown-menu {
     width: 100%;
     max-height: 240px;
@@ -1031,6 +1070,7 @@
     border-radius: 8px;
     box-shadow: 0 6px 18px rgba(0,0,0,.12);
 }
+
 #bugDrawer .feature-dropdown-option {
     display: flex;
     align-items: center;
@@ -1040,51 +1080,92 @@
     border-radius: 5px;
     font-size: 13px;
 }
-#bugDrawer .feature-dropdown-option:hover, #bugDrawer .feature-dropdown-option.active {
+
+    #bugDrawer .feature-dropdown-option:hover, #bugDrawer .feature-dropdown-option.active {
         background: var(--company-dune);
         color: var(--company-warm-gray);
     }
-#bugDrawer .feature-dropdown-option .feature-option-check {
+
+    #bugDrawer .feature-dropdown-option .feature-option-check {
         visibility: hidden;
         color: var(--company-warm-gray);
     }
-#bugDrawer .feature-dropdown-option.active .feature-option-check {
+
+    #bugDrawer .feature-dropdown-option.active .feature-option-check {
         visibility: visible;
     }
+
 #bugDrawer .feature-dropdown-toggle:hover {
     background: var(--company-dune);
 }
+
 #bugDrawer .feature-dropdown-option.active {
     background: var(--company-horizon);
 }
+
 #bugDrawer .feature-custom-dropdown {
-        position: relative;
-        width: 100%;
-        min-width: 0;
-    }
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
 #bugDrawer .feature-dropdown-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        width: 100%;
-        min-height: 38px;
-        padding: 5px 10px;
-        background: var(--company-white);
-        border: 1px solid var(--company-oracle);
-        border-radius: 7px;
-        color: var(--company-warm-gray);
-        font-size: 13px;
-        text-align: left;
-        box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 5px 10px;
+    background: var(--company-white);
+    border: 1px solid var(--company-oracle);
+    border-radius: 7px;
+    color: var(--company-warm-gray);
+    font-size: 13px;
+    text-align: left;
+    box-shadow: none;
+}
+
+    #bugDrawer .feature-dropdown-toggle:not(:disabled):hover {
+        background: var(--company-dune);
     }
-#bugDrawer .feature-dropdown-toggle:not(:disabled):hover {
-            background: var(--company-dune);
-        }
+
 #bugDrawer.feature-view-mode .feature-dropdown-toggle::after {
+    display: none;
+}
+
+#bugDrawer .feature-dropdown-toggle:disabled {
+    background: var(--company-ash);
+    border-color: var(--company-iron);
+    color: var(--company-slate);
+    cursor: default;
+    opacity: 1;
+    box-shadow: none;
+}
+
+    #bugDrawer .feature-dropdown-toggle:disabled::after {
         display: none;
     }
-#bugDrawer .feature-dropdown-toggle:disabled { background: var(--company-ash); border-color: var(--company-iron); color: var(--company-slate); cursor: default; opacity: 1; box-shadow: none; }
-#bugDrawer .feature-dropdown-toggle:disabled::after { display: none; }
-#bugDrawer .feature-dropdown-toggle:focus-visible { outline: 2px solid var(--company-info); outline-offset: 2px; }
-#bugDrawer .feature-custom-dropdown .priority-mid { background: var(--company-white); color: var(--company-warm-gray); border: 1px solid var(--company-chart-purple); }
+
+#bugDrawer .feature-dropdown-toggle:focus-visible {
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
+}
+
+#bugDrawer .feature-custom-dropdown .priority-mid {
+    background: var(--company-white);
+    color: var(--company-warm-gray);
+    border: 1px solid var(--company-chart-purple);
+}
+
+/* Match Features & Epics drawer submit icon alignment. */
+#saveBug:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#saveBug[hidden] {
+    display: none !important;
+}

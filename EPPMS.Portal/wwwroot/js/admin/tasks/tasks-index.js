@@ -6,11 +6,16 @@ $(function () {
         const list = view === "list";
         $("#taskBoard").prop("hidden", list);
         $("#taskList").prop("hidden", !list);
+        $search.closest(".task-search").toggle(!list || !$.fn.DataTable);
         $("#taskViewToggle i").attr("class", list ? "bi bi-kanban" : "bi bi-list-ul");
         $("#taskViewToggle span").text(list ? "Kanban View" : "List View");
         if (list && !listTable && $.fn.DataTable) {
             $("#taskListTable tbody tr").prop("hidden", false);
-            listTable = $("#taskListTable").DataTable({ pageLength: 10, lengthMenu: [10,20,30,50,100], order: [[0,"desc"]], autoWidth: false, responsive: false, layout: { topStart: "pageLength", topEnd: null, bottomStart: null, bottomEnd: "paging" }, columnDefs: [{ targets: -1, orderable: false, searchable: false }] });
+            listTable = $("#taskListTable").DataTable({ pageLength: 10, lengthMenu: [10,20,30,50,100], order: [[0,"desc"]], autoWidth: false, responsive: false, layout: { topStart: "pageLength", topEnd: "search", bottomStart: null, bottomEnd: "paging" }, columnDefs: [{ targets: -1, orderable: false, searchable: false }], language: { search: "Search:", searchPlaceholder: "Search tasks..." } });
+            listTable.on("search.dt", function () {
+                $search.val(listTable.search());
+                filter(false);
+            });
         }
         filter();
         if (list && listTable) listTable.columns.adjust();
@@ -37,12 +42,14 @@ $(function () {
     const message = xhr => xhr.responseJSON?.message || "The operation failed. Please try again.";
     const date = value => String(value || "").slice(0, 10);
 
-    function filter() {
+    function filter(updateTable = true) {
         const search = String($search.val() || "").trim().toLowerCase();
         $(".task-card").each(function () {
             this.hidden = !this.textContent.toLowerCase().includes(search);
         });
-        if (listTable) listTable.search(search, false, false).draw();
+        if (listTable) {
+            if (updateTable !== false && listTable.search() !== String($search.val() || "").trim()) listTable.search(String($search.val() || "").trim()).draw();
+        }
         else $("#taskListTable tbody tr").each(function () { this.hidden = !this.textContent.toLowerCase().includes(search); });
         $(".task-column").each(function () {
             const count = $(this).find(".task-card:not([hidden])").length;
@@ -97,7 +104,8 @@ $(function () {
         $("#TaskId").prop("disabled", nextMode === "create");
         $("#taskIdField").prop("hidden", nextMode === "create");
         $("#taskError").prop("hidden", true);
-        $("#saveTask").prop({ hidden: nextMode === "view", disabled: false }).text(nextMode === "create" ? "Save Task" : "Update Task");
+        $("#saveTask").prop({ hidden: nextMode === "view", disabled: false });
+        $("#saveTaskLabel").text(nextMode === "create" ? "Save Task" : "Update Task");
         $("#drawerTitle").text(nextMode === "create" ? "Add Task" : nextMode === "view" ? "View Task" : "Update Task");
         $("#taskDrawerIcon").attr("class", nextMode === "create" ? "bi bi-plus-lg" : nextMode === "view" ? "bi bi-eye" : "bi bi-pencil-square");
         $("#taskDrawerSubtitle").text(nextMode === "create" ? "Create a new task." : nextMode === "view" ? "View task information." : "Update task information.");
