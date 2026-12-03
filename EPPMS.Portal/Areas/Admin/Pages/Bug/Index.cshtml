@@ -244,7 +244,7 @@
                     <!-- Severity -->
                     <div>
                         <label for="SeverityId">Severity <span>*</span></label>
-                        <select class="form-select" id="SeverityId" name="SeverityId" required>
+                        <select class="form-select" id="SeverityId" name="SeverityId" required data-feature-dropdown="PriorityId">
                             <option value="">Select Severity</option>
                             @foreach (var item in Model.Severities)
                             {
@@ -270,7 +270,7 @@
                     <!-- Status -->
                     <div>
                         <label for="StatusId">Status <span>*</span></label>
-                        <select class="form-select" id="StatusId" name="StatusId" required>
+                        <select class="form-select" id="StatusId" name="StatusId" required data-feature-dropdown="StatusId">
                             <option value="">Select Status</option>
                             @foreach (var item in Model.Statuses)
                             {

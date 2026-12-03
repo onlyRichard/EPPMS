@@ -124,7 +124,8 @@
     </section>
 
     <!-- Search Bar -->
-    <section class="task-search-toolbar" aria-label="Task search">
+    <section class="task-search-toolbar" aria-label="Task views and search">
+        <button type="button" id="taskViewToggle" class="btn task-view-toggle" aria-controls="taskBoard taskList"><i class="bi bi-list-ul" aria-hidden="true"></i> <span>List View</span></button>
         <div class="task-search">
             <label for="taskSearch">Search:</label>
             <input type="search" id="taskSearch" class="form-control form-control-sm" placeholder="Search tasks..." aria-label="Search tasks" autocomplete="off" />
@@ -132,7 +133,7 @@
     </section>
 
     <!-- Kanban Board -->
-    <div class="task-board">
+    <div class="task-board" id="taskBoard">
         @foreach (var status in Model.Statuses.OrderBy(x => x.Id switch { 6 => 1, 1 => 2, 3 => 3, 8 => 4, 2 => 5, 7 => 6, 5 => 7, 4 => 8, _ => 9 }))
         {
             var statusClass = status.Name.Trim().ToLowerInvariant().Replace(" ", "-");
@@ -259,6 +260,73 @@
         }
     </div>
 
+    <!-- List View -->
+    <section id="taskList" class="task-list-panel" hidden aria-label="Task list">
+        <div class="task-list-header"><div><h2>Task List</h2><span>Manage and review all tasks.</span></div></div>
+        <div class="task-list-scroll">
+            <table id="taskListTable" class="table task-list-table">
+                <thead><tr><th>Task ID</th><th>Feature ID / Tech Module ID</th><th>Feature / Tech Module</th><th>App</th><th>Description</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var task in Model.Tasks)
+                    {
+                        <tr data-task-id="@task.TaskId">
+                            <td data-order="@task.TaskId" class="text-center"><strong class="task-list-id">@task.TaskId</strong></td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(task.FeatureId))
+                                {
+                                    <div>Feature #@task.FeatureId</div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
+                                {
+                                    <div>Tech Module #@task.TechModuleId</div>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(task.FeatureId))
+                                {
+                                    <div>@task.FeatureTitle</div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
+                                {
+                                    <div>@task.TechModule</div>
+                                }
+                            </td>
+                            <td>@task.Application</td>
+                            <td class="task-list-description">@task.Description</td>
+                            <td><span class="feature-priority-badge priority-@(task.Priority.Trim().ToLowerInvariant().Replace(" ", "-"))">@task.Priority</span></td>
+                            <td><span class="feature-status-badge status-@(task.Status.Trim().ToLowerInvariant().Replace(" ", "-"))"><i class="bi @(task.StatusId switch { 1 => "bi-circle", 2 => "bi-exclamation-triangle", 3 => "bi-pause-circle", 4 => "bi-x-circle", 5 => "bi-check-circle", 6 => "bi-clock", 7 => "bi-hourglass-split", 8 => "bi-question-circle", _ => "bi-circle" })"></i> @task.Status</span></td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn task-menu" data-bs-toggle="dropdown" aria-label="Task actions" aria-expanded="false">
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end task-action-menu">
+                                        <li>
+                                            <button class="dropdown-item" type="button" data-action="view">
+                                                <i class="bi bi-eye" aria-hidden="true"></i> View
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button class="dropdown-item" type="button" data-action="edit">
+                                                <i class="bi bi-pencil-square" aria-hidden="true"></i> Update
+                                            </button>
+                                        </li>
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <button class="dropdown-item task-menu-delete" type="button" data-action="delete">
+                                                <i class="bi bi-trash" aria-hidden="true"></i> Delete
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <!-- Anti-Forgery Token -->
     <form id="taskToken" method="post">
         @Html.AntiForgeryToken()
@@ -344,7 +412,7 @@
                     <!-- Priority -->
                     <div>
                         <label for="PriorityId">Priority <span>*</span></label>
-                        <select id="PriorityId" name="PriorityId" class="form-select" required>
+                        <select id="PriorityId" name="PriorityId" class="form-select" required data-feature-dropdown="PriorityId">
                             <option value="">Select Priority</option>
                             @foreach (var item in Model.Priorities)
                             {
@@ -356,7 +424,7 @@
                     <!-- Status -->
                     <div>
                         <label for="StatusId">Status <span>*</span></label>
-                        <select id="StatusId" name="StatusId" class="form-select" required>
+                        <select id="StatusId" name="StatusId" class="form-select" required data-feature-dropdown="StatusId">
                             <option value="">Select Status</option>
                             @foreach (var item in Model.Statuses)
                             {

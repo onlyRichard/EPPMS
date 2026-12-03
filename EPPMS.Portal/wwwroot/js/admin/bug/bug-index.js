@@ -1,4 +1,4 @@
-﻿$(function () {
+$(function () {
     const $form = $("#bugForm"), $menu = $("#bugMenu").appendTo("body"), $save = $("#saveBug");
     const drawer = bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("bugDrawer"));
     const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("deleteBugModal"));
@@ -92,7 +92,7 @@
         $("#bugDrawerSubtitle").text(next === "create" ? "Create a new bug." : next === "view" ? "View bug information." : "Update bug information.");
         $("#closeBug").text(next === "view" ? "Close" : "Cancel");
         $save.text(next === "update" ? "Update Bug" : "Save Bug").prop("hidden", next === "view").prop("disabled", next !== "create");
-        conditional();
+        conditional(); syncBadges();
     }
 
     /* Open Drawer */
@@ -115,7 +115,7 @@
                 }
                 this.value = this.type === "date" ? String(value).slice(0, 10) : String(value);
             });
-            conditional();
+            conditional(); syncBadges();
             $save.prop("disabled", false);
         } catch (xhr) {
             if (current === version) error(message(xhr));
@@ -196,4 +196,65 @@
 
     /* Delete Modal Events */
     $("#deleteBugModal").on("hide.bs.modal", e => { if (busy) e.preventDefault(); });
+
+    // Features & Epics dropdown markup and badge palette; native fields retain validation.
+    const enhanced = new Map();
+    const statusIcons = {
+            feature: 'bi-box',
+            epic: 'bi-layers',
+            idea: 'bi-lightbulb',
+            completed: 'bi-check-circle',
+            approved: 'bi-check-circle',
+            pipeline: 'bi-clock',
+            'in-progress': 'bi-exclamation-triangle',
+            uat: 'bi-hourglass-split',
+            'for-review': 'bi-hourglass-split',
+            cancelled: 'bi-x-circle',
+            rejected: 'bi-x-circle',
+            pending: 'bi-clock'
+        };
+    function badge($select, $option) {
+        const prefix = $select.attr('data-feature-dropdown') === 'PriorityId' ? 'priority' : 'status';
+        const k = String($option.text() || '').trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const $badge = $('<span>').addClass(`feature-${prefix}-badge ${prefix}-${k}`).text($option.text().trim());
+        if (prefix !== 'priority') $badge.prepend($('<i>').addClass(`bi ${statusIcons[k] || 'bi-circle'}`).attr('aria-hidden', 'true'));
+        return $badge;
+    }
+    function syncBadges() {
+        enhanced.forEach((e, select) => {
+            const $select = $(select), $option = $select.find('option:selected');
+            e.$label.empty();
+            if ($option.val()) e.$label.append(badge($select, $option));
+            else e.$label.text($option.text() || select.options[0]?.text || 'Select an option');
+            e.$list.find('.feature-dropdown-option').each(function () {
+                const active = $(this).attr('data-value') === $select.val();
+                $(this).toggleClass('active', active).attr('aria-pressed', String(active));
+            });
+            e.$toggle.prop('disabled', select.disabled);
+            if (select.validity.valid) e.$toggle.removeClass('is-invalid').removeAttr('aria-invalid');
+        });
+    }
+    $form.find('select[data-feature-dropdown]').each(function () {
+        const select = this, $select = $(this);
+        const $wrap = $('<div>').addClass('dropdown feature-custom-dropdown');
+        const $toggle = $('<button>', {type:'button', id:select.id+'Toggle', class:'feature-dropdown-toggle dropdown-toggle', 'data-bs-toggle':'dropdown', 'aria-expanded':'false'});
+        const $label = $('<span>').appendTo($toggle), $list = $('<div>').addClass('dropdown-menu');
+        $select.find('option').filter(function () { return this.value && !this.disabled; }).each(function () {
+            const $option = $(this);
+            $('<button>', {type:'button', class:'dropdown-item feature-dropdown-option', 'data-value':$option.val()}).append(badge($select,$option), $('<i>').addClass('bi bi-check-lg feature-option-check').attr('aria-hidden','true')).appendTo($list);
+        });
+        if (!$list.children().length) $list.append($('<span>').addClass('dropdown-item-text').text('No options available.'));
+        $list.on('click','.feature-dropdown-option',function () {
+            if (mode === 'view' || select.disabled) return;
+            $select.val($(this).attr('data-value')).trigger('change');
+            bootstrap.Dropdown.getOrCreateInstance($toggle[0]).hide(); $toggle.trigger('focus');
+        });
+        $wrap.append($toggle,$list).insertAfter($select);
+        $select.addClass('visually-hidden').attr('tabindex','-1');
+        $form.find('label').filter(function () { return $(this).attr('for') === select.id; }).attr('for',$toggle.attr('id'));
+        enhanced.set(select, {$toggle,$label,$list});
+        $select.on('change',syncBadges);
+        select.addEventListener('invalid', event => { event.preventDefault(); $toggle.addClass('is-invalid').attr('aria-invalid','true'); if (!$form[0].querySelector(':invalid') || $form[0].querySelector(':invalid') === select) $toggle.trigger('focus'); });
+    });
+    syncBadges();
 });

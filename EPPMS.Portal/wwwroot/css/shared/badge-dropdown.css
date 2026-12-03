@@ -1,0 +1,47 @@
+/* Shared dropdown appearance — Technical Modules reference. */
+.eppms-badge-dropdown { position:relative; width:100%; min-width:0; }
+.eppms-badge-dropdown .eppms-badge-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:38px; padding:5px 10px; background:var(--company-white); border:1px solid var(--company-oracle); border-radius:7px; color:var(--company-warm-gray); font-size:13px; text-align:left; box-shadow:none; }
+.eppms-badge-dropdown .eppms-badge-toggle:not(:disabled):hover { background:var(--company-dune); }
+.eppms-badge-dropdown .eppms-badge-toggle:focus-visible { outline:2px solid var(--company-info); outline-offset:1px; }
+.eppms-badge-dropdown .eppms-badge-toggle:disabled { background:var(--company-ash); border-color:var(--company-iron); cursor:default; }
+.eppms-badge-dropdown .eppms-badge-toggle:disabled::after { display:none; }
+.eppms-badge-dropdown .eppms-badge-toggle.is-invalid { border-color:var(--company-danger); }
+.eppms-badge-dropdown .dropdown-menu { width:100%; min-width:0; max-height:240px; padding:5px; overflow-y:auto; background:var(--company-white); border:1px solid var(--company-iron); border-radius:8px; box-shadow:0 6px 18px color-mix(in srgb,var(--company-black) 12%,transparent); }
+.eppms-badge-dropdown .eppms-badge-option { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border-radius:5px; color:var(--company-warm-gray); font-size:13px; cursor:pointer; }
+.eppms-badge-dropdown .eppms-badge-option:hover,.eppms-badge-dropdown .eppms-badge-option:focus { background:var(--company-dune); color:var(--company-warm-gray); }
+.eppms-badge-dropdown .eppms-badge-option.active { background:var(--company-horizon); color:var(--company-warm-gray); }
+.eppms-badge-dropdown .eppms-option-check { visibility:hidden; color:var(--company-warm-gray); }
+.eppms-badge-dropdown .active .eppms-option-check { visibility:visible; }
+.eppms-badge-dropdown .eppms-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:120px; min-width:120px; height:30px; padding:4px 8px; background:var(--badge-bg,var(--company-warm-white)); border:1px solid var(--badge-border,var(--company-slate)); border-radius:999px; color:var(--badge-text,var(--company-warm-gray)); font-size:12px; font-weight:600; line-height:1; white-space:nowrap; vertical-align:middle; }
+.eppms-badge-dropdown .eppms-badge i { flex-shrink:0; font-size:13px; color:var(--badge-icon,var(--badge-border,var(--company-oracle))); }
+.eppms-priority-critical { --badge-bg:var(--company-danger); --badge-border:var(--company-danger); --badge-text:var(--company-white); }
+.eppms-priority-high { --badge-bg:var(--company-dawn-orange); --badge-border:var(--company-chart-tangerine); }
+.eppms-priority-medium { --badge-bg:var(--company-white); --badge-border:var(--company-chart-purple); }
+.eppms-priority-low { --badge-bg:var(--company-dune); --badge-border:var(--company-slate); }
+.eppms-status-on-hold { --badge-bg:var(--company-smoke); --badge-border:var(--company-oracle); }
+.eppms-requesttype-feature { --badge-bg:var(--company-chart-sapphire); --badge-border:var(--company-chart-sapphire); --badge-text:var(--company-white); --badge-icon:var(--company-white); }
+.eppms-requesttype-epic { --badge-bg:var(--company-chart-purple); --badge-border:var(--company-chart-purple); --badge-text:var(--company-white); --badge-icon:var(--company-white); }
+.eppms-requesttype-idea { --badge-bg:var(--company-chart-turquoise); --badge-border:var(--company-chart-turquoise); --badge-text:var(--company-charade); --badge-icon:var(--company-charade); }
+.eppms-health-excellent { --badge-bg:var(--company-success); --badge-border:var(--company-success); --badge-text:var(--company-white); --badge-icon:var(--company-white); }
+.eppms-health-healthy { --badge-bg:var(--company-success-light); --badge-border:var(--company-success); --badge-text:var(--company-success); }
+.eppms-health-good { --badge-bg:var(--company-sky-blue); --badge-border:var(--company-info); --badge-text:var(--company-info); }
+.eppms-health-warning { --badge-bg:var(--company-warning-light); --badge-border:var(--company-warning); }
+.eppms-health-critical { --badge-bg:var(--company-danger-light); --badge-border:var(--company-danger); --badge-text:var(--company-danger); }
+.eppms-health-pending-provision { --badge-bg:var(--company-info-light); --badge-border:var(--company-info); }
+.eppms-health-retired { --badge-bg:var(--company-horizon); --badge-border:var(--company-oracle); }
+.eppms-health-decommissioned { --badge-bg:var(--company-smoke); --badge-border:var(--company-warm-gray); }
+.dashboard-filter-item .eppms-badge-dropdown { min-width:0; }
+.eppms-status-completed, .eppms-approvalstatus-completed { --badge-bg:var(--status-completed-bg); --badge-border:var(--status-completed-icon); }
+.eppms-status-pipeline, .eppms-approvalstatus-pipeline { --badge-bg:var(--status-pipeline-bg); --badge-border:var(--status-pipeline-icon); }
+.eppms-status-in-progress, .eppms-approvalstatus-in-progress { --badge-bg:var(--status-in-progress-bg); --badge-border:var(--status-in-progress-icon); }
+.eppms-status-uat, .eppms-approvalstatus-uat { --badge-bg:var(--status-uat-bg); --badge-border:var(--status-uat-icon); }
+.eppms-status-cancelled, .eppms-approvalstatus-cancelled { --badge-bg:var(--status-cancelled-bg); --badge-border:var(--status-cancelled-icon); }
+.eppms-status-not-started, .eppms-approvalstatus-not-started { --badge-bg:var(--status-not-started-bg); --badge-border:var(--status-not-started-icon); }
+.eppms-status-tbd, .eppms-approvalstatus-tbd { --badge-bg:var(--status-tbd-bg); --badge-border:var(--status-tbd-icon); }
+.eppms-status-approved, .eppms-approvalstatus-approved { --badge-bg:var(--status-approved-bg); --badge-border:var(--status-approved-icon); }
+.eppms-status-pending, .eppms-approvalstatus-pending { --badge-bg:var(--status-pending-bg); --badge-border:var(--status-pending-icon); }
+.eppms-status-for-review, .eppms-approvalstatus-for-review { --badge-bg:var(--status-for-review-bg); --badge-border:var(--status-for-review-icon); }
+.eppms-status-rejected, .eppms-approvalstatus-rejected { --badge-bg:var(--status-rejected-bg); --badge-border:var(--status-rejected-icon); }
+.eppms-status-open, .eppms-approvalstatus-open { --badge-bg:var(--status-open-bg); --badge-border:var(--status-open-icon); }
+.eppms-status-resolved, .eppms-approvalstatus-resolved { --badge-bg:var(--status-resolved-bg); --badge-border:var(--status-resolved-icon); }
+.eppms-status-closed, .eppms-approvalstatus-closed { --badge-bg:var(--status-closed-bg); --badge-border:var(--status-closed-icon); }

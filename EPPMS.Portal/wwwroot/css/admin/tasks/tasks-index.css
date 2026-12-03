@@ -1,4 +1,4 @@
-﻿/* Tasks module: shared company palette only. */
+/* Tasks module: shared company palette only. */
 .task-index-page {
     --task-drawer-width: 720px;
     --task-drawer-clearance: 740px;
@@ -795,3 +795,684 @@
 #taskDrawer select[name="PriorityId"]:has(> option[value="4"]:checked) {
     border-color: var(--company-slate);
 }
+
+/* Features & Epics reference — dropdown controls only. */
+#taskDrawer .feature-custom-dropdown :is(.feature-type-badge,.feature-priority-badge,.feature-status-badge,.feature-approval-badge) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 4px 8px;
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+        height: 30px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        text-align: center;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        background: var(--company-smoke);
+        color: var(--company-warm-gray);
+    }
+#taskDrawer .feature-custom-dropdown .type-feature {
+        background: var(--company-chart-sapphire);
+        color: var(--company-white);
+        border: 1px solid var(--company-chart-sapphire);
+    }
+#taskDrawer .feature-custom-dropdown .type-epic {
+        background: var(--company-chart-purple);
+        color: var(--company-white);
+        border: 1px solid var(--company-chart-purple);
+    }
+#taskDrawer .feature-custom-dropdown .type-idea {
+        background: var(--company-chart-turquoise);
+        color: var(--company-charade);
+        border: 1px solid var(--company-chart-turquoise);
+    }
+#taskDrawer .feature-custom-dropdown .priority-critical {
+        background: var(--company-danger);
+        color: var(--company-white);
+        border: 1px solid var(--company-danger);
+    }
+#taskDrawer .feature-custom-dropdown .priority-high {
+        background: var(--company-dawn-orange);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-chart-tangerine);
+    }
+#taskDrawer .feature-custom-dropdown .priority-medium {
+        background: var(--company-white);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-chart-purple);
+    }
+#taskDrawer .feature-custom-dropdown .priority-low {
+        background: var(--company-dune);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-slate);
+    }
+#taskDrawer .feature-custom-dropdown .status-completed {
+        background: var(--status-completed-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-completed-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-completed i {
+            color: var(--status-completed-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-resolved {
+        background: var(--status-resolved-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-resolved-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-resolved i {
+            color: var(--status-resolved-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-approved, #taskDrawer .feature-custom-dropdown .approval-approved {
+        background: var(--status-approved-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-approved-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-approved i, #taskDrawer .feature-custom-dropdown .approval-approved i {
+            color: var(--status-approved-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-in-progress {
+        background: var(--status-in-progress-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-in-progress-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-in-progress i {
+            color: var(--status-in-progress-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-pending, #taskDrawer .feature-custom-dropdown .approval-pending {
+        background: var(--status-pending-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-pending-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-pending i, #taskDrawer .feature-custom-dropdown .approval-pending i {
+            color: var(--status-pending-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-pipeline {
+        background: var(--status-pipeline-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-pipeline-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-pipeline i {
+            color: var(--status-pipeline-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-open {
+        background: var(--status-open-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-open-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-open i {
+            color: var(--status-open-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-for-review, #taskDrawer .feature-custom-dropdown .approval-for-review {
+        background: var(--status-for-review-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-for-review-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-for-review i, #taskDrawer .feature-custom-dropdown .approval-for-review i {
+            color: var(--status-for-review-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-cancelled {
+        background: var(--status-cancelled-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-cancelled-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-cancelled i {
+            color: var(--status-cancelled-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-rejected, #taskDrawer .feature-custom-dropdown .approval-rejected {
+        background: var(--status-rejected-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-rejected-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-rejected i, #taskDrawer .feature-custom-dropdown .approval-rejected i {
+            color: var(--status-rejected-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-not-started {
+        background: var(--status-not-started-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-not-started-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-not-started i {
+            color: var(--status-not-started-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-tbd {
+        background: var(--status-tbd-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-tbd-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-tbd i {
+            color: var(--status-tbd-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-closed {
+        background: var(--status-closed-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-closed-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-closed i {
+            color: var(--status-closed-icon);
+        }
+#taskDrawer .feature-custom-dropdown .status-uat {
+        background: var(--status-uat-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-uat-icon);
+    }
+#taskDrawer .feature-custom-dropdown .status-uat i {
+            color: var(--status-uat-icon);
+        }
+#taskDrawer .feature-custom-dropdown {
+    width: 100%;
+}
+#taskDrawer .feature-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 10px;
+    background: var(--company-white);
+    border: 1px solid var(--company-oracle);
+    border-radius: 7px;
+    font-size: 13px;
+    text-align: left;
+}
+#taskDrawer .feature-dropdown-toggle.is-invalid {
+        border-color: var(--company-danger);
+    }
+#taskDrawer .feature-custom-dropdown .dropdown-menu {
+    width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid var(--company-iron);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+#taskDrawer .feature-dropdown-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+#taskDrawer .feature-dropdown-option:hover, #taskDrawer .feature-dropdown-option.active {
+        background: var(--company-dune);
+        color: var(--company-warm-gray);
+    }
+#taskDrawer .feature-dropdown-option .feature-option-check {
+        visibility: hidden;
+        color: var(--company-warm-gray);
+    }
+#taskDrawer .feature-dropdown-option.active .feature-option-check {
+        visibility: visible;
+    }
+#taskDrawer .feature-dropdown-toggle:hover {
+    background: var(--company-dune);
+}
+#taskDrawer .feature-dropdown-option.active {
+    background: var(--company-horizon);
+}
+#taskDrawer .feature-custom-dropdown {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+#taskDrawer .feature-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 38px;
+        padding: 5px 10px;
+        background: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        text-align: left;
+        box-shadow: none;
+    }
+#taskDrawer .feature-dropdown-toggle:not(:disabled):hover {
+            background: var(--company-dune);
+        }
+#taskDrawer.feature-view-mode .feature-dropdown-toggle::after {
+        display: none;
+    }
+#taskDrawer .feature-dropdown-toggle:disabled { background: var(--company-ash); border-color: var(--company-iron); color: var(--company-slate); cursor: default; opacity: 1; box-shadow: none; }
+#taskDrawer .feature-dropdown-toggle:disabled::after { display: none; }
+#taskDrawer .feature-dropdown-toggle:focus-visible { outline: 2px solid var(--company-info); outline-offset: 2px; }
+#taskDrawer .feature-custom-dropdown .priority-mid { background: var(--company-white); color: var(--company-warm-gray); border: 1px solid var(--company-chart-purple); }
+
+/* Tasks dual view — Features & Epics table standard */
+.task-index-page .task-search-toolbar { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.task-index-page .task-view-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--company-oracle); border-radius: 7px; background: var(--company-white); color: var(--company-warm-gray); font-size: 13px; font-weight: 600; }
+.task-index-page .task-view-toggle:hover { background: var(--company-dune); }
+.task-list-panel { background: var(--company-white); border: 1px solid var(--company-smoke); border-radius: 12px; min-width: 0; box-shadow: 0 2px 8px rgba(0,0,0,.04); overflow: hidden; }
+.task-list-header { padding: 16px 20px; border-bottom: 1px solid var(--company-iron); }
+.task-list-header > div { border-left: 4px solid var(--company-iron); padding-left: 12px; }
+.task-list-header h2 { font-size: 16px; font-weight: 700; margin: 0; }
+.task-list-header span { display: block; margin-top: 4px; font-size: 12px; color: var(--company-warm-gray); }
+.task-list-scroll { overflow-x: auto; padding: 16px; }
+.task-list-panel .task-list-table { width: 100% !important; margin: 16px 0 !important; font-size: 13px; }
+.task-list-panel .task-list-table thead th { background: var(--company-warm-white); color: var(--company-warm-gray); font-size: 12px; font-weight: 700; padding: 12px 10px; white-space: nowrap; border-bottom: 1px solid var(--company-iron); }
+.task-list-panel .task-list-table tbody td { padding: 10px; vertical-align: middle; border-color: var(--company-iron); }
+.task-list-panel .task-list-table tbody tr:hover td { background: var(--company-dune); }
+.task-list-description { min-width: 160px; overflow-wrap: anywhere; white-space: normal; }
+/*.task-list-id { color: var(--company-info); white-space: nowrap; }*/
+/* Shared badge palette: table and enhanced dropdowns */
+    .task-list-panel :is(.feature-type-badge,.feature-priority-badge,.feature-status-badge,.feature-approval-badge) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 4px 8px;
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+        height: 30px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        text-align: center;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        background: var(--company-smoke);
+        color: var(--company-warm-gray);
+    }
+
+    .task-list-panel .type-feature {
+        background: var(--company-chart-sapphire);
+        color: var(--company-white);
+        border: 1px solid var(--company-chart-sapphire);
+    }
+
+    .task-list-panel .type-epic {
+        background: var(--company-chart-purple);
+        color: var(--company-white);
+        border: 1px solid var(--company-chart-purple);
+    }
+
+    .task-list-panel .type-idea {
+        background: var(--company-chart-turquoise);
+        color: var(--company-charade);
+        border: 1px solid var(--company-chart-turquoise);
+    }
+
+    .task-list-panel .priority-critical {
+        background: var(--company-danger);
+        color: var(--company-white);
+        border: 1px solid var(--company-danger);
+    }
+
+    .task-list-panel .priority-high {
+        background: var(--company-dawn-orange);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-chart-tangerine);
+    }
+
+    .task-list-panel .priority-medium {
+        background: var(--company-white);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-chart-purple);
+    }
+
+    .task-list-panel .priority-low {
+        background: var(--company-dune);
+        color: var(--company-warm-gray);
+        border: 1px solid var(--company-slate);
+    }
+
+    .task-list-panel .status-completed {
+        background: var(--status-completed-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-completed-icon);
+    }
+
+        .task-list-panel .status-completed i {
+            color: var(--status-completed-icon);
+        }
+
+    .task-list-panel .status-resolved {
+        background: var(--status-resolved-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-resolved-icon);
+    }
+
+        .task-list-panel .status-resolved i {
+            color: var(--status-resolved-icon);
+        }
+
+    .task-list-panel .status-approved, .task-list-panel .approval-approved {
+        background: var(--status-approved-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-approved-icon);
+    }
+
+        .task-list-panel .status-approved i, .task-list-panel .approval-approved i {
+            color: var(--status-approved-icon);
+        }
+
+    .task-list-panel .status-in-progress {
+        background: var(--status-in-progress-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-in-progress-icon);
+    }
+
+        .task-list-panel .status-in-progress i {
+            color: var(--status-in-progress-icon);
+        }
+
+    .task-list-panel .status-pending, .task-list-panel .approval-pending {
+        background: var(--status-pending-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-pending-icon);
+    }
+
+        .task-list-panel .status-pending i, .task-list-panel .approval-pending i {
+            color: var(--status-pending-icon);
+        }
+
+    .task-list-panel .status-pipeline {
+        background: var(--status-pipeline-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-pipeline-icon);
+    }
+
+        .task-list-panel .status-pipeline i {
+            color: var(--status-pipeline-icon);
+        }
+
+    .task-list-panel .status-open {
+        background: var(--status-open-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-open-icon);
+    }
+
+        .task-list-panel .status-open i {
+            color: var(--status-open-icon);
+        }
+
+    .task-list-panel .status-for-review, .task-list-panel .approval-for-review {
+        background: var(--status-for-review-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-for-review-icon);
+    }
+
+        .task-list-panel .status-for-review i, .task-list-panel .approval-for-review i {
+            color: var(--status-for-review-icon);
+        }
+
+    .task-list-panel .status-cancelled {
+        background: var(--status-cancelled-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-cancelled-icon);
+    }
+
+        .task-list-panel .status-cancelled i {
+            color: var(--status-cancelled-icon);
+        }
+
+    .task-list-panel .status-rejected, .task-list-panel .approval-rejected {
+        background: var(--status-rejected-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-rejected-icon);
+    }
+
+        .task-list-panel .status-rejected i, .task-list-panel .approval-rejected i {
+            color: var(--status-rejected-icon);
+        }
+
+    .task-list-panel .status-not-started {
+        background: var(--status-not-started-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-not-started-icon);
+    }
+
+        .task-list-panel .status-not-started i {
+            color: var(--status-not-started-icon);
+        }
+
+    .task-list-panel .status-tbd {
+        background: var(--status-tbd-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-tbd-icon);
+    }
+
+        .task-list-panel .status-tbd i {
+            color: var(--status-tbd-icon);
+        }
+
+    .task-list-panel .status-closed {
+        background: var(--status-closed-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-closed-icon);
+    }
+
+        .task-list-panel .status-closed i {
+            color: var(--status-closed-icon);
+        }
+
+    .task-list-panel .status-uat {
+        background: var(--status-uat-bg);
+        color: var(--surface-text);
+        border: 1px solid var(--status-uat-icon);
+    }
+
+        .task-list-panel .status-uat i {
+            color: var(--status-uat-icon);
+        }
+/* Restore standardized DataTables controls */
+.task-list-panel .dt-container {
+    margin: 0;
+    color: var(--company-warm-gray);
+    font-size: 13px;
+}
+
+    .task-list-panel .dt-container .dt-layout-row {
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+        .task-list-panel .dt-container .dt-layout-row:first-child {
+            margin-top: 0;
+        }
+
+        .task-list-panel .dt-container .dt-layout-row:last-child {
+            margin-top: 0 !important;
+            margin-bottom: 0;
+            justify-content: flex-end;
+        }
+
+    .task-list-panel .dt-container :is(.dt-length, .dt-search) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .task-list-panel .dt-container :is(input, select) {
+        min-height: 36px;
+        padding: 6px 10px;
+        background-color: var(--company-white);
+        border: 1px solid var(--company-oracle);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+    .task-list-panel .dt-container .dt-length select {
+        width: auto;
+        min-width: 80px;
+        padding: 6px 30px 6px 12px;
+        background-position: right 10px center;
+        background-size: 12px;
+    }
+
+    .task-list-panel .dt-container :is(input, select):hover {
+        background-color: var(--company-dune);
+    }
+
+    /* Standard DataTables search and length toolbar */
+    .task-list-panel .dt-container .dt-layout-row:has(.dt-length, .dt-search) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0 20px;
+    }
+
+    .task-list-panel .dt-container .dt-layout-row:has(.dt-search) .dt-layout-end {
+        margin-left: auto;
+    }
+
+    .task-list-panel .dt-container .dt-search input {
+        width: 210px;
+        max-width: 100%;
+        height: 36px;
+        margin: 0;
+    }
+
+    .task-list-panel .dt-container :is(.dt-search, .dt-length) label {
+        margin: 0;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .task-list-panel .dt-container .dt-search input::placeholder {
+        color: var(--company-oracle);
+        opacity: 1;
+    }
+
+    .task-list-panel .dt-container :is(.dt-search input, .dt-length select):focus {
+        border-color: var(--company-warm-gray);
+        box-shadow: none;
+    }
+
+/* HIDE FOOTER RECORD INFORMATION */
+.task-list-panel .dt-info,
+.task-list-panel .dataTables_info {
+    display: none !important;
+}
+
+/* ===========================================================
+   PAGINATION
+=========================================================== */
+
+.task-list-panel .dt-container .dt-layout-row:has(.dt-paging) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 0 !important;
+    margin-bottom: 0;
+}
+
+    .task-list-panel .dt-container .dt-layout-row:has(.dt-paging) .dt-layout-start:not(:has(.dt-paging)) {
+        display: none !important;
+    }
+
+    .task-list-panel .dt-container .dt-layout-row:has(.dt-paging) .dt-layout-end {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        padding: 0;
+    }
+
+/* Pagination top spacing and alignment */
+.task-list-panel .dt-container .dt-paging,
+.task-list-panel .dataTables_wrapper .dataTables_paginate {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+    text-align: right;
+}
+
+/* Pagination button spacing */
+.task-list-panel .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0;
+}
+
+    .task-list-panel .pagination .page-item {
+        margin: 0;
+    }
+
+    /* Pagination buttons */
+    .task-list-panel .pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        min-height: 34px;
+        height: auto;
+        margin: 0;
+        padding: 5px 9px;
+        background: var(--company-white);
+        border: 1px solid var(--company-iron);
+        border-radius: 7px;
+        color: var(--company-warm-gray);
+        font-size: 13px;
+        font-weight: 400;
+        box-shadow: none;
+    }
+
+        /* Pagination hover */
+        .task-list-panel .pagination .page-link:hover {
+            background: var(--company-dune);
+            border-color: var(--company-oracle);
+            color: var(--company-warm-gray);
+        }
+
+        /* Active pagination button */
+        .task-list-panel .pagination .active > .page-link,
+        .task-list-panel .pagination .page-link.active {
+            background: var(--company-warm-gray);
+            border-color: var(--company-warm-gray);
+            color: var(--company-white);
+        }
+
+        /* Disabled pagination buttons */
+        .task-list-panel .pagination .disabled > .page-link,
+        .task-list-panel .pagination .page-link.disabled {
+            background: var(--company-ash);
+            border-color: var(--company-smoke);
+            color: var(--company-slate);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* Pagination keyboard focus */
+        .task-list-panel .pagination .page-link:focus-visible {
+            outline: 2px solid var(--company-info);
+            outline-offset: 2px;
+            box-shadow: none;
+        }
+
+
+.task-list-panel .status-on-hold { background: var(--company-horizon); color: var(--surface-text); border: 1px solid var(--company-oracle); }
+.task-list-panel .status-on-hold i { color: var(--company-oracle); }
