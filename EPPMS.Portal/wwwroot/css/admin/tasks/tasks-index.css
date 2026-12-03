@@ -56,7 +56,7 @@
 
 .task-kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    grid-template-columns: repeat(9,minmax(0,1fr));
     gap: 12px;
     margin-bottom: 20px;
 }
@@ -1068,7 +1068,7 @@
 .task-list-panel .task-list-table tbody td { padding: 10px; vertical-align: middle; border-color: var(--company-iron); }
 .task-list-panel .task-list-table tbody tr:hover td { background: var(--company-dune); }
 .task-list-description { min-width: 160px; overflow-wrap: anywhere; white-space: normal; }
-/*.task-list-id { color: var(--company-info); white-space: nowrap; }*/
+.task-list-id { color: var(--company-info); white-space: nowrap; }
 /* Shared badge palette: table and enhanced dropdowns */
     .task-list-panel :is(.feature-type-badge,.feature-priority-badge,.feature-status-badge,.feature-approval-badge) {
         display: inline-flex;
@@ -1476,3 +1476,37 @@
 
 .task-list-panel .status-on-hold { background: var(--company-horizon); color: var(--surface-text); border: 1px solid var(--company-oracle); }
 .task-list-panel .status-on-hold i { color: var(--company-oracle); }
+
+/* Tasks KPI: equal-width cards, compact when the content area narrows. */
+.task-index-page .task-kpis {
+    container-type: inline-size;
+    gap: 8px;
+}
+@container (max-width: 1450px) {
+    .task-kpis.eppms-kpi .stat-card {
+        padding: 8px;
+        gap: 6px;
+    }
+    .task-kpis.eppms-kpi .stat-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: 18px;
+        border-radius: 8px;
+    }
+    .task-kpis.eppms-kpi .stat-title { font-size: 11px; }
+    .task-kpis.eppms-kpi .stat-value { font-size: 22px; }
+}
+@container (max-width: 1080px) {
+    .task-kpis.eppms-kpi .stat-card {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 4px;
+    }
+    .task-kpis.eppms-kpi .stat-content { flex: 0 0 auto; width: 100%; }
+    .task-kpis.eppms-kpi .stat-title { overflow-wrap: anywhere; }
+}
+@media (max-width: 991.98px) {
+    .task-index-page .task-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
