@@ -1178,3 +1178,9 @@
 #bugTable :is(thead th, tbody td):last-child {
     text-align: center !important;
 }
+
+
+/* Module page heading - match Tasks */
+.bugs-page .bug-heading > div:first-child { border-left: 4px solid var(--company-info); padding-left: 12px; min-width: 0; }
+.bugs-page .bug-heading > div:first-child h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: normal; color: var(--company-warm-gray); }
+.bugs-page .bug-heading > div:first-child p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--company-oracle); }

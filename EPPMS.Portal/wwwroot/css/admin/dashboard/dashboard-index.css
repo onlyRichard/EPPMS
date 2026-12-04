@@ -1782,3 +1782,9 @@
 .dashboard-page .project-status-tabs button:disabled { opacity:.5; cursor:not-allowed; }
 .dashboard-page .project-status-count { margin:12px 0 0; color:var(--company-oracle); font-size:12px; }
 .dashboard-page #projectStatusEmpty { padding:20px 0; color:var(--company-oracle); }
+
+
+/* Module page heading - match Tasks */
+.dashboard-page .dashboard-page-heading { border-left: 4px solid var(--company-info); padding-left: 12px; min-width: 0; }
+.dashboard-page .dashboard-page-heading h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: normal; color: var(--company-warm-gray); }
+.dashboard-page .dashboard-page-heading p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--company-oracle); }

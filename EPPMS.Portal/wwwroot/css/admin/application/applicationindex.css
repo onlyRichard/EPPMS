@@ -1001,3 +1001,9 @@
 .applications-page .application-table :is(thead th, tbody td):last-child {
     text-align: center !important;
 }
+
+
+/* Module page heading - match Tasks */
+.applications-page .application-header > div:first-child { border-left: 4px solid var(--company-info); padding-left: 12px; min-width: 0; }
+.applications-page .application-header > div:first-child h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: normal; color: var(--company-warm-gray); }
+.applications-page .application-header > div:first-child p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--company-oracle); }

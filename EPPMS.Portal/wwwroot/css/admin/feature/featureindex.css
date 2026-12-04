@@ -1570,3 +1570,10 @@
 #featureTable :is(thead th, tbody td):last-child {
     text-align: center !important;
 }
+
+
+/* Module page heading - match Tasks */
+.features-page .feature-header .row > .col:first-child { position: relative; border-left: 0; padding-left: calc(var(--bs-gutter-x, 1rem) / 2 + 16px); min-width: 0; }
+.features-page .feature-header .row > .col:first-child::before { content: ""; position: absolute; left: calc(var(--bs-gutter-x, 1rem) / 2); top: 0; bottom: 0; width: 4px; background: var(--company-info); }
+.features-page .feature-header .row > .col:first-child h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: normal; color: var(--company-warm-gray); }
+.features-page .feature-header .row > .col:first-child p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--company-oracle); }

@@ -1,4 +1,4 @@
-﻿
+
 .userguide-index-page {
     display: flex;
     flex-direction: column;
@@ -171,3 +171,9 @@
         min-height: 360px;
     }
 }
+
+
+/* Module page heading - match Tasks */
+.userguide-index-page .userguide-heading { border-left: 4px solid var(--company-info); padding-left: 12px; min-width: 0; }
+.userguide-index-page .userguide-heading h1 { margin: 0 0 6px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: normal; color: var(--company-warm-gray); }
+.userguide-index-page .userguide-heading p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--company-oracle); }
