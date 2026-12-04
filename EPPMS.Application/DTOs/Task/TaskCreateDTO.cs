@@ -18,5 +18,6 @@ namespace EPPMS.Application.DTOs.Task
         public string? Notes { get; set; }
         public string CreatedBy { get; set; } = string.Empty;
         public int AppId { get; set; }
+        public bool IsManualBackendCorrection { get; set; }
     }
 }

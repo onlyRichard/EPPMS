@@ -11,7 +11,7 @@ $(function () {
         $("#taskViewToggle span").text(list ? "Kanban View" : "List View");
         if (list && !listTable && $.fn.DataTable) {
             $("#taskListTable tbody tr").prop("hidden", false);
-            listTable = $("#taskListTable").DataTable({ pageLength: 10, lengthMenu: [10,20,30,50,100], order: [[0,"desc"]], autoWidth: false, responsive: false, layout: { topStart: "pageLength", topEnd: "search", bottomStart: null, bottomEnd: "paging" }, columnDefs: [{ targets: -1, orderable: false, searchable: false }], language: { search: "Search:", searchPlaceholder: "Search tasks..." } });
+            listTable = $("#taskListTable").DataTable({ pageLength: 10, lengthMenu: [10, 20, 30, 50, 100], order: [[0, "desc"]], autoWidth: false, responsive: false, layout: { topStart: "pageLength", topEnd: "search", bottomStart: null, bottomEnd: "paging" }, columnDefs: [{ targets: -1, orderable: false, searchable: false }], language: { search: "Search:", searchPlaceholder: "Search tasks..." } });
             listTable.on("search.dt", function () {
                 $search.val(listTable.search());
                 filter(false);
@@ -19,7 +19,6 @@ $(function () {
         }
         filter();
         if (list && listTable) listTable.columns.adjust();
-        try { localStorage.setItem("eppms.tasks.view", view); } catch (_) { }
     }
     let mode = "create", pending = false, lookupVersion = 0, openVersion = 0;
     const token = $("#taskToken input[name='__RequestVerificationToken']").val();
@@ -130,6 +129,7 @@ $(function () {
             reset(nextMode);
             for (const key of ["TaskId", "AppId", "Title", "Description", "PriorityId", "StatusId", "AssignTo", "Notes"]) $("#" + key).val(task[key[0].toLowerCase() + key.slice(1)] ?? "");
             for (const key of ["EstimatedStartDate", "EstimatedEndDate", "ActualStartDate", "ActualEndDate"]) $("#" + key).val(date(task[key[0].toLowerCase() + key.slice(1)]));
+            $("#IsManualBackendCorrection").prop("checked", task.isManualBackendCorrection === true);
             const hasBoth = !!task.featureId && !!task.techModuleId;
             $("#Source").val(hasBoth ? "" : task.featureId ? "Feature" : task.techModuleId ? "TechnicalModule" : "");
             if (targetStatus) $("#StatusId").val(targetStatus);
@@ -183,6 +183,7 @@ $(function () {
         $("#saveTask").prop("disabled", true);
         $("#taskError").prop("hidden", true);
         const data = Object.fromEntries($form.serializeArray().map(item => [item.name, item.value]));
+        data.IsManualBackendCorrection = $("#IsManualBackendCorrection").prop("checked");
         data.AssignTo = (data.AssignTo || "").trim();
         try {
             const response = await post(mode === "create" ? "Create" : "Update", data);
@@ -246,26 +247,24 @@ $(function () {
     });
 
     $("#taskViewToggle").on("click", function () { setView($("#taskList").prop("hidden") ? "list" : "board"); });
-    let savedView = "board";
-    try { if (localStorage.getItem("eppms.tasks.view") === "list") savedView = "list"; } catch (_) { }
-    setView(savedView);
+    setView("board");
 
     // Features & Epics dropdown markup and badge palette; native fields retain validation.
     const enhanced = new Map();
     const statusIcons = {
-            feature: 'bi-box',
-            epic: 'bi-layers',
-            idea: 'bi-lightbulb',
-            completed: 'bi-check-circle',
-            approved: 'bi-check-circle',
-            pipeline: 'bi-clock',
-            'in-progress': 'bi-exclamation-triangle',
-            uat: 'bi-hourglass-split',
-            'for-review': 'bi-hourglass-split',
-            cancelled: 'bi-x-circle',
-            rejected: 'bi-x-circle',
-            pending: 'bi-clock'
-        };
+        feature: 'bi-box',
+        epic: 'bi-layers',
+        idea: 'bi-lightbulb',
+        completed: 'bi-check-circle',
+        approved: 'bi-check-circle',
+        pipeline: 'bi-clock',
+        'in-progress': 'bi-exclamation-triangle',
+        uat: 'bi-hourglass-split',
+        'for-review': 'bi-hourglass-split',
+        cancelled: 'bi-x-circle',
+        rejected: 'bi-x-circle',
+        pending: 'bi-clock'
+    };
     function badge($select, $option) {
         const prefix = $select.attr('data-feature-dropdown') === 'PriorityId' ? 'priority' : 'status';
         const k = String($option.text() || '').trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -290,24 +289,24 @@ $(function () {
     $form.find('select[data-feature-dropdown]').each(function () {
         const select = this, $select = $(this);
         const $wrap = $('<div>').addClass('dropdown feature-custom-dropdown');
-        const $toggle = $('<button>', {type:'button', id:select.id+'Toggle', class:'feature-dropdown-toggle dropdown-toggle', 'data-bs-toggle':'dropdown', 'aria-expanded':'false'});
+        const $toggle = $('<button>', { type: 'button', id: select.id + 'Toggle', class: 'feature-dropdown-toggle dropdown-toggle', 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false' });
         const $label = $('<span>').appendTo($toggle), $list = $('<div>').addClass('dropdown-menu');
         $select.find('option').filter(function () { return this.value && !this.disabled; }).each(function () {
             const $option = $(this);
-            $('<button>', {type:'button', class:'dropdown-item feature-dropdown-option', 'data-value':$option.val()}).append(badge($select,$option), $('<i>').addClass('bi bi-check-lg feature-option-check').attr('aria-hidden','true')).appendTo($list);
+            $('<button>', { type: 'button', class: 'dropdown-item feature-dropdown-option', 'data-value': $option.val() }).append(badge($select, $option), $('<i>').addClass('bi bi-check-lg feature-option-check').attr('aria-hidden', 'true')).appendTo($list);
         });
         if (!$list.children().length) $list.append($('<span>').addClass('dropdown-item-text').text('No options available.'));
-        $list.on('click','.feature-dropdown-option',function () {
+        $list.on('click', '.feature-dropdown-option', function () {
             if (mode === 'view' || select.disabled) return;
             $select.val($(this).attr('data-value')).trigger('change');
             bootstrap.Dropdown.getOrCreateInstance($toggle[0]).hide(); $toggle.trigger('focus');
         });
-        $wrap.append($toggle,$list).insertAfter($select);
-        $select.addClass('visually-hidden').attr('tabindex','-1');
-        $form.find('label').filter(function () { return $(this).attr('for') === select.id; }).attr('for',$toggle.attr('id'));
-        enhanced.set(select, {$toggle,$label,$list});
-        $select.on('change',syncBadges);
-        select.addEventListener('invalid', event => { event.preventDefault(); $toggle.addClass('is-invalid').attr('aria-invalid','true'); if (!$form[0].querySelector(':invalid') || $form[0].querySelector(':invalid') === select) $toggle.trigger('focus'); });
+        $wrap.append($toggle, $list).insertAfter($select);
+        $select.addClass('visually-hidden').attr('tabindex', '-1');
+        $form.find('label').filter(function () { return $(this).attr('for') === select.id; }).attr('for', $toggle.attr('id'));
+        enhanced.set(select, { $toggle, $label, $list });
+        $select.on('change', syncBadges);
+        select.addEventListener('invalid', event => { event.preventDefault(); $toggle.addClass('is-invalid').attr('aria-invalid', 'true'); if (!$form[0].querySelector(':invalid') || $form[0].querySelector(':invalid') === select) $toggle.trigger('focus'); });
     });
     syncBadges();
 });

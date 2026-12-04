@@ -1169,3 +1169,12 @@
 #saveBug[hidden] {
     display: none !important;
 }
+
+/* Step 31.1.1 — Standard management table alignment */
+#bugTable :is(thead th, tbody td):not(:last-child):not(.dt-empty) {
+    text-align: left !important;
+}
+
+#bugTable :is(thead th, tbody td):last-child {
+    text-align: center !important;
+}

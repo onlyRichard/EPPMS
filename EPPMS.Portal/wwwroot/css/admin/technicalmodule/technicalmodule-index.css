@@ -1,4 +1,4 @@
-﻿
+
 /* ===========================================================
    TECHNICAL MODULE
    EPPMS UI Design Standard v1.1
@@ -1581,4 +1581,13 @@
 
 #btnSaveTechnicalModule[hidden] {
     display: none !important;
+}
+
+/* Step 31.1.1 — Standard management table alignment */
+#technicalModuleTable :is(thead th, tbody td):not(:last-child):not(.dt-empty) {
+    text-align: left !important;
+}
+
+#technicalModuleTable :is(thead th, tbody td):last-child {
+    text-align: center !important;
 }

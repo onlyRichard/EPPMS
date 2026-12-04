@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    EXECUTIVE PROJECT TRACKER
    ============================================================ */
 
@@ -846,247 +846,6 @@
 
 
 /* ============================================================
-   PROJECT BREAKDOWN
-   ============================================================ */
-
-.dashboard-project-card {
-    overflow: hidden;
-}
-
-.dashboard-project-toolbar {
-    position: relative;
-    min-height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 7px 10px 7px 21px;
-    border-bottom: 1px solid var(--dashboard-divider);
-}
-
-    .dashboard-project-toolbar::before {
-        content: "";
-        position: absolute;
-        top: 9px;
-        bottom: 9px;
-        left: 10px;
-        width: 3px;
-        border-radius: 3px;
-        background: var(--dashboard-orange);
-    }
-
-
-/* ============================================================
-   PROJECT TITLE
-   ============================================================ */
-
-.dashboard-project-title {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-}
-
-    .dashboard-project-title h2 {
-        margin: 0;
-        color: var(--dashboard-navy);
-        font-size: 14px;
-        font-weight: 750;
-    }
-
-    .dashboard-project-title p {
-        margin: 0;
-        color: #718096;
-        font-size: 13px;
-    }
-
-
-/* ============================================================
-   PROJECT ACTIONS
-   ============================================================ */
-
-.dashboard-project-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-
-/* ============================================================
-   PROJECT SEARCH
-   ============================================================ */
-
-.dashboard-project-search {
-    width: 175px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 10px;
-    border: 1px solid var(--dashboard-border);
-    border-radius: 7px;
-    background: #FFFFFF;
-}
-
-    .dashboard-project-search i {
-        color: var(--dashboard-navy);
-        font-size: 10px;
-    }
-
-    .dashboard-project-search input {
-        width: 100%;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: var(--dashboard-navy);
-        font-size: 9px;
-    }
-
-        .dashboard-project-search input::placeholder {
-            color: #98A2B3;
-        }
-
-
-/* ============================================================
-   EXPORT BUTTON
-   ============================================================ */
-
-.dashboard-export-button {
-    height: 30px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 0 12px;
-    border: 1px solid #CAD6E2;
-    border-radius: 7px;
-    background: #FFFFFF;
-    color: var(--dashboard-navy);
-    font-size: 9px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-    .dashboard-export-button:hover {
-        background: #F5F8FC;
-    }
-
-
-/* ============================================================
-   PROJECT TABLE WRAPPER
-   ============================================================ */
-
-.dashboard-table-wrapper {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-
-/* ============================================================
-   PROJECT TABLE
-   ============================================================ */
-
-.dashboard-project-table {
-    width: 100%;
-    margin: 0;
-    table-layout: fixed;
-    color: #294567;
-    font-size: 11px;
-    border-collapse: collapse;
-}
-
-    .dashboard-project-table th,
-    .dashboard-project-table td {
-        padding: 5px 8px;
-        vertical-align: middle;
-        text-align: center;
-        border-bottom: 1px solid #E8EDF2;
-    }
-
-    .dashboard-project-table thead th {
-        color: var(--dashboard-navy);
-        background: #EDF7FB;
-        font-size: 14px;
-        font-weight: 750;
-    }
-
-    .dashboard-project-table th:first-child,
-    .dashboard-project-table td:first-child {
-        width: 16%;
-        text-align: left;
-    }
-
-    .dashboard-project-table th:last-child,
-    .dashboard-project-table td:last-child {
-        width: 20%;
-    }
-
-    .dashboard-project-table tbody td {
-        background: #FFFFFF;
-    }
-
-    .dashboard-project-table tbody tr:hover td {
-        background: #F8FBFE;
-    }
-
-.dashboard-project-name {
-    color: var(--dashboard-navy);
-    font-weight: 650;
-}
-
-.dashboard-project-total {
-    color: var(--dashboard-navy);
-    font-weight: 800;
-}
-
-.dashboard-project-table tfoot td {
-    color: var(--dashboard-navy);
-    background: #E5F4FA;
-    font-weight: 800;
-    border-bottom: 0;
-}
-
-
-/* ============================================================
-   PORTFOLIO BAR
-   ============================================================ */
-
-.portfolio-percentage {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.portfolio-progress-track {
-    flex: 1;
-    height: 6px;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #EAEDF1;
-}
-
-.portfolio-progress-bar {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--dashboard-orange);
-}
-
-.portfolio-percentage span {
-    width: 35px;
-    flex-shrink: 0;
-    color: #61748B;
-    text-align: right;
-    font-size: 8px;
-}
-
-.portfolio-percentage-total {
-    color: var(--dashboard-navy);
-    text-align: right;
-    font-weight: 800;
-}
-
-
-/* ============================================================
    EXECUTIVE ATTENTION OFFCANVAS
    ============================================================ */
 
@@ -1200,27 +959,10 @@
     }
 
 
-    /* Project */
 
-    .dashboard-project-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
 
-    .dashboard-project-title {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 3px;
-    }
 
-    .dashboard-project-actions {
-        width: 100%;
-    }
 
-    .dashboard-project-search {
-        flex: 1;
-        width: auto;
-    }
 }
 
 
@@ -1234,15 +976,7 @@
         min-height: 100px;
     }
 
-    .dashboard-project-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
 
-    .dashboard-project-search,
-    .dashboard-export-button {
-        width: 100%;
-    }
 
     .workstream-body {
         grid-template-columns: 55px 64px minmax(0, 1fr);
@@ -1582,8 +1316,7 @@
         cursor: not-allowed;
     }
 
-    .dashboard-page .dashboard-reset-filters,
-    .dashboard-page .dashboard-export-button {
+    .dashboard-page .dashboard-reset-filters {
         color: var(--dashboard-orange);
         border: 1px solid #FFD1B5;
         background: #FFFFFF;
@@ -1597,17 +1330,8 @@
         background: #FFF3EA;
     }
 
-    .dashboard-page .dashboard-project-table thead th {
-        background: #FBF5EF;
-    }
 
-    .dashboard-page .dashboard-project-table tfoot td {
-        background: #FFE8D5;
-    }
 
-    .dashboard-page .portfolio-progress-bar {
-        background: var(--dashboard-orange);
-    }
 
 @container (max-width: 1050px) {
     .dashboard-page .dashboard-kpi-row {
@@ -2013,15 +1737,48 @@
     color: var(--text-secondary);
 }
 
-    .dashboard-page #dashboardStatusFilter option {
-        background-color: var(--bg-white);
-        color: var(--text-secondary);
-    }
+.dashboard-page #dashboardStatusFilter option {
+    background-color: var(--bg-white);
+    color: var(--text-secondary);
+}
 
-    .dashboard-page #dashboardStatusFilter:hover {
-        border-color: var(--border-hover);
-    }
+.dashboard-page #dashboardStatusFilter:hover {
+    border-color: var(--border-hover);
+}
 
-    .dashboard-page #dashboardStatusFilter:focus {
-        border-color: var(--focus-border);
-    }
+.dashboard-page #dashboardStatusFilter:focus {
+    border-color: var(--focus-border);
+}
+
+/* Portfolio Status Summary */
+.dashboard-page .dashboard-portfolio { margin-bottom: 20px; padding: 0 20px 18px; }
+.dashboard-page .dashboard-portfolio-header { padding: 16px 0 12px; min-height: 52px; }
+.dashboard-page .dashboard-portfolio-header::before { left: -10px; top: 16px; bottom: 12px; }
+.portfolio-metrics { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 12px 0 18px; border-bottom: 1px solid var(--company-smoke); }
+.portfolio-metrics div,.portfolio-footer div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.portfolio-metrics span,.portfolio-footer span,.portfolio-footer small { color: var(--company-oracle); font-size: 12px; }
+.portfolio-metrics strong { font-size: 26px; color: var(--company-warm-gray); line-height: 1.2; }
+.portfolio-scroll { overflow-x: auto; min-width: 0; padding: 16px 0; }
+.portfolio-chart-frame { position: relative; height: 390px; }
+.portfolio-footer { display: grid; grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); gap: 16px; border-top: 1px solid var(--company-smoke); padding-top: 16px; }
+.portfolio-footer div { text-align: center; align-items: center; }
+.portfolio-footer strong { font-size: 22px; line-height: 1.2; }
+.dashboard-portfolio [hidden] { display: none !important; }
+@media (max-width: 767.98px) {
+    .dashboard-page .dashboard-portfolio { padding: 0 16px 16px; }
+    .portfolio-metrics { gap: 20px 32px; }
+    .portfolio-footer { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); }
+}
+
+/* Monthly Completion Summary */
+.dashboard-page .dashboard-monthly .portfolio-chart-frame { height: 390px; }
+.dashboard-page .dashboard-monthly .dashboard-trend-coverage { margin: 0; padding-top: 12px; border-top: 1px solid var(--company-smoke); }
+
+/* Project Status Breakdown */
+.dashboard-page .project-status-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:12px 0; border-bottom:1px solid var(--company-smoke); }
+.dashboard-page .project-status-tabs button { border:1px solid var(--company-iron); border-radius:6px; background:var(--company-white); color:var(--company-warm-gray); padding:8px 14px; font-size:13px; }
+.dashboard-page .project-status-tabs button:hover:not(:disabled) { background:var(--company-dune); }
+.dashboard-page .project-status-tabs button.active { background:var(--company-primary); border-color:var(--company-primary); color:var(--company-white); }
+.dashboard-page .project-status-tabs button:disabled { opacity:.5; cursor:not-allowed; }
+.dashboard-page .project-status-count { margin:12px 0 0; color:var(--company-oracle); font-size:12px; }
+.dashboard-page #projectStatusEmpty { padding:20px 0; color:var(--company-oracle); }

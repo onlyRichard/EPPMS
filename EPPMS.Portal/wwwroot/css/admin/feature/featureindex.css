@@ -1,4 +1,4 @@
-﻿/* Features & Epics — official company palette (color(2).zip).
+/* Features & Epics — official company palette (color(2).zip).
    Semantic colors: images 46–51; categorical colors: image 52.
    Button colors: images 31–33; neutral and supporting colors: images 10–28. */
 .features-page {
@@ -1560,4 +1560,13 @@
 /* Feature & Epic List Accent */
 .features-page .feature-table-header > div {
     border-left-color: #E4780C;
+}
+
+/* Step 31.1.1 — Standard management table alignment */
+#featureTable :is(thead th, tbody td):not(:last-child):not(.dt-empty) {
+    text-align: left !important;
+}
+
+#featureTable :is(thead th, tbody td):last-child {
+    text-align: center !important;
 }

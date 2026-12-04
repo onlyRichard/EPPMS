@@ -1699,3 +1699,82 @@
 #saveTask[hidden] {
     display: none !important;
 }
+
+/* Step 31.1.1 — Standard management table alignment */
+#taskListTable :is(thead th, tbody td):not(:last-child):not(.dt-empty) {
+    text-align: left !important;
+}
+
+#taskListTable :is(thead th, tbody td):last-child {
+    text-align: center !important;
+}
+
+/* Manual Backend Correction: Title label row */
+#taskDrawer .task-title-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+}
+
+    #taskDrawer .task-title-label-row label {
+        margin: 0;
+    }
+
+#taskDrawer .task-manual-correction {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--company-warm-gray);
+    cursor: pointer;
+}
+
+    #taskDrawer .task-manual-correction .form-check-input {
+        flex-shrink: 0;
+        margin: 0;
+        border-color: var(--surface-input-border);
+        cursor: pointer;
+    }
+
+        #taskDrawer .task-manual-correction .form-check-input:checked {
+            background-color: var(--company-primary);
+            border-color: var(--company-primary);
+        }
+
+        #taskDrawer .task-manual-correction .form-check-input:focus-visible {
+            outline: 2px solid var(--company-primary);
+            outline-offset: 2px;
+        }
+
+    #taskDrawer .task-manual-correction:has(input:disabled),
+    #taskDrawer .task-manual-correction input:disabled {
+        cursor: default;
+    }
+
+
+/* Manual backend correction indicator: Kanban and List View. */
+.task-index-page .task-correction-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: var(--company-horizon);
+    color: var(--company-warm-gray);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: left;
+}
+
+    .task-index-page .task-correction-indicator i {
+        flex-shrink: 0;
+        font-size: 13px;
+    }

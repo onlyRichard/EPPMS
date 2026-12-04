@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model EPPMS.Portal.Areas.Admin.Pages.Dashboard.IndexModel
 
 @{
@@ -64,6 +64,10 @@
                     <option value="completed">Completed</option>
                     <option value="uat">UAT</option>
                     <option value="cancelled">Cancelled</option>
+                    <option value="notStarted">Not Started</option>
+                    <option value="onHold">On Hold</option>
+                    <option value="tbd">TBD</option>
+                    <option value="other">Other</option>
                 </select>
             </div>
 
@@ -279,6 +283,15 @@
 
         </div>
 
+        <section class="dashboard-card dashboard-portfolio">
+            <div class="dashboard-section-header dashboard-portfolio-header">
+                <div><h2>Portfolio Status Summary</h2><p>Workstream distribution by status</p></div>
+            </div>
+            <div class="portfolio-metrics"><div><span>Active Projects</span><strong id="portfolioProjects">0</strong></div><div><span>Total Tracked Items</span><strong id="portfolioTotal">0</strong></div></div>
+            <div id="portfolioChartView" class="portfolio-scroll"><div id="portfolioChartFrame" class="portfolio-chart-frame"><canvas id="portfolioChart" role="img" aria-label="Portfolio status counts by workstream"></canvas></div><p id="portfolioChartEmpty" hidden>Chart library unavailable. Please refresh the Dashboard.</p></div>
+            <div id="portfolioFooter" class="portfolio-footer"></div>
+        </section>
+
         <div class="row dashboard-executive-row">
 
             <div class="dashboard-executive-column">
@@ -478,135 +491,30 @@
             </div>
         </section>
 
-        <section class="dashboard-card dashboard-project-card">
-
-            <div class="dashboard-project-toolbar">
-
-                <div class="dashboard-project-title">
-
-                    <h2>
-                        Project Breakdown
-                    </h2>
-
-                    <p>
-                        Detailed view of all projects and workstreams
-                    </p>
-
-                </div>
-
-                <div class="dashboard-project-actions">
-
-                    <div class="dashboard-project-search">
-
-                        <i class="bi bi-search"></i>
-
-                        <input type="text"
-                               id="projectSearch"
-                               aria-label="Search project"
-                               placeholder="Search project..."
-                               autocomplete="off" />
-
-                    </div>
-
-                    <button type="button"
-                            id="dashboardExportButton"
-                            class="dashboard-export-button">
-
-                        <i class="bi bi-download"></i>
-
-                        <span>
-                            Export
-                        </span>
-
-                    </button>
-
-                </div>
-
+        <section class="dashboard-card dashboard-portfolio dashboard-monthly">
+            <div class="dashboard-section-header dashboard-portfolio-header">
+                <div><h2>Monthly Completion Summary</h2><p>Monthly completed tasks, bugs &amp; enhancements and manual backend corrections</p></div>
             </div>
-
-            <div class="dashboard-table-wrapper">
-
-                <table class="table dashboard-project-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th scope="col">
-                                Project
-                            </th>
-
-                            <th scope="col">
-                                Features &amp; Epics
-                            </th>
-
-                            <th scope="col">
-                                Technical Modules
-                            </th>
-
-                            <th scope="col">
-                                Tasks
-                            </th>
-
-                            <th scope="col">
-                                Bugs &amp; Enhancements
-                            </th>
-
-                            <th scope="col">
-                                Total Items
-                            </th>
-
-                            <th scope="col">
-                                % of Portfolio
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="projectBreakdownBody">
-                    </tbody>
-
-                    <tfoot>
-
-                        <tr>
-
-                            <td>
-                                <strong>
-                                    Total
-                                </strong>
-                            </td>
-
-                            <td id="totalFeatures">
-                                0
-                            </td>
-
-                            <td id="totalModules">
-                                0
-                            </td>
-
-                            <td id="totalTasksCount">
-                                0
-                            </td>
-
-                            <td id="totalBugs">
-                                0
-                            </td>
-
-                            <td id="totalWorkItems"> 0 </td>
-                            <td>
-                                <div class="portfolio-percentage">
-                                    <div class="portfolio-progress-track">
-                                        <div class="portfolio-progress-bar" id="portfolioFooterBar" style="width: 0%;"> </div>
-                                    </div>
-                                    <span id="portfolioFooterPercentage">100%</span>
-                                </div>
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
+            <div class="portfolio-scroll" id="monthlyScroll"><div class="portfolio-chart-frame" id="monthlyChartFrame"><canvas id="monthlyChart" role="img" aria-label="Monthly completion counts"></canvas></div></div>
+            <p id="monthlyEmpty" hidden></p>
+            <p class="dashboard-trend-coverage" id="monthlyCoverage">Last 12 months. Missing or future completion dates are excluded.</p>
         </section>
+
+        <section class="dashboard-card dashboard-portfolio dashboard-project-status">
+            <div class="dashboard-section-header dashboard-portfolio-header">
+                <div><h2>Project Status Breakdown</h2><p>Work item distribution by project and status</p></div>
+            </div>
+            <div id="projectStatusTabs" class="project-status-tabs" role="group" aria-label="Project workstream">
+                <button type="button" data-stream="features" class="active" aria-pressed="true">Features &amp; Epics</button>
+                <button type="button" data-stream="modules" aria-pressed="false">Technical Modules</button>
+                <button type="button" data-stream="tasks" aria-pressed="false">Tasks</button>
+                <button type="button" data-stream="bugs" aria-pressed="false">Bugs &amp; Enhancements</button>
+            </div>
+            <p id="projectStatusCount" class="project-status-count" aria-live="polite"></p>
+            <div id="projectStatusScroll" class="portfolio-scroll"><div id="projectStatusFrame" class="portfolio-chart-frame"><canvas id="projectStatusChart" role="img" aria-label="Project status counts"></canvas></div></div>
+            <p id="projectStatusEmpty" hidden aria-live="polite"></p>
+        </section>
+
     </div>
 </div>
 

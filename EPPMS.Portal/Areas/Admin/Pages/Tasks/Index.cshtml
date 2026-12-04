@@ -198,6 +198,10 @@
                             <!-- Application and Source -->
                             <div class="task-app">@task.Application</div>
                             <div class="task-reference">@task.Source</div>
+                            @if (task.IsManualBackendCorrection)
+                            {
+                                <div class="task-correction-indicator"><i class="bi bi-database" aria-hidden="true"></i> Manual Backend Correction</div>
+                            }
 
                             <!-- Feature Reference -->
                             @if (!string.IsNullOrWhiteSpace(task.FeatureId))
@@ -274,25 +278,31 @@
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(task.FeatureId))
                                 {
-                                    <div>Feature #@task.FeatureId</div>
+                                    <div>@task.FeatureId</div>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
                                 {
-                                    <div>Tech Module #@task.TechModuleId</div>
+                                    <div>@task.TechModuleId</div>
                                 }
                             </td>
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(task.FeatureId))
                                 {
-                                    <div>@task.FeatureTitle</div>
+                                    <div>Feature</div>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(task.TechModuleId))
                                 {
-                                    <div>@task.TechModule</div>
+                                    <div>Tech Module</div>
                                 }
                             </td>
                             <td>@task.Application</td>
-                            <td class="task-list-description">@task.Description</td>
+                            <td class="task-list-description">
+                                <div>@task.Description</div>
+                                @if (task.IsManualBackendCorrection)
+                                {
+                                    <div class="task-correction-indicator"><i class="bi bi-database" aria-hidden="true"></i> Manual Backend Correction</div>
+                                }
+                            </td>
                             <td><span class="feature-priority-badge priority-@(task.Priority.Trim().ToLowerInvariant().Replace(" ", "-"))">@task.Priority</span></td>
                             <td><span class="feature-status-badge status-@(task.Status.Trim().ToLowerInvariant().Replace(" ", "-"))"><i class="bi @(task.StatusId switch { 1 => "bi-circle", 2 => "bi-exclamation-triangle", 3 => "bi-pause-circle", 4 => "bi-x-circle", 5 => "bi-check-circle", 6 => "bi-clock", 7 => "bi-hourglass-split", 8 => "bi-question-circle", _ => "bi-circle" })"></i> @task.Status</span></td>
                             <td>
@@ -397,7 +407,13 @@
 
                     <!-- Title -->
                     <div class="task-full">
-                        <label for="Title">Title <span>*</span></label>
+                        <div class="task-title-label-row">
+                            <label for="Title">Title <span>*</span></label>
+                            <label class="task-manual-correction" for="IsManualBackendCorrection">
+                                <input type="checkbox" id="IsManualBackendCorrection" name="IsManualBackendCorrection" class="form-check-input" value="true" />
+                                Manual Backend Correction
+                            </label>
+                        </div>
                         <input id="Title" name="Title" class="form-control" maxlength="250" required />
                     </div>
 

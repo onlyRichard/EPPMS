@@ -1,4 +1,4 @@
-﻿const Dashboard = {
+const Dashboard = {
 
     selectors: {
         applications: "#totalApplications",
@@ -10,14 +10,7 @@
         totalTrackedItems: "#totalTrackedItems",
         totalTrackedApplications: "#totalTrackedApplications",
 
-        projectTableBody: "#projectBreakdownBody",
-        projectSearch: "#projectSearch",
 
-        totalFeatures: "#totalFeatures",
-        totalModules: "#totalModules",
-        totalTasksCount: "#totalTasksCount",
-        totalBugs: "#totalBugs",
-        totalWorkItems: "#totalWorkItems",
         projectFilter: "#dashboardProjectFilter",
         workstreamFilter: "#dashboardWorkstreamFilter",
         statusFilter: "#dashboardStatusFilter",
@@ -28,6 +21,7 @@
 
     data: null,
     filteredData: null,
+    projectStream: "features",
 
     filters: {
         projectId: "",
@@ -56,12 +50,12 @@
 
     registerEvents: function () {
         const self = this;
+        $("#projectStatusTabs button").on("click", function () {
+            self.projectStream = String($(this).data("stream"));
+            self.renderProjectStatus();
+        });
         $("#workstreamTrendPeriod").on("change", function () { self.renderWorkstreams(); });
 
-        $(this.selectors.projectSearch)
-            .on("input", function () {
-                self.filterProjectTable($(this).val());
-            });
 
         $("#viewAllExecutiveAttention")
             .on("click", function () {
@@ -80,10 +74,6 @@
                     .show();
             });
 
-        $("#dashboardExportButton")
-            .on("click", function () {
-                self.exportProjects();
-            });
         $(this.selectors.projectFilter)
             .on("change", function () {
 
@@ -185,11 +175,43 @@
         }
 
         this.renderKpis();
+        this.renderPortfolio();
         this.renderOverallStatus();
         this.renderWorkstreams();
+        this.renderMonthly();
+        this.renderProjectStatus();
         this.renderExecutiveAttention();
-        this.renderProjects();
         this.renderDashboardFilters();
+    },
+
+    renderPortfolio: function () {
+        const source = this.filteredData || this.data;
+        if (!source) return;
+        const streams = [["featuresEpics","Features & Epics","features"],["technicalModules","Technical Modules","modules"],["tasks","Tasks","tasks"],["bugsEnhancements","Bugs & Enhancements","bugs"]].filter(x => !this.filters.workstream || x[2] === this.filters.workstream);
+        const styles = getComputedStyle(document.documentElement);
+        const color = token => styles.getPropertyValue(token).trim();
+        const statuses = [["pipeline","Pipeline","--kpi-pipeline"],["inProgress","In Progress","--kpi-in-progress"],["completed","Completed","--kpi-completed"],["uat","UAT","--kpi-uat"],["cancelled","Cancelled","--kpi-cancelled"],["notStarted","Not Started","--kpi-not-started"],["onHold","On Hold","--company-slate"],["tbd","TBD","--company-oracle"],["other","Other","--company-chart-pink"]];
+        const rows = streams.map(([key,label]) => ({label, counts: source.totals?.[key] || {}}));
+        const count = (row,key) => Number(row.counts[key]) || 0;
+        const sum = key => rows.reduce((n,row) => n + count(row,key),0);
+        const total = sum("total");
+        // Keep the four approved series visible; show additional statuses whenever present or selected.
+        const visible = statuses.filter(([key],i) => i < 4 || sum(key) > 0 || this.filters.status === key);
+        $("#portfolioProjects").text(source.totalApplications || 0);
+        $("#portfolioTotal").text(total);
+        $("#portfolioFooter").html(visible.map(([key,label,token]) => `<div><span>${label}</span><strong style="color:${color(token)}">${sum(key)}</strong><small>${this.getPercentage(sum(key),total)}%</small></div>`).join(""));
+        if (this.charts.portfolio) { this.charts.portfolio.destroy(); this.charts.portfolio = null; }
+        const canvas = document.getElementById("portfolioChart");
+        const unavailable = typeof Chart === "undefined";
+        canvas.hidden = unavailable; $("#portfolioChartEmpty").prop("hidden",!unavailable);
+        if (unavailable) return;
+        $("#portfolioChartFrame").css("min-width",Math.max(560,rows.length * (visible.length * 34 + 35)) + "px");
+        const ink = color("--company-warm-gray");
+        const labels = { id: "portfolioCounts", afterDatasetsDraw(chart) {
+            const ctx = chart.ctx; ctx.save(); ctx.fillStyle = ink; ctx.font = "600 12px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+            chart.data.datasets.forEach((dataset,i) => { if (!chart.isDatasetVisible(i)) return; chart.getDatasetMeta(i).data.forEach((bar,j) => ctx.fillText(String(dataset.data[j]),bar.x,bar.y-4)); }); ctx.restore();
+        }};
+        this.charts.portfolio = new Chart(canvas,{type:"bar",data:{labels:rows.map(row=>[row.label,`Total: ${count(row,"total")}`]),datasets:visible.map(([key,label,token])=>({label,data:rows.map(row=>count(row,key)),backgroundColor:color(token),borderRadius:3,maxBarThickness:44}))},plugins:[labels],options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:22,right:12,left:4,bottom:4}},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,color:ink}},y:{beginAtZero:true,grace:"12%",ticks:{precision:0,color:ink}}},plugins:{legend:{position:"bottom",align:"center",onClick:()=>{},labels:{usePointStyle:true,boxWidth:9,padding:20,color:ink}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}`}}}}});
     },
 
     /* =========================================================
@@ -271,6 +293,7 @@
             cancelled;
 
         $("#statusTotalItems").text(total);
+        $("#statusTotalItems").siblings("span").text("Items in Selected Statuses").css({ maxWidth: "95px", textAlign: "center", lineHeight: "1.2" });
         $("#statusCompleted").text(completed);
         $("#statusInProgress").text(inProgress);
         $("#statusPipeline").text(pipeline);
@@ -302,6 +325,7 @@
         if (!this.data) {
             return;
         }
+        if (!this.filters.projectId && !this.filters.workstream && !this.filters.status) { this.filteredData = null; this.render(); return; }
         let projects = [...(this.data.projectBreakdown || [])];
         if (this.filters.projectId) {
             projects = projects.filter(project => {
@@ -331,6 +355,18 @@
             return row;
         });
         const filtered = this.buildFilteredDashboard(projects);
+        if (!this.filters.projectId) {
+            keys.forEach(key => {
+                const stream = { ...(this.data.totals?.[key] || {}) };
+                if (selected && selected !== key) Object.keys(stream).forEach(k => stream[k] = 0);
+                if (status) { const count = Number(stream[status]) || 0; Object.keys(stream).forEach(k => stream[k] = k === status || k === "total" ? count : 0); }
+                filtered.totals[key] = stream;
+            });
+            for (const [key, field] of Object.entries({featuresEpics:"totalFeaturesEpics",technicalModules:"totalTechnicalModules",tasks:"totalTasks",bugsEnhancements:"totalBugsEnhancements"})) filtered[field] = Number(filtered.totals[key].total) || 0;
+            filtered.totalWorkItems = keys.reduce((sum,key) => sum + (Number(filtered.totals[key].total) || 0), 0);
+            Object.keys(filtered.overallStatus).forEach(k => filtered.overallStatus[k] = keys.reduce((sum,key) => sum + (Number(filtered.totals[key][k]) || 0), 0));
+        }
+        filtered.totalApplications = (this.data.projects || []).filter(p => !this.filters.projectId || String(p.id) === this.filters.projectId).length;
         this.filteredData = filtered;
         this.renderFilteredDashboard(filtered);
     },
@@ -441,37 +477,8 @@
 
         return result;
     },
-    accumulateWorkstream: function (
-        target,
-        source,
-        includeUat = false
-    ) {
-
-        source = source || {};
-
-        target.pipeline +=
-            Number(source.pipeline) || 0;
-
-        target.inProgress +=
-            Number(source.inProgress) || 0;
-
-        target.completed +=
-            Number(source.completed) || 0;
-
-        target.cancelled +=
-            Number(source.cancelled) || 0;
-
-
-        if (includeUat) {
-
-            target.uat +=
-                Number(source.uat) || 0;
-
-        }
-
-
-        target.total +=
-            Number(source.total) || 0;
+    accumulateWorkstream: function (target, source) {
+        for (const key of ["pipeline", "inProgress", "completed", "uat", "cancelled", "notStarted", "onHold", "tbd", "other", "total"]) target[key] = (Number(target[key]) || 0) + (Number(source?.[key]) || 0);
     },
     renderFilteredDashboard: function (filtered) {
 
@@ -484,19 +491,20 @@
 
 
         this.renderKpis();
+        this.renderPortfolio();
 
         this.renderOverallStatus();
 
         this.renderWorkstreams(originalData);
+        this.renderMonthly(originalData);
+        this.renderProjectStatus();
 
         this.renderExecutiveAttention();
 
-        this.renderProjects();
 
 
         this.data =
             originalData;
-        this.filterProjectTable($(this.selectors.projectSearch).val());
     },
     resetFilters: function () {
 
@@ -526,22 +534,24 @@
 
 
         this.filteredData = null;
+        this.projectStream = "features";
         $("#workstreamTrendPeriod").val("6");
-        $(this.selectors.projectSearch).val("");
 
 
         /*
          * Return entire dashboard to the original API data.
          */
         this.renderKpis();
+        this.renderPortfolio();
 
         this.renderOverallStatus();
 
         this.renderWorkstreams();
+        this.renderMonthly();
+        this.renderProjectStatus();
 
         this.renderExecutiveAttention();
 
-        this.renderProjects();
 
 
         this.updateFilterStyles();
@@ -672,6 +682,72 @@
     },
 
     // Workstream Delivery Trends
+    renderProjectStatus: function () {
+        const source = this.filteredData || this.data;
+        if (!source) return;
+        const streams = { features: "featuresEpics", modules: "technicalModules", tasks: "tasks", bugs: "bugsEnhancements" };
+        const selected = this.filters.workstream || this.projectStream;
+        const key = streams[selected] || streams.features;
+        $("#projectStatusTabs button").each(function () {
+            const active = String($(this).data("stream")) === selected;
+            $(this).toggleClass("active", active).attr("aria-pressed", String(active)).prop("disabled", Boolean(Dashboard.filters.workstream) && !active);
+        });
+        const statuses = [["pipeline","Pipeline","--kpi-pipeline"],["inProgress","In Progress","--kpi-in-progress"],["uat","UAT","--kpi-uat"],["completed","Completed","--kpi-completed"],["cancelled","Cancelled","--kpi-cancelled"]];
+        const count = (p,k) => Number(p[key]?.[k]) || 0;
+        const total = p => statuses.reduce((sum,[k]) => sum + count(p,k),0);
+        const rows = (source.projectBreakdown || []).filter(p => total(p) > 0).sort((a,b) => String(a.projectName).localeCompare(String(b.projectName)));
+        const canvas = document.getElementById("projectStatusChart");
+        if (!canvas) return;
+        if (this.charts.projectStatus) { this.charts.projectStatus.destroy(); this.charts.projectStatus = null; }
+        const reason = !rows.length ? "No projects with items in the selected workstream and filters." : typeof Chart === "undefined" ? "Chart library unavailable." : "";
+        $("#projectStatusScroll").prop("hidden", Boolean(reason)); $("#projectStatusEmpty").prop("hidden", !reason).text(reason);
+        $("#projectStatusCount").text(`${rows.length} projects · ${rows.reduce((n,p) => n + total(p),0)} items`);
+        if (reason) return;
+        const styles = getComputedStyle(document.documentElement);
+        const color = token => styles.getPropertyValue(token).trim();
+        const ink = color("--company-warm-gray");
+        const visible = statuses;
+        $("#projectStatusFrame").css({height: Math.max(230, rows.length * 56 + 90) + "px", minWidth: "760px"});
+        const labels = { id: "projectStatusCounts", afterDatasetsDraw(chart) {
+            const ctx = chart.ctx; ctx.save(); ctx.font = "600 12px sans-serif"; ctx.textBaseline = "middle";
+            rows.forEach((p,j) => {
+                let end = chart.scales.x.getPixelForValue(0); let y = 0;
+                chart.data.datasets.forEach((dataset,i) => {
+                    const bar = chart.getDatasetMeta(i).data[j]; const value = dataset.data[j]; y = bar.y; end = Math.max(end,bar.x);
+                    if (!value) return;
+                    const text = String(value); const width = Math.abs(bar.x-bar.base);
+                    if (width >= ctx.measureText(text).width + 8) { ctx.fillStyle = dataset.backgroundColor; const rgb = ctx.fillStyle.match(/^#([0-9a-f]{6})$/i); const n = rgb ? parseInt(rgb[1],16) : 0; const light = ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000; ctx.fillStyle = light > 145 ? ink : color("--company-white"); ctx.textAlign = "center"; ctx.fillText(text,(bar.x+bar.base)/2,y); }
+                });
+                ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.fillText(String(total(p)),end+8,y);
+                const small = chart.data.datasets.map((d,i) => ({d,bar:chart.getDatasetMeta(i).data[j]})).filter(({d,bar}) => d.data[j] > 0 && Math.abs(bar.x-bar.base) < ctx.measureText(String(d.data[j])).width+8);
+                if (small.length) { ctx.font = "11px sans-serif"; ctx.fillText(small.map(({d}) => `${d.label}: ${d.data[j]}`).join(" · "),chart.chartArea.left,y+19); ctx.font = "600 12px sans-serif"; }
+            }); ctx.restore();
+        }};
+        this.charts.projectStatus = new Chart(canvas,{type:"bar",data:{labels:rows.map(p=>p.projectName),datasets:visible.map(([k,label,token])=>({label,data:rows.map(p=>count(p,k)),backgroundColor:color(token),maxBarThickness:24}))},plugins:[labels],options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:42,top:8,bottom:8}},scales:{x:{stacked:true,beginAtZero:true,grace:"12%",ticks:{precision:0,color:ink}},y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,color:ink}}},plugins:{legend:{position:"bottom",onClick:()=>{},labels:{usePointStyle:true,padding:20,color:ink}},tooltip:{mode:"index",intersect:false,callbacks:{label:c=>`${c.dataset.label}: ${c.raw}`,footer:items=>`Total: ${total(rows[items[0].dataIndex])}`}}}}});
+    },
+
+    renderMonthly: function (source = this.data) {
+        if (!source) return;
+        const projectId = this.filters.projectId;
+        const rows = (source.workstreamTrends || []).filter(row => projectId ? String(row.appId) === String(projectId) : row.appId === null).sort((a,b) => (a.year * 12 + a.month) - (b.year * 12 + b.month));
+        const streams = [["tasks","monthlyTasksCompleted","Tasks","--company-chart-sapphire"],["bugs","monthlyBugsCompleted","Bugs & Enhancements","--company-chart-tangerine"],["tasks","monthlyBackendCorrectionsCompleted","Manual Backend Corrections","--company-chart-purple"]].filter(s => !this.filters.workstream || s[0] === this.filters.workstream);
+        const canvas = document.getElementById("monthlyChart");
+        if (!canvas) return;
+        if (this.charts.monthly) { this.charts.monthly.destroy(); this.charts.monthly = null; }
+        const reason = this.filters.status && this.filters.status !== "completed" ? "Select All Statuses or Completed to view monthly completions." : !streams.length ? "Monthly completion summary covers Tasks and Bugs & Enhancements only." : !rows.length ? "No monthly data available." : typeof Chart === "undefined" ? "Chart library unavailable." : "";
+        $("#monthlyScroll").prop("hidden",Boolean(reason)); $("#monthlyEmpty").prop("hidden",!reason).text(reason);
+        if (reason) return;
+        const styles = getComputedStyle(document.documentElement);
+        const color = token => styles.getPropertyValue(token).trim();
+        const ink = color("--company-warm-gray");
+        $("#monthlyChartFrame").css("min-width",Math.max(560,rows.length * (streams.length * 29 + 20)) + "px");
+        const labels = { id: "monthlyCounts", afterDatasetsDraw(chart) {
+            const ctx = chart.ctx; ctx.save(); ctx.fillStyle = ink; ctx.font = "600 12px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+            chart.data.datasets.forEach((dataset,i) => { if (!chart.isDatasetVisible(i)) return; chart.getDatasetMeta(i).data.forEach((bar,j) => ctx.fillText(String(dataset.data[j]),bar.x,bar.y-4)); }); ctx.restore();
+        }};
+        this.charts.monthly = new Chart(canvas,{type:"bar",data:{labels:rows.map(row=>new Date(row.year,row.month-1,1).toLocaleDateString("en-US",{month:"short",year:"numeric"})),datasets:streams.map(([key,field,label,token])=>({label,data:rows.map(row=>Number(row[field]) || 0),backgroundColor:color(token),borderRadius:3,maxBarThickness:44}))},plugins:[labels],options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:22,right:12,left:4,bottom:4}},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,color:ink}},y:{beginAtZero:true,grace:"12%",ticks:{precision:0,color:ink}}},plugins:{legend:{position:"bottom",align:"center",onClick:()=>{},labels:{usePointStyle:true,boxWidth:9,padding:20,color:ink}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}`}}}}});
+    },
+
     renderWorkstreams: function (source = this.data) {
         if (!source) return;
         const streams = [
@@ -787,7 +863,7 @@
             {
                 color: "purple",
                 icon: "bi-flask",
-                value: bugs.uat || 0,
+                value: Number(this.data.overallStatus?.uat) || 0,
                 title: "Items currently in UAT",
                 description:
                     "Awaiting validation"
@@ -858,248 +934,6 @@
 
             </div>
         `;
-    },
-
-    /* =========================================================
-       PROJECT BREAKDOWN
-       ========================================================= */
-
-    renderProjects: function () {
-        const projects =
-            this.data.projectBreakdown || [];
-
-        const tableBody =
-            $(this.selectors.projectTableBody);
-
-        const totalWorkItems =
-            this.data.totalWorkItems || 0;
-
-        tableBody.empty();
-        this.renderProjectTotals();
-
-        if (!projects.length) {
-            tableBody.html(`
-                <tr>
-                    <td colspan="7"
-                        class="dashboard-empty-state">
-                        No project data available.
-                    </td>
-                </tr>
-            `);
-
-            return;
-        }
-
-        projects.forEach(project => {
-
-            const features =
-                project.featuresEpics || {};
-
-            const modules =
-                project.technicalModules || {};
-
-            const tasks =
-                project.tasks || {};
-
-            const bugs =
-                project.bugsEnhancements || {};
-
-            const projectTotal =
-                project.totalItems || 0;
-
-            const percentage =
-                this.getPercentage(
-                    projectTotal,
-                    totalWorkItems
-                );
-
-            const row = `
-                <tr data-project-name="${this.escapeHtml(
-                project.projectName
-            ).toLowerCase()
-                }">
-
-                    <td class="dashboard-project-name">
-                        ${this.escapeHtml(
-                    project.projectName
-                )}
-                    </td>
-
-                    <td>${features.total || 0}</td>
-
-                    <td>${modules.total || 0}</td>
-
-                    <td>${tasks.total || 0}</td>
-
-                    <td>${bugs.total || 0}</td>
-
-                    <td class="dashboard-project-total">
-                        ${projectTotal}
-                    </td>
-
-                    <td>
-                        <div class="portfolio-percentage">
-
-                            <div class="portfolio-progress-track">
-                                <div
-                                    class="portfolio-progress-bar"
-                                    style="width:${Math.min(
-                    parseFloat(percentage),
-                    100
-                )}%">
-                                </div>
-                            </div>
-
-                            <span>
-                                ${percentage}%
-                            </span>
-
-                        </div>
-                    </td>
-
-                </tr>
-            `;
-
-            tableBody.append(row);
-        });
-
-        this.renderProjectTotals();
-    },
-
-    renderProjectTotals: function () {
-        const totals = this.data.totals || {};
-        const percent = Number(this.data.totalWorkItems) > 0 ? 100 : 0;
-        $("#portfolioFooterPercentage").text(percent + "%");
-        $("#portfolioFooterBar").css("width", percent + "%");
-        $(this.selectors.totalFeatures)
-            .text(
-                (totals.featuresEpics || {}).total || 0
-            );
-
-        $(this.selectors.totalModules)
-            .text(
-                (totals.technicalModules || {}).total || 0
-            );
-
-        $(this.selectors.totalTasksCount)
-            .text(
-                (totals.tasks || {}).total || 0
-            );
-
-        $(this.selectors.totalBugs)
-            .text(
-                (totals.bugsEnhancements || {}).total || 0
-            );
-
-        $(this.selectors.totalWorkItems)
-            .text(
-                this.data.totalWorkItems || 0
-            );
-    },
-
-    filterProjectTable: function (searchTerm) {
-        const term =
-            String(searchTerm || "")
-                .trim()
-                .toLowerCase();
-
-        $("#projectBreakdownBody tr")
-            .each(function () {
-
-                const projectName =
-                    String(
-                        $(this).data("project-name") || ""
-                    );
-
-                $(this).toggle(
-                    !term ||
-                    projectName.includes(term)
-                );
-            });
-    },
-
-    /* =========================================================
-       EXPORT
-       ========================================================= */
-
-    exportProjects: function () {
-        const active = this.filteredData || this.data;
-        if (!active) return;
-        const term = String($(this.selectors.projectSearch).val() || "").trim().toLowerCase();
-        const projects = (active.projectBreakdown || []).filter(p => String(p.projectName || "").toLowerCase().includes(term));
-
-        if (!projects.length) {
-            toastr.info(
-                "There is no project data to export."
-            );
-            return;
-        }
-
-        const rows = [
-            [
-                "Project",
-                "Features & Epics",
-                "Technical Modules",
-                "Tasks",
-                "Bugs & Enhancements",
-                "Total Items",
-                "% of Portfolio"
-            ]
-        ];
-
-        projects.forEach(project => {
-
-            rows.push([
-                String(project.projectName || "").replace(/^[\s]*[=+@-]/, m => "'" + m),
-                (project.featuresEpics || {}).total || 0,
-                (project.technicalModules || {}).total || 0,
-                (project.tasks || {}).total || 0,
-                (project.bugsEnhancements || {}).total || 0,
-                project.totalItems || 0,
-                this.getPercentage(
-                    project.totalItems,
-                    active.totalWorkItems
-                ) + "%"
-            ]);
-        });
-
-        const csv =
-            rows
-                .map(row =>
-                    row.map(value =>
-                        '"' +
-                        String(value)
-                            .replace(/"/g, '""') +
-                        '"'
-                    ).join(",")
-                )
-                .join("\n");
-
-        const blob =
-            new Blob(
-                [csv],
-                {
-                    type:
-                        "text/csv;charset=utf-8;"
-                }
-            );
-
-        const url =
-            URL.createObjectURL(blob);
-
-        const link =
-            document.createElement("a");
-
-        link.href = url;
-        link.download =
-            "Project-Tracker-Breakdown.csv";
-
-        document.body.appendChild(link);
-
-        link.click();
-        link.remove();
-
-        URL.revokeObjectURL(url);
     },
 
     /* =========================================================

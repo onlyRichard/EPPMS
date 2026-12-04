@@ -135,6 +135,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@Notes", task.Notes, -1);
             AddStringParameter(command, "@CreatedBy", task.CreatedBy, 32);
             command.Parameters.Add(DbParameterExtensions.Create("@AppId", task.AppId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@IsManualBackendCorrection", task.IsManualBackendCorrection, SqlDbType.Bit));
         }
 
         private static void AddUpdateParameters(SqlCommand command, TaskUpdateDTO task)
@@ -163,6 +164,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@Notes", task.Notes, -1);
             AddStringParameter(command, "@UpdatedBy", task.UpdatedBy, 32);
             command.Parameters.Add(DbParameterExtensions.Create("@AppId", task.AppId, SqlDbType.Int));
+            command.Parameters.Add(DbParameterExtensions.Create("@IsManualBackendCorrection", task.IsManualBackendCorrection, SqlDbType.Bit));
         }
 
         private static void AddStringParameter(SqlCommand command, string name, string? value, int size)
@@ -190,6 +192,7 @@ namespace EPPMS.Infrastructure.Repositories
                 AppId = ReadString(reader, "AppId"),
                 Application = ReadString(reader, "Application"),
                 Title = ReadString(reader, "Title"),
+                IsManualBackendCorrection = reader.GetBoolean(reader.GetOrdinal("IsManualBackendCorrection")),
                 Description = ReadString(reader, "Description"),
                 Source = ReadString(reader, "Source"),
                 PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
@@ -214,6 +217,7 @@ namespace EPPMS.Infrastructure.Repositories
                 AppId = ReadString(reader, "AppId"),
                 Application = ReadString(reader, "Application"),
                 Title = ReadString(reader, "Title"),
+                IsManualBackendCorrection = reader.GetBoolean(reader.GetOrdinal("IsManualBackendCorrection")),
                 Description = ReadString(reader, "Description"),
                 PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
                 Priority = ReadString(reader, "Priority"),

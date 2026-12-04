@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,6 +14,9 @@ namespace EPPMS.Application.DTOs.Dashboard
         public int TechnicalModulesCompleted { get; set; }
         public int TasksCompleted { get; set; }
         public int BugsEnhancementsCompleted { get; set; }
+        public int MonthlyTasksCompleted { get; set; }
+        public int MonthlyBugsCompleted { get; set; }
+        public int MonthlyBackendCorrectionsCompleted { get; set; }
         public int TotalCompletedItems { get; set; }
         public int ValidCompletionDates { get; set; }
         public int MissingCompletionDates { get; set; }

@@ -21,5 +21,6 @@
         public string ActualStartDate { get; set; } = string.Empty;
         public string ActualEndDate { get; set; } = string.Empty;
         public string Notes { get; set; } = string.Empty;
+        public bool IsManualBackendCorrection { get; set; }
     }
 }

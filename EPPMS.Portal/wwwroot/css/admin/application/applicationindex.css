@@ -118,6 +118,91 @@
 
 
 /* ===========================================================
+   STATISTICS CARD
+=========================================================== */
+
+.application-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    min-width: 0;
+    min-height: 84px;
+    background: var(--app-white);
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+
+/* ===========================================================
+   STATISTICS ICON
+=========================================================== */
+
+.application-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 11px;
+    color: var(--app-white);
+    font-size: 23px;
+}
+
+
+    /* ==========================================
+   EPPMS Standardized KPI Colors
+========================================== */
+
+    .application-stat-icon.total {
+        background-color: var(--kpi-total);
+        color: var(--company-white);
+    }
+
+    .application-stat-icon.healthy {
+        background-color: var(--kpi-healthy);
+        color: var(--company-white);
+    }
+
+    .application-stat-icon.warning {
+        background-color: var(--kpi-warning);
+        color: var(--company-white);
+    }
+
+    .application-stat-icon.critical {
+        background-color: var(--kpi-critical);
+        color: var(--company-white);
+    }
+
+    .application-stat-icon.pending-provision {
+        background-color: var(--kpi-pending-provision);
+        color: var(--company-white);
+    }
+
+
+/* ===========================================================
+   STATISTICS CONTENT
+=========================================================== */
+
+.application-stat div {
+    min-width: 0;
+}
+
+    .application-stat div span {
+        display: block;
+        font-size: 12px;
+        color: var(--company-oracle);
+    }
+
+.application-stat strong {
+    display: block;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+
+/* ===========================================================
    APPLICATION LIST
 =========================================================== */
 
@@ -206,80 +291,56 @@
         color: var(--company-white);
         border-color: var(--company-success);
     }
-
-        .application-health.excellent i {
-            color: var(--company-white);
-        }
+    .application-health.excellent i { color: var(--company-white); }
 
     .application-health.healthy {
         background: var(--company-success-light);
         color: var(--company-success);
         border-color: var(--company-success);
     }
-
-        .application-health.healthy i {
-            color: var(--company-success);
-        }
+    .application-health.healthy i { color: var(--company-success); }
 
     .application-health.good {
         background: var(--company-sky-blue);
         color: var(--company-info);
         border-color: var(--company-info);
     }
-
-        .application-health.good i {
-            color: var(--company-info);
-        }
+    .application-health.good i { color: var(--company-info); }
 
     .application-health.warning {
         background: var(--company-warning-light);
         color: var(--company-warm-gray);
         border-color: var(--company-warning);
     }
-
-        .application-health.warning i {
-            color: var(--company-warning);
-        }
+    .application-health.warning i { color: var(--company-warning); }
 
     .application-health.critical {
         background: var(--company-danger-light);
         color: var(--company-danger);
         border-color: var(--company-danger);
     }
-
-        .application-health.critical i {
-            color: var(--company-danger);
-        }
+    .application-health.critical i { color: var(--company-danger); }
 
     .application-health.pending-provision {
         background: var(--company-info-light);
         color: var(--company-info);
         border-color: var(--company-info);
     }
-
-        .application-health.pending-provision i {
-            color: var(--company-info);
-        }
+    .application-health.pending-provision i { color: var(--company-info); }
 
     .application-health.retired {
         background: var(--company-horizon);
         color: var(--company-oracle);
         border-color: var(--company-oracle);
     }
-
-        .application-health.retired i {
-            color: var(--company-oracle);
-        }
+    .application-health.retired i { color: var(--company-oracle); }
 
     .application-health.decommissioned {
         background: var(--company-smoke);
         color: var(--company-warm-gray);
         border-color: var(--company-warm-gray);
     }
-
-        .application-health.decommissioned i {
-            color: var(--company-warm-gray);
-        }
+    .application-health.decommissioned i { color: var(--company-warm-gray); }
 
 /* ===========================================================
    APPLICATION ACTION BUTTON
@@ -422,6 +483,21 @@
             background: var(--company-danger-light);
             color: var(--company-danger);
         }
+
+
+/* ===========================================================
+   DATATABLES PAGINATION
+=========================================================== */
+
+.applications-page .pagination .active > .page-link {
+    background: var(--app-orange);
+    border-color: var(--app-orange);
+    color: var(--app-white);
+}
+
+.applications-page .page-link {
+    color: var(--company-oracle);
+}
 
 
 /* ===========================================================
@@ -619,7 +695,13 @@
    RESPONSIVE DRAWER LAYOUT
 =========================================================== */
 
+@media (min-width: 1250px) {
 
+    .applications-page:has(.application-drawer.show),
+    .applications-page:has(.application-drawer.showing) {
+        width: calc(100% - 540px);
+    }
+}
 
 
 /* ===========================================================
@@ -702,8 +784,9 @@
     .application-health-toggle.show {
         border-color: var(--company-primary);
         box-shadow: none;
-        outline: 2px solid var(--company-info);
-        outline-offset: 2px;
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
+        
     }
 
 
@@ -817,8 +900,8 @@
 
     .application-health-toggle.is-invalid:focus {
         box-shadow: none;
-        outline: 2px solid var(--company-info);
-        outline-offset: 2px;
+    outline: 2px solid var(--company-info);
+    outline-offset: 2px;
     }
 
 .health-validation-message {
@@ -833,405 +916,88 @@
         display: none !important;
     }
 
-/* DataTables controls and pagination */
+/* ===========================================================
+   DATATABLE SPACING
+=========================================================== */
+
 .applications-page .dt-container {
-    margin: 0;
-    color: var(--company-warm-gray);
-    font-size: 13px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+/* Table spacing */
+
+.applications-page .application-table {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+}
+
+/* DataTable controls spacing */
+
+.applications-page .dt-length,
+.applications-page .dt-search {
+    margin-bottom: 12px;
+}
+
+/* Pagination spacing */
+
+.applications-page .dt-paging {
+    margin-top: 12px;
+}
+.applications-page .dt-container {
+    margin: 16px;
 }
 
 .applications-page .application-table {
-    width: 100% !important;
-    margin: 0 !important;
+    margin: 16px 0 !important;
 }
-
-.applications-page .dt-layout-row:has(.dt-length, .dt-search) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 12px 0 20px;
-}
-
-    .applications-page .dt-layout-row:has(.dt-length, .dt-search) .dt-layout-end {
-        margin-left: auto;
-    }
-
-.applications-page :is(.dt-length, .dt-search, .dataTables_length, .dataTables_filter) {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-}
-
-    .applications-page :is(.dt-length, .dt-search, .dataTables_length, .dataTables_filter) :is(input, select) {
-        min-height: 36px;
-        padding: 6px 10px;
-        background-color: var(--company-white);
-        border: 1px solid var(--company-oracle);
-        border-radius: 7px;
-        color: var(--company-warm-gray);
-        font-size: 13px;
-        box-shadow: none;
-    }
-
-.applications-page :is(.dt-search, .dataTables_filter) input {
-    width: 210px;
-    max-width: 100%;
-}
-
-.applications-page :is(.dt-length, .dataTables_length) select {
-    width: auto;
-    min-width: 80px;
-    padding-right: 30px;
-}
-
-.applications-page :is(.dt-info, .dataTables_info) {
-    display: none !important;
-}
-
-.applications-page .dt-layout-row:has(.dt-paging) {
-    display: flex;
-    justify-content: flex-end;
-    margin: 0 !important;
-}
-
-    .applications-page .dt-layout-row:has(.dt-paging) .dt-layout-start:not(:has(.dt-paging)) {
-        display: none !important;
-    }
-
-    .applications-page .dt-layout-row:has(.dt-paging) .dt-layout-end {
-        width: 100%;
-        margin-left: auto;
-        padding: 0;
-    }
-
-.applications-page :is(.dt-paging, .dataTables_paginate) {
-    display: flex !important;
-    justify-content: flex-end !important;
-    width: 100%;
-    margin: 0 !important;
-    padding: 12px 0 0 !important;
-}
-
-.applications-page .pagination {
-    display: flex !important;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 4px !important;
-    margin: 0 !important;
-    padding: 0;
-}
-
-    .applications-page .pagination .page-item {
-        margin: 0 !important;
-    }
-
-    .applications-page .pagination .page-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 34px;
-        min-height: 34px;
-        padding: 5px 9px;
-        margin: 0 !important;
-        border: 1px solid var(--company-iron);
-        border-radius: 7px !important;
-        background: var(--company-white);
-        color: var(--company-warm-gray);
-        font-size: 13px;
-        box-shadow: none;
-    }
-
-        .applications-page .pagination .page-link:hover {
-            background: var(--company-dune);
-            border-color: var(--company-oracle);
-        }
-
-    .applications-page .pagination :is(.active > .page-link, .page-link.active) {
-        background: var(--company-warm-gray);
-        border-color: var(--company-warm-gray);
-        color: var(--company-white);
-    }
-
-    .applications-page .pagination :is(.disabled > .page-link, .page-link.disabled) {
-        background: var(--company-ash);
-        border-color: var(--company-smoke);
-        color: var(--company-slate);
-    }
-
-@container applications (max-width: 650px) {
-    .applications-page .dt-layout-row:has(.dt-length, .dt-search) {
-        flex-wrap: wrap;
-    }
-
-    .applications-page .dt-search input {
-        width: 160px;
-    }
-}
-
 /* Approved interaction and badge refinements. */
-.application-primary:active {
-    background: var(--company-primary-active);
-    border-color: var(--company-primary-active);
-    color: var(--company-white);
-}
+.application-primary:active { background: var(--company-primary-active); border-color: var(--company-primary-active); color: var(--company-white); }
+.application-primary:disabled { opacity: 1; background: var(--company-ash); border-color: var(--company-smoke); color: var(--company-slate); }
+.application-cancel, #deleteApplicationModal .btn-outline-secondary { background: var(--company-white); color: var(--company-warm-gray); border-color: var(--company-iron); }
+.application-cancel:hover, #deleteApplicationModal .btn-outline-secondary:hover { background: var(--company-dune); color: var(--company-charade); border-color: var(--company-iron); }
+.application-cancel:active, #deleteApplicationModal .btn-outline-secondary:active { background: var(--company-horizon); color: var(--company-black); }
+.application-health, .application-health-option .application-health, .application-health-toggle .application-health { width: 160px; min-width: 160px; max-width: 160px; height: 30px; box-sizing: border-box; border: 1px solid var(--company-iron); border-radius: 999px; justify-content: center; padding: 4px 8px; white-space: nowrap; font-size: 12px; flex-shrink: 0; }
+.application-health.excellent { border-color: var(--company-success); }
+.application-health.healthy { border-color: var(--company-success); }
+.application-health.good { border-color: var(--company-info); }
+.application-health.warning { border-color: var(--company-warning); }
+.application-health.critical { border-color: var(--company-danger); }
+.application-health.pending-provision { border-color: var(--company-info); }
+.application-health.retired { border-color: var(--company-oracle); }
+.application-health.decommissioned { border-color: var(--company-warm-gray); }
 
-.application-primary:disabled {
-    opacity: 1;
-    background: var(--company-ash);
-    border-color: var(--company-smoke);
-    color: var(--company-slate);
-}
-
-.application-cancel, #deleteApplicationModal .btn-outline-secondary {
-    background: var(--company-white);
-    color: var(--company-warm-gray);
-    border-color: var(--company-iron);
-}
-
-    .application-cancel:hover, #deleteApplicationModal .btn-outline-secondary:hover {
-        background: var(--company-dune);
-        color: var(--company-charade);
-        border-color: var(--company-iron);
-    }
-
-    .application-cancel:active, #deleteApplicationModal .btn-outline-secondary:active {
-        background: var(--company-horizon);
-        color: var(--company-black);
-    }
-
-.application-health, .application-health-option .application-health, .application-health-toggle .application-health {
-    width: 160px;
-    min-width: 160px;
-    max-width: 160px;
-    height: 30px;
-    box-sizing: border-box;
-    border: 1px solid var(--company-iron);
-    border-radius: 999px;
-    justify-content: center;
-    padding: 4px 8px;
-    white-space: nowrap;
-    font-size: 12px;
-    flex-shrink: 0;
-}
-
-    .application-health.excellent {
-        border-color: var(--company-success);
-    }
-
-    .application-health.healthy {
-        border-color: var(--company-success);
-    }
-
-    .application-health.good {
-        border-color: var(--company-info);
-    }
-
-    .application-health.warning {
-        border-color: var(--company-warning);
-    }
-
-    .application-health.critical {
-        border-color: var(--company-danger);
-    }
-
-    .application-health.pending-provision {
-        border-color: var(--company-info);
-    }
-
-    .application-health.retired {
-        border-color: var(--company-oracle);
-    }
-
-    .application-health.decommissioned {
-        border-color: var(--company-warm-gray);
-    }
-
-.application-action:hover, .application-action[aria-expanded="true"] {
-    background: var(--company-dune);
-    border-color: var(--company-oracle);
-    color: var(--company-charade);
-}
-
-.application-menu button:hover, .application-menu #btnEditApplication:hover {
-    background: var(--company-dune);
-    color: var(--company-charade);
-}
-
-.application-list-header {
-    border-left-color: var(--company-brand-orange);
-}
-
-.application-drawer .drawer-icon {
-    background: var(--company-horizon);
-    color: var(--company-warm-gray);
-}
-
-.application-drawer input[readonly] {
-    background: var(--company-ash);
-}
-
-.application-drawer, #deleteApplicationModal .modal-content {
-    background: var(--company-white);
-    color: var(--company-warm-gray);
-}
-
-    .application-drawer .form-control, .application-drawer .form-select {
-        background-color: var(--company-white);
-        color: var(--company-warm-gray);
-    }
-
-        .application-drawer .form-control:hover, .application-drawer .form-select:hover, .application-health-toggle:hover {
-            background-color: var(--company-dune);
-            border-color: var(--company-oracle);
-        }
-
-        .application-drawer .form-control:focus, .application-drawer .form-select:focus, .application-health-toggle:focus, .application-health-toggle.show {
-            border-color: var(--company-info);
-        }
-
-.application-health-toggle.is-invalid, .application-health-toggle.is-invalid:focus {
-    border-color: var(--company-danger);
-}
-
-.health-selected-check {
-    color: var(--company-warm-gray);
-}
-
-#deleteApplicationModal .btn-danger {
-    background: var(--company-delete);
-    border-color: var(--company-delete-active);
-    color: var(--company-warm-gray);
-}
-
-    #deleteApplicationModal .btn-danger:hover {
-        background: var(--company-delete-hover);
-        border-color: var(--company-delete-active);
-        color: var(--company-charade);
-    }
-
-    #deleteApplicationModal .btn-danger:active {
-        background: var(--company-delete-active);
-        border-color: var(--company-delete-active);
-        color: var(--company-white);
-    }
-
-.applications-page .application-table tbody tr:hover > td {
-    background-color: var(--company-dune);
-}
-
-.applications-page .page-link:focus-visible, .application-primary:focus-visible, .application-cancel:focus-visible, #deleteApplicationModal button:focus-visible {
-    outline: 2px solid var(--company-info);
-    outline-offset: 2px;
-}
+.application-action:hover, .application-action[aria-expanded="true"] { background: var(--company-dune); border-color: var(--company-oracle); color: var(--company-charade); }
+.application-menu button:hover, .application-menu #btnEditApplication:hover { background: var(--company-dune); color: var(--company-charade); }
+.application-list-header { border-left-color: var(--company-brand-orange); }
+.application-drawer .drawer-icon { background: var(--company-brand-orange); color: var(--company-charade); }
+.application-drawer input[readonly] { background: var(--company-ash); }
+.application-drawer, #deleteApplicationModal .modal-content { background: var(--company-white); color: var(--company-warm-gray); }
+.application-drawer .form-control, .application-drawer .form-select { background-color: var(--company-white); color: var(--company-warm-gray); }
+.application-drawer .form-control:hover, .application-drawer .form-select:hover, .application-health-toggle:hover { background-color: var(--company-dune); border-color: var(--company-oracle); }
+.application-drawer .form-control:focus, .application-drawer .form-select:focus, .application-health-toggle:focus, .application-health-toggle.show { border-color: var(--company-info); }
+.application-health-toggle.is-invalid, .application-health-toggle.is-invalid:focus { border-color: var(--company-danger); }
+.health-selected-check { color: var(--company-warm-gray); }
+#deleteApplicationModal .btn-danger { background: var(--company-delete); border-color: var(--company-delete-active); color: var(--company-warm-gray); }
+#deleteApplicationModal .btn-danger:hover { background: var(--company-delete-hover); border-color: var(--company-delete-active); color: var(--company-charade); }
+#deleteApplicationModal .btn-danger:active { background: var(--company-delete-active); border-color: var(--company-delete-active); color: var(--company-white); }
+.applications-page .application-table tbody tr:hover > td { background-color: var(--company-dune); }
+.applications-page .page-link:focus-visible, .application-primary:focus-visible, .application-cancel:focus-visible, #deleteApplicationModal button:focus-visible { outline: 2px solid var(--company-info); outline-offset: 2px; }
 
 /* Preserve read-only surface during hover. */
-.application-drawer input[readonly]:hover {
-    background-color: var(--company-ash);
-}
-/* ===========================================================
-   VIEW APPLICATION DRAWER
-=========================================================== */
+.application-drawer input[readonly]:hover { background-color: var(--company-ash); }
 
-.application-drawer .form-control:disabled,
-.application-drawer .form-select:disabled,
-.application-drawer input[readonly],
-.application-drawer textarea[readonly] {
-    background: var(--company-dune);
-    border: 1px solid var(--surface-input-border);
-    color: var(--company-warm-gray);
-    opacity: 1;
-    cursor: default;
-    box-shadow: none;
+/* Step 31.1 — Align application table content with other modules. */
+.applications-page .application-table thead th:not(:last-child),
+.applications-page .application-table tbody td:not(:last-child) {
+    text-align: left !important;
 }
 
-    .application-drawer .form-control:disabled:hover,
-    .application-drawer .form-select:disabled:hover,
-    .application-drawer input[readonly]:hover {
-        background: var(--company-dune);
-        border-color: var(--surface-input-border);
-        box-shadow: none;
-    }
-
-/* Disabled Current Health Dropdown */
-.application-drawer .application-health-toggle:disabled {
-    background: var(--company-dune);
-    border-color: var(--surface-input-border);
-    color: var(--company-warm-gray);
-    cursor: default;
-    opacity: 1;
-    pointer-events: none;
-    box-shadow: none;
+/* Step 31.1.1 — Standard management table alignment */
+.applications-page .application-table :is(thead th, tbody td):not(:last-child):not(.dt-empty) {
+    text-align: left !important;
 }
 
-    .application-drawer .application-health-toggle:disabled .health-chevron {
-        display: none;
-    }
-
-.application-drawer .application-health-option:disabled {
-    pointer-events: none;
-    cursor: default;
-}
-
-/* Hide Save / Update Button in View Mode */
-.application-drawer #btnSaveApplication[hidden] {
-    display: none !important;
-}
-
-/* Preserve Drawer Visibility Rules */
-.application-drawer [hidden] {
-    display: none !important;
-}
-/* Shared push-mode standard: reserve index space at every viewport width. */
-.applications-page:has(.application-drawer:is(.show, .showing, .hiding)) {
-    width: max(0px, calc(100% - min(520px, 55vw) - 20px));
-    min-width: 0;
-}
-
-.applications-page .application-drawer {
-    --bs-offcanvas-width: min(520px, 55vw);
-    width: min(520px, 55vw);
-    max-width: 55vw;
-}
-
-/* RESPONSIVE DRAWER FOOTER BUTTONS */
-.application-drawer-footer {
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px 20px;
-}
-
-    .application-drawer-footer .application-cancel {
-        flex: 0 1 100px !important;
-        width: 100px !important;
-    }
-
-    .application-drawer-footer .application-primary {
-        flex: 0 1 190px !important;
-        width: 190px !important;
-    }
-
-    .application-drawer-footer .application-cancel,
-    .application-drawer-footer .application-primary {
-        min-width: 0 !important;
-        max-width: 100%;
-        min-height: 42px;
-        padding: 10px 16px;
-        border-radius: 7px;
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    .application-drawer-footer [hidden] {
-        display: none !important;
-    }
-
-/* Application List Accent */
-.applications-page .application-list-header {
-    border-left-color: #1E82CB;
+.applications-page .application-table :is(thead th, tbody td):last-child {
+    text-align: center !important;
 }

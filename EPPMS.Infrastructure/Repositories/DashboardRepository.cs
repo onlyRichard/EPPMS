@@ -1,4 +1,4 @@
-﻿using EPPMS.Application.DTOs.Dashboard;
+using EPPMS.Application.DTOs.Dashboard;
 using EPPMS.Application.Interfaces.Data;
 using EPPMS.Application.Interfaces.Repositories;
 using EPPMS.Infrastructure.Data;
@@ -62,6 +62,10 @@ namespace EPPMS.Infrastructure.Repositories
                     int completed = reader.GetInt32(reader.GetOrdinal("Completed"));
                     int cancelled = reader.GetInt32(reader.GetOrdinal("Cancelled"));
                     int uat = reader.GetInt32(reader.GetOrdinal("UAT"));
+                    int notStarted = reader.GetInt32(reader.GetOrdinal("NotStarted"));
+                    int onHold = reader.GetInt32(reader.GetOrdinal("OnHold"));
+                    int tBD = reader.GetInt32(reader.GetOrdinal("TBD"));
+                    int other = reader.GetInt32(reader.GetOrdinal("Other"));
                     int total = reader.GetInt32(reader.GetOrdinal("Total"));
                     switch (workItemType)
                     {
@@ -72,6 +76,11 @@ namespace EPPMS.Infrastructure.Repositories
                                 InProgress = inProgress,
                                 Completed = completed,
                                 Cancelled = cancelled,
+                                UAT = uat,
+                                NotStarted = notStarted,
+                                OnHold = onHold,
+                                TBD = tBD,
+                                Other = other,
                                 Total = total
                             };
                             break;
@@ -82,6 +91,11 @@ namespace EPPMS.Infrastructure.Repositories
                                 InProgress = inProgress,
                                 Completed = completed,
                                 Cancelled = cancelled,
+                                UAT = uat,
+                                NotStarted = notStarted,
+                                OnHold = onHold,
+                                TBD = tBD,
+                                Other = other,
                                 Total = total
                             };
                             break;
@@ -92,6 +106,11 @@ namespace EPPMS.Infrastructure.Repositories
                                 InProgress = inProgress,
                                 Completed = completed,
                                 Cancelled = cancelled,
+                                UAT = uat,
+                                NotStarted = notStarted,
+                                OnHold = onHold,
+                                TBD = tBD,
+                                Other = other,
                                 Total = total
                             };
                             break;
@@ -103,6 +122,10 @@ namespace EPPMS.Infrastructure.Repositories
                                 Completed = completed,
                                 Cancelled = cancelled,
                                 UAT = uat,
+                                NotStarted = notStarted,
+                                OnHold = onHold,
+                                TBD = tBD,
+                                Other = other,
                                 Total = total
                             };
                             break;
@@ -167,6 +190,11 @@ namespace EPPMS.Infrastructure.Repositories
                         InProgress = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsInProgress")),
                         Completed = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsCompleted")),
                         Cancelled = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsCancelled")),
+                        UAT = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsUAT")),
+                        NotStarted = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsNotStarted")),
+                        OnHold = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsOnHold")),
+                        TBD = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsTBD")),
+                        Other = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsOther")),
                         Total = reader.GetInt32(reader.GetOrdinal("FeaturesEpicsTotal"))
                     };
 
@@ -177,6 +205,11 @@ namespace EPPMS.Infrastructure.Repositories
                         InProgress = reader.GetInt32(reader.GetOrdinal("TechnicalModulesInProgress")),
                         Completed = reader.GetInt32(reader.GetOrdinal("TechnicalModulesCompleted")),
                         Cancelled = reader.GetInt32(reader.GetOrdinal("TechnicalModulesCancelled")),
+                        UAT = reader.GetInt32(reader.GetOrdinal("TechnicalModulesUAT")),
+                        NotStarted = reader.GetInt32(reader.GetOrdinal("TechnicalModulesNotStarted")),
+                        OnHold = reader.GetInt32(reader.GetOrdinal("TechnicalModulesOnHold")),
+                        TBD = reader.GetInt32(reader.GetOrdinal("TechnicalModulesTBD")),
+                        Other = reader.GetInt32(reader.GetOrdinal("TechnicalModulesOther")),
                         Total = reader.GetInt32(reader.GetOrdinal("TechnicalModulesTotal"))
                     };
 
@@ -187,6 +220,11 @@ namespace EPPMS.Infrastructure.Repositories
                         InProgress = reader.GetInt32(reader.GetOrdinal("TasksInProgress")),
                         Completed = reader.GetInt32(reader.GetOrdinal("TasksCompleted")),
                         Cancelled = reader.GetInt32(reader.GetOrdinal("TasksCancelled")),
+                        UAT = reader.GetInt32(reader.GetOrdinal("TasksUAT")),
+                        NotStarted = reader.GetInt32(reader.GetOrdinal("TasksNotStarted")),
+                        OnHold = reader.GetInt32(reader.GetOrdinal("TasksOnHold")),
+                        TBD = reader.GetInt32(reader.GetOrdinal("TasksTBD")),
+                        Other = reader.GetInt32(reader.GetOrdinal("TasksOther")),
                         Total = reader.GetInt32(reader.GetOrdinal("TasksTotal"))
                     };
 
@@ -198,6 +236,10 @@ namespace EPPMS.Infrastructure.Repositories
                         Completed = reader.GetInt32(reader.GetOrdinal("BugsCompleted")),
                         Cancelled = reader.GetInt32(reader.GetOrdinal("BugsCancelled")),
                         UAT = reader.GetInt32(reader.GetOrdinal("BugsUAT")),
+                        NotStarted = reader.GetInt32(reader.GetOrdinal("BugsNotStarted")),
+                        OnHold = reader.GetInt32(reader.GetOrdinal("BugsOnHold")),
+                        TBD = reader.GetInt32(reader.GetOrdinal("BugsTBD")),
+                        Other = reader.GetInt32(reader.GetOrdinal("BugsOther")),
                         Total = reader.GetInt32(reader.GetOrdinal("BugsTotal"))
                     };
 
@@ -225,6 +267,9 @@ namespace EPPMS.Infrastructure.Repositories
                         TechnicalModulesCompleted = reader.GetInt32(reader.GetOrdinal("TechnicalModulesCompleted")),
                         TasksCompleted = reader.GetInt32(reader.GetOrdinal("TasksCompleted")),
                         BugsEnhancementsCompleted = reader.GetInt32(reader.GetOrdinal("BugsEnhancementsCompleted")),
+                        MonthlyTasksCompleted = reader.GetInt32(reader.GetOrdinal("MonthlyTasksCompleted")),
+                        MonthlyBugsCompleted = reader.GetInt32(reader.GetOrdinal("MonthlyBugsCompleted")),
+                        MonthlyBackendCorrectionsCompleted = reader.GetInt32(reader.GetOrdinal("MonthlyBackendCorrectionsCompleted")),
                         TotalCompletedItems = reader.GetInt32(reader.GetOrdinal("TotalCompletedItems")),
                         ValidCompletionDates = reader.GetInt32(reader.GetOrdinal("ValidCompletionDates")),
                         MissingCompletionDates = reader.GetInt32(reader.GetOrdinal("MissingCompletionDates")),
