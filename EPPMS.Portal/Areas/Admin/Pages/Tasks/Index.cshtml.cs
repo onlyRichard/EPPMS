@@ -21,7 +21,8 @@ namespace EPPMS.Portal.Areas.Admin.Pages.Tasks
         {
             Tasks = await taskService.GetTasksAsync();
             Priorities = await lookupService.GetPrioritiesAsync(cancellationToken);
-            Statuses = await lookupService.GetStatusesAsync(cancellationToken);
+            Statuses = (await lookupService.GetStatusesAsync(cancellationToken))
+                .Where(x => x.Id is 6 or 2 or 7 or 5 or 4).OrderBy(x => x.Id switch { 6 => 1, 2 => 2, 7 => 3, 5 => 4, 4 => 5, _ => 6 }).ToList();
             Applications = await lookupService.GetApplicationAsync(cancellationToken);
         }
 

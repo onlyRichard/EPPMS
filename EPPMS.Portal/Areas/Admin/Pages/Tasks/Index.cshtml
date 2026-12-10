@@ -45,17 +45,6 @@
             </div>
         </article>
 
-        <!-- Not Started -->
-        <article class="stat-card task-state-not-started">
-            <div class="stat-icon">
-                <i class="bi bi-circle"></i>
-            </div>
-            <div class="stat-content">
-                <h3 class="stat-title">Not Started</h3>
-                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 1)</div>
-            </div>
-        </article>
-
         <!-- In Progress -->
         <article class="stat-card task-state-in-progress">
             <div class="stat-icon">
@@ -64,17 +53,6 @@
             <div class="stat-content">
                 <h3 class="stat-title">In Progress</h3>
                 <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 2)</div>
-            </div>
-        </article>
-
-        <!-- On Hold -->
-        <article class="stat-card task-state-on-hold">
-            <div class="stat-icon">
-                <i class="bi bi-pause-circle"></i>
-            </div>
-            <div class="stat-content">
-                <h3 class="stat-title">On Hold</h3>
-                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 3)</div>
             </div>
         </article>
 
@@ -111,16 +89,6 @@
             </div>
         </article>
 
-        <!-- TBD -->
-        <article class="stat-card task-state-tbd">
-            <div class="stat-icon">
-                <i class="bi bi-question-circle"></i>
-            </div>
-            <div class="stat-content">
-                <h3 class="stat-title">TBD</h3>
-                <div class="stat-value">@Model.Tasks.Count(t => t.StatusId == 8)</div>
-            </div>
-        </article>
     </section>
 
     <!-- Search Bar -->
@@ -134,19 +102,16 @@
 
     <!-- Kanban Board -->
     <div class="task-board" id="taskBoard">
-        @foreach (var status in Model.Statuses.OrderBy(x => x.Id switch { 6 => 1, 1 => 2, 3 => 3, 8 => 4, 2 => 5, 7 => 6, 5 => 7, 4 => 8, _ => 9 }))
+        @foreach (var status in Model.Statuses)
         {
             var statusClass = status.Name.Trim().ToLowerInvariant().Replace(" ", "-");
             var statusIcon = statusClass switch
             {
                 "pipeline" => "bi-hourglass-split",
-                "not-started" => "bi-circle",
                 "in-progress" => "bi-play-circle",
-                "on-hold" => "bi-pause-circle",
                 "uat" => "bi-clipboard-check",
                 "completed" => "bi-check-circle",
                 "cancelled" => "bi-x-circle",
-                "tbd" => "bi-question-circle",
                 _ => "bi-dash-circle"
             };
             <section class="task-column task-state-@statusClass" data-column="@status.Id">
