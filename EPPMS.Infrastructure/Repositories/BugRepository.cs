@@ -95,7 +95,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@BugTitle", bug.BugTitle, 250);
             AddStringParameter(command, "@Description", bug.Description, -1);
             AddStringParameter(command, "@NumberOfUsersImpacted", bug.NumberOfUsersImpacted, 100);
-            AddStringParameter(command, "@ReportedBy", bug.ReportedBy, 32);
+            AddStringParameter(command, "@ReportedBy", bug.ReportedBy, 200);
             AddDateTimeParameter(command, "@ReportedDate", bug.ReportedDate);
             command.Parameters.Add(DbParameterExtensions.Create("@SeverityId", bug.SeverityId, SqlDbType.Int));
             AddStringParameter(command, "@ReproductionSteps", bug.ReproductionSteps, -1);
@@ -120,7 +120,7 @@ namespace EPPMS.Infrastructure.Repositories
             AddStringParameter(command, "@BugTitle", bug.BugTitle, 250);
             AddStringParameter(command, "@Description", bug.Description, -1);
             AddStringParameter(command, "@NumberOfUsersImpacted", bug.NumberOfUsersImpacted, 100);
-            AddStringParameter(command, "@ReportedBy", bug.ReportedBy, 32);
+            AddStringParameter(command, "@ReportedBy", bug.ReportedBy, 200);
             AddDateTimeParameter(command, "@ReportedDate", bug.ReportedDate);
             command.Parameters.Add(DbParameterExtensions.Create("@SeverityId", bug.SeverityId, SqlDbType.Int));
             AddStringParameter(command, "@ReproductionSteps", bug.ReproductionSteps, -1);

@@ -463,6 +463,32 @@
             <button type="submit" form="taskForm" id="saveTask" class="btn task-primary"><i class="bi bi-floppy" aria-hidden="true"></i> <span id="saveTaskLabel">Save Task</span></button>
         </footer>
     </aside>
+    <div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-labelledby="deleteTaskTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h5 id="deleteTaskTitle" class="modal-title">Delete Task</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
+                </div>
+
+                <!-- Modal Body -->
+
+                <div class="modal-body">
+                    Are you sure you want to delete Task <strong id="deleteTaskNumber"></strong>?
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"> Cancel </button>
+                    <form id="deleteTaskForm">
+                        <input type="hidden" name="taskId" id="deleteTaskId" />
+                        <button type="submit" class="btn btn-danger"> Delete </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {

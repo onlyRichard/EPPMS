@@ -1785,3 +1785,59 @@
         flex-shrink: 0;
         font-size: 13px;
     }
+
+/* Delete modal: Applications design parity. */
+#deleteTaskModal {
+    --app-orange: var(--company-primary);
+    --app-orange-hover: var(--company-primary-hover);
+    --app-border: var(--company-smoke);
+    --app-cream: var(--company-warm-white);
+    --app-ink: var(--company-warm-gray);
+    --app-danger: var(--company-danger);
+    --app-white: var(--company-white);
+}
+
+    #deleteTaskModal .btn-outline-secondary {
+        background: var(--company-white);
+        color: var(--company-warm-gray);
+        border-color: var(--company-iron);
+    }
+
+        #deleteTaskModal .btn-outline-secondary:hover {
+            background: var(--company-dune);
+            color: var(--company-charade);
+            border-color: var(--company-iron);
+        }
+
+        #deleteTaskModal .btn-outline-secondary:active {
+            background: var(--company-horizon);
+            color: var(--company-black);
+        }
+
+    #deleteTaskModal .modal-content {
+        background: var(--company-white);
+        color: var(--company-warm-gray);
+    }
+
+    #deleteTaskModal .btn-danger {
+        background: var(--company-delete);
+        border-color: var(--company-delete-active);
+        color: var(--company-warm-gray);
+    }
+
+        #deleteTaskModal .btn-danger:hover {
+            background: var(--company-delete-hover);
+            border-color: var(--company-delete-active);
+            color: var(--company-charade);
+        }
+
+        #deleteTaskModal .btn-danger:active {
+            background: var(--company-delete-active);
+            border-color: var(--company-delete-active);
+            color: var(--company-white);
+        }
+
+    #deleteTaskModal button:focus-visible {
+        outline: 2px solid var(--company-info);
+        outline-offset: 2px;
+    }

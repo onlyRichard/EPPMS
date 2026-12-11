@@ -11,9 +11,9 @@
         public string Application { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public int PriorityId { get; set; }
+        public int? PriorityId { get; set; }
         public string Priority { get; set; } = string.Empty;
-        public int StatusId { get; set; }
+        public int? StatusId { get; set; }
         public string Status { get; set; } = string.Empty;
         public string AssignTo { get; set; } = string.Empty;
         public string EstimatedStartDate { get; set; } = string.Empty;

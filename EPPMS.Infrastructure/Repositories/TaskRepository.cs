@@ -195,9 +195,9 @@ namespace EPPMS.Infrastructure.Repositories
                 IsManualBackendCorrection = reader.GetBoolean(reader.GetOrdinal("IsManualBackendCorrection")),
                 Description = ReadString(reader, "Description"),
                 Source = ReadString(reader, "Source"),
-                PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
+                PriorityId = ReadNullableInt32(reader, "PriorityId"),
                 Priority = ReadString(reader, "Priority"),
-                StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
+                StatusId = ReadNullableInt32(reader, "StatusId"),
                 Status = ReadString(reader, "Status"),
                 AssignTo = ReadString(reader, "AssignTo"),
                 ActualStartDate = ReadString(reader, "ActualStartDate"),
@@ -219,9 +219,9 @@ namespace EPPMS.Infrastructure.Repositories
                 Title = ReadString(reader, "Title"),
                 IsManualBackendCorrection = reader.GetBoolean(reader.GetOrdinal("IsManualBackendCorrection")),
                 Description = ReadString(reader, "Description"),
-                PriorityId = reader.GetInt32(reader.GetOrdinal("PriorityId")),
+                PriorityId = ReadNullableInt32(reader, "PriorityId"),
                 Priority = ReadString(reader, "Priority"),
-                StatusId = reader.GetInt32(reader.GetOrdinal("StatusId")),
+                StatusId = ReadNullableInt32(reader, "StatusId"),
                 Status = ReadString(reader, "Status"),
                 AssignTo = ReadString(reader, "AssignTo"),
                 EstimatedStartDate = ReadString(reader, "EstimatedStartDate"),
@@ -236,6 +236,12 @@ namespace EPPMS.Infrastructure.Repositories
         {
             int ordinal = reader.GetOrdinal(columnName);
             return reader.IsDBNull(ordinal) ? string.Empty : reader.GetString(ordinal);
+        }
+
+        private static int? ReadNullableInt32(SqlDataReader reader, string columnName)
+        {
+            int ordinal = reader.GetOrdinal(columnName);
+            return reader.IsDBNull(ordinal) ? null : reader.GetInt32(ordinal);
         }
 
         #endregion

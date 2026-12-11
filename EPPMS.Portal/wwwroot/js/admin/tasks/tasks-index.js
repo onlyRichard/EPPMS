@@ -156,18 +156,30 @@ $(function () {
         openTask(this.dataset.taskId, "edit");
     });
 
-    $(".task-index-page").on("click", "[data-action]", async function (e) {
+    const $deleteModal = $("#deleteTaskModal"), $deleteForm = $("#deleteTaskForm"), deleteModal = bootstrap.Modal.getOrCreateInstance($deleteModal[0]);
+    $(".task-index-page").on("click", "[data-action]", function (e) {
         e.stopPropagation();
         const id = $(this).closest("[data-task-id]").data("task-id"), action = this.dataset.action;
+        if (pending) return;
         if (action !== "delete") { openTask(id, action); return; }
-        if (pending || !window.confirm("Delete task #" + id + "?")) return;
+        $("#deleteTaskId").val(id);
+        $("#deleteTaskNumber").text(id);
+        deleteModal.show();
+    });
+    $deleteModal.on("hide.bs.modal", function (e) { if (pending) e.preventDefault(); }).on("hidden.bs.modal", function () { $deleteForm[0].reset(); $("#deleteTaskNumber").text(""); });
+    $deleteForm.on("submit", async function (e) {
+        e.preventDefault();
+        const id = Number($("#deleteTaskId").val());
+        if (pending || !Number.isInteger(id) || id <= 0) return;
         pending = true;
+        $deleteModal.find("button").prop("disabled", true);
         try {
             const response = await post("Delete", { taskId: id });
             reloadWithSuccess(response.message || "Task deleted successfully.");
         } catch (xhr) {
             toastr.error(message(xhr));
             pending = false;
+            $deleteModal.find("button").prop("disabled", false);
         }
     });
 
